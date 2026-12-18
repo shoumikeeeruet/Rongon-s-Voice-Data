@@ -25,7 +25,7 @@ REPO = "/tmp/piper1-gpl"
 LANGS = os.environ.get("LANGS", "bn,en").split(",")
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 EPOCHS = int(os.environ.get("SMOKE_EPOCHS", "2")) if SMOKE else int(os.environ.get("EPOCHS", "500"))
-DEVICES = os.environ.get("DEVICES", "2")
+DEVICES = os.environ.get("DEVICES", "1")  # multi-GPU (DDP) breaks piper data setup
 VAL_EVERY = "1" if SMOKE else os.environ.get("VAL_EVERY", "10")
 MAXTIME = "00:00:20:00" if SMOKE else os.environ.get("MAXTIME", "00:05:15:00")
 ESPEAK = {"bn": "bn", "en": "en-us"}
