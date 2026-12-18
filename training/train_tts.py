@@ -122,7 +122,7 @@ def make_csv(ds, lang):
 
 
 def train(ds, lang, ckpt):
-    root = os.path.join(W, "runs", lang)
+    root = os.path.join("/tmp/runs", lang)  # big checkpoints stay out of /kaggle/working
     cfg = os.path.join(OUT, NAMES[lang] + ".onnx.json")
     os.makedirs(OUT, exist_ok=True)
     run([sys.executable, "-m", "piper_tts.train", "fit",
