@@ -24,7 +24,9 @@ OUT = os.path.join(W, "out")
 REPO = "/tmp/piper1-gpl"
 LANGS = os.environ.get("LANGS", "bn,en").split(",")
 SMOKE = os.environ.get("SMOKE", "0") == "1"
-EPOCHS = 2 if SMOKE else int(os.environ.get("EPOCHS", "1000"))
+EPOCHS = int(os.environ.get("SMOKE_EPOCHS", "2")) if SMOKE else int(os.environ.get("EPOCHS", "500"))
+DEVICES = os.environ.get("DEVICES", "2")
+VAL_EVERY = "1" if SMOKE else os.environ.get("VAL_EVERY", "10")
 MAXTIME = "00:00:20:00" if SMOKE else os.environ.get("MAXTIME", "00:05:15:00")
 ESPEAK = {"bn": "bn", "en": "en-us"}
 NAMES = {"bn": "bn_BD-rongon-medium", "en": "en_US-rongon-medium"}
@@ -138,8 +140,11 @@ def train(ds, lang, ckpt):
          "--trainer.max_epochs", str(EPOCHS),
          "--trainer.max_time", MAXTIME,
          "--trainer.default_root_dir", root,
+         "--data.num_workers", "3",
+         "--trainer.check_val_every_n_epoch", VAL_EVERY,
          "--trainer.accelerator", "gpu",
-         "--trainer.devices", "1"], cwd=REPO)
+         "--trainer.devices", DEVICES]
+        + (["--trainer.strategy", "ddp_find_unused_parameters_true"] if DEVICES != "1" else []), cwd=REPO)
     lasts = sorted(glob.glob(os.path.join(root, "**", "last.ckpt"), recursive=True), key=os.path.getmtime)
     if not lasts:
         raise SystemExit(f"No checkpoint found for {lang}")
@@ -161,7 +166,7 @@ def export_and_sample(lang, ckpt, cfg):
 
 def main():
     t0 = time.time()
-    log(f"start: langs={LANGS} epochs={EPOCHS} maxtime={MAXTIME} smoke={SMOKE}")
+    log(f"start: langs={LANGS} devices={DEVICES} epochs={EPOCHS} maxtime={MAXTIME} smoke={SMOKE}")
     setup()
     ds = find_dataset()
     ckpt = base_checkpoint()
