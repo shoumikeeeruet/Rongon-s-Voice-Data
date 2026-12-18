@@ -141,6 +141,7 @@ def train(ds, lang, ckpt):
          "--trainer.max_time", MAXTIME,
          "--trainer.default_root_dir", root,
          "--data.num_workers", "3",
+         "--model.mos_metric", os.environ.get("MOS", "utmos" if SMOKE else "none"),
          "--trainer.check_val_every_n_epoch", VAL_EVERY,
          "--trainer.accelerator", "gpu",
          "--trainer.devices", DEVICES]
