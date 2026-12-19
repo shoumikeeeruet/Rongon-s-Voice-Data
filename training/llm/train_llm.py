@@ -53,7 +53,9 @@ def load(name):
 def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
-    sh(f"{sys.executable} -m pip install -q peft accelerate")
+    # Kaggle ships an old torchao that newer peft refuses to import alongside; it is not needed here.
+    sh(f"{sys.executable} -m pip uninstall -y -q torchao", check=False)
+    sh(f"{sys.executable} -m pip install -q -U peft accelerate")
     import torch
     from peft import LoraConfig, get_peft_model
     from transformers import (AutoModelForCausalLM, AutoTokenizer, DataCollatorForSeq2Seq, Trainer,
