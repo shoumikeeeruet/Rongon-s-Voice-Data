@@ -13,6 +13,12 @@ BN = {
     "typing_stop": {"apni": "টাইপ করা বন্ধ করলাম।", "tumi": "টাইপ বন্ধ।", "tui": "টাইপ বন্ধ।"},
     "not_found": {"apni": "{q} খুঁজে পাইনি।", "tumi": "{q} খুঁজে পাইনি।", "tui": "{q} পাইনি রে।"},
 }
+BN.update({
+    "s_listening": {k: "শুনছি…" for k in ("apni", "tumi", "tui")},
+    "s_thinking": {"apni": "একটু অপেক্ষা করুন…", "tumi": "একটু অপেক্ষা করো…", "tui": "একটু দাঁড়া…"},
+    "s_working": {k: "করছি…" for k in ("apni", "tumi", "tui")},
+    "s_done": {k: "হয়ে গেছে ✓" for k in ("apni", "tumi", "tui")},
+})
 EN = {
     "hello": {"apni": "Hello {t}, I am ready.", "tumi": "Hello {t}, I'm ready.", "tui": "Hey {t}, ready!"},
     "listening": {"apni": "Yes {t}?", "tumi": "Yes {t}?", "tui": "Yeah?"},
@@ -30,7 +36,15 @@ EN = {
 }
 
 
-def reply(key, settings, **kw):
-    table = BN if settings.get("reply_language") == "bn" else EN
+def reply(key, settings, lang=None, **kw):
+    table = BN if (lang or settings.get("reply_language")) == "bn" else EN
     style = settings.get("jarvis_style") or "tumi"
     return table.get(key, {}).get(style, "").format(t=settings.get("user_title") or "Boss", **kw)
+
+
+EN.update({
+    "s_listening": {k: "Listening…" for k in ("apni", "tumi", "tui")},
+    "s_thinking": {k: "One moment…" for k in ("apni", "tumi", "tui")},
+    "s_working": {k: "On it…" for k in ("apni", "tumi", "tui")},
+    "s_done": {k: "Done ✓" for k in ("apni", "tumi", "tui")},
+})

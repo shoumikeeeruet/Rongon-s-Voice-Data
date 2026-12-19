@@ -151,6 +151,7 @@ class PhoneLink:
     async def _handler(self, ws):
         device = "phone"
         fobj = None
+        streaming = False
         try:
             first = json.loads(await asyncio.wait_for(ws.recv(), 15))
             if first.get("type") != "hello":
@@ -180,6 +181,7 @@ class PhoneLink:
             log.info("phone connected: %s", device)
 
             audio, mode, fobj, fpath, fsize = None, "command", None, None, 0
+            streaming = False
             loop = asyncio.get_running_loop()
 
             async def reply(obj):
@@ -192,6 +194,8 @@ class PhoneLink:
                         fsize += len(msg)
                     elif audio is not None:
                         audio.append(bytes(msg))
+                    elif streaming:
+                        self.ctl.wake.feed(bytes(msg))
                     continue
                 m = json.loads(msg)
                 t = m.get("type")
@@ -280,6 +284,14 @@ class PhoneLink:
                     self.ctl.state.emit("Ready")
                 elif t == "answer":
                     self.ctl.answer(bool(m.get("ok")))
+                elif t == "stream_start":
+                    streaming = True
+                    self.ctl.wake_stream(True, device)
+                elif t == "stream_stop":
+                    streaming = False
+                    self.ctl.wake_stream(False, device)
+                elif t == "wake":
+                    self.ctl.wake.manual_wake()
                 elif t == "stop":
                     self.ctl.stop_task()
                 elif t == "ping":
@@ -293,6 +305,11 @@ class PhoneLink:
             except Exception:
                 pass
             self.prefs.pop(ws, None)
+            try:
+                if streaming:
+                    self.ctl.wake_stream(False, device)
+            except Exception:
+                pass
             if ws in self.clients:
                 self.clients.discard(ws)
                 self._notify_count()

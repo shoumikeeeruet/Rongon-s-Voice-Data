@@ -26,6 +26,7 @@ object Mic {
     private val main = Handler(Looper.getMainLooper())
 
     fun toggle(mode: String) {
+        if (ListenService.running && mode == "command" && !recording) { Link.wakeNow(); return }
         if (recording) stopRequested = true else start(mode)
     }
 

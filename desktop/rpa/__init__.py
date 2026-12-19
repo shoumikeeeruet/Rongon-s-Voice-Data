@@ -1,8 +1,16 @@
 APP_NAME = "Rongon's Personal Assistant"
 APP_ID = "RongonsPersonalAssistant"
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 WHATS_NEW = {
+    "1.4.0": [
+        "Always listening: turn on 👂 in the phone app, then just say \"Jarvis …\" (the phone mic stays on, also with the screen off)",
+        "\"Jarvis\" is checked offline on the PC (small model, downloaded once); nothing goes to Gemini before you say it",
+        "Saying \"Jarvis\" during a screen task stops it",
+        "Reply pop-up above the tray that updates: শুনছি… → একটু অপেক্ষা করো… → ক্রোম খুলছি → হয়ে গেছে ✓",
+        "Jarvis answers in the language you used (Bangla or English)",
+        "Settings: choose replies by pop-up, voice or both",
+    ],
     "1.3.0": [
         "Screen mode: if no fixed command fits, Jarvis looks at the screen and clicks/types step by step (speaks each step)",
         "Asks before sending, deleting/moving, installing/settings and paying; never types passwords or card numbers",

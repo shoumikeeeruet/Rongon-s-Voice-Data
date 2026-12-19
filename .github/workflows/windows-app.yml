@@ -35,7 +35,7 @@ jobs:
 
       - name: Import check
         working-directory: desktop
-        run: python -c "import rpa.config, rpa.gemini, rpa.chat, rpa.remote, rpa.pcactions, rpa.browser, rpa.agent, rpa.powershell, uiautomation, websockets, rpa.commands, rpa.memory, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, piper_tts; print('imports ok')"
+        run: python -c "import rpa.config, rpa.gemini, rpa.chat, rpa.remote, rpa.pcactions, rpa.browser, rpa.agent, rpa.powershell, uiautomation, vosk, rpa.wake, rpa.popup, websockets, rpa.commands, rpa.memory, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, piper_tts; print('imports ok')"
 
       - name: PyInstaller
         working-directory: desktop
@@ -45,6 +45,7 @@ jobs:
           --collect-all onnxruntime
           --collect-all piper_tts
           --collect-all uiautomation
+          --collect-all vosk
           --collect-submodules websockets --hidden-import pyttsx3.drivers.sapi5 --hidden-import win32timezone
           run.py
 

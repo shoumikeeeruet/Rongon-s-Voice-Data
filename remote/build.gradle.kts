@@ -12,8 +12,8 @@ android {
         applicationId = "com.rongon.remote"
         minSdk = 24
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
     }
 
     // Same fixed key as the recorder app, so new builds install over old ones.

@@ -4,6 +4,7 @@ import logging
 import queue
 import re
 import threading
+import time
 import wave
 
 import numpy as np
@@ -20,6 +21,7 @@ class Speaker:
         self.voices = {}
         self.q = queue.Queue()
         self.enabled = True
+        self.quiet_until = 0.0          # wake word ignores sound until then (Jarvis is talking)
         self.sinks = []                 # fn(pcm_int16_bytes, rate, text): e.g. send to the phone
         self.play_local = lambda: True  # False when the phone wants replies only on the phone
         threading.Thread(target=self._loop, daemon=True).start()
@@ -72,6 +74,7 @@ class Speaker:
         with wave.open(buf, "rb") as wf:
             rate = wf.getframerate()
             raw = wf.readframes(wf.getnframes())
+        self.quiet_until = time.time() + len(raw) / (2 * rate) + 1.0
         for fn in list(self.sinks):
             try:
                 fn(raw, rate, text)

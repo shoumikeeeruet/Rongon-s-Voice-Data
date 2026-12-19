@@ -12,3 +12,4 @@ pyttsx3==2.98
 pyinstaller==6.11.1
 websockets==14.1
 uiautomation==2.0.20
+vosk==0.3.45

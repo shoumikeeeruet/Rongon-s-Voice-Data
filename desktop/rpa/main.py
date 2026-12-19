@@ -72,6 +72,8 @@ class Controller(QObject):
     close_popup = Signal()
     tray_message = Signal(str)
     chat_switched = Signal()
+    wake_changed = Signal()
+    popup_text = Signal(str, bool)
     models_changed = Signal()
     memory_changed = Signal()
 
@@ -95,12 +97,33 @@ class Controller(QObject):
         from .agent import ScreenAgent
         self.agent = ScreenAgent(self.gem, self.ex, self.browser, settings, self.say, self.confirm, self.chat, self.state)
         self.ex.browser, self.ex.agent = self.browser, self.agent
+        from .wake import WakeListener
+        self.wake = WakeListener(self._on_wake, self._on_wake_command,
+                                 is_quiet_time=lambda: time.time() < self.speaker.quiet_until,
+                                 can_listen=lambda: True)
+        self.wake_streams = set()
 
     # ---------------- helpers
+    @property
+    def lang(self):
+        return self.gem.last_lang or self.s.get("reply_language") or "bn"
+
     def say(self, key_or_text, wait=False, **kw):
-        text = reply(key_or_text, self.s, **kw) or key_or_text
+        """Jarvis answers: in the pop-up, by voice, or both (Settings → Responses)."""
+        text = reply(key_or_text, self.s, lang=self.lang, **kw) or key_or_text
+        if not text:
+            return
         self.chat.add("jarvis", text)
-        self.speaker.say(text, wait=wait)
+        mode = self.s.get("response_mode") or "both"
+        if mode in ("popup", "both"):
+            self.popup_text.emit(text, True)
+        if mode in ("voice", "both"):
+            self.speaker.say(text, wait=wait)
+
+    def status(self, key, final=False):
+        """Short progress line in the pop-up only ('শুনছি…', 'একটু অপেক্ষা করো…', 'হয়ে গেছে ✓')."""
+        if (self.s.get("response_mode") or "both") in ("popup", "both"):
+            self.popup_text.emit(reply(key, self.s, lang=self.lang) or key, final)
 
     def notify(self, text):
         log.info(text)
@@ -183,11 +206,13 @@ class Controller(QObject):
                     self.chat.add("you", typed, via=via or "typed")
                     return self._run_commands([quick], 0)
                 self.state.emit("Thinking…")
+                self.status("s_thinking")
                 heard, cmds, ms = self.gem.command(text=typed)
                 self.chat.add("you", typed, via=via or "typed")
             else:
                 if audio is None:
                     self.state.emit("🎙 Listening…")
+                    self.status("s_listening")
                     beep(880)
                     audio = record_until_silence()
                     beep(660)
@@ -196,10 +221,18 @@ class Controller(QObject):
                         return
                     via = "voice"
                 self.state.emit("Thinking…")
+                self.status("s_thinking")
                 heard, cmds, ms = self.gem.command(audio=audio)
                 self.note(f"You ({via}): {heard or '(nothing heard)'}  [{ms} ms]")
                 self.chat.add("you", heard or "(nothing heard)", via=via, gemini_ms=ms)
+            has_say = any(str(c).startswith("SAY") for c in cmds)
+            if self.gem.last_reply and not has_say:
+                self.say(self.gem.last_reply)
+            elif not has_say:
+                self.status("s_working")
             self._run_commands(cmds, ms)
+            if not has_say and not any(str(c).startswith(("NONE", "SCREEN_TASK")) for c in cmds):
+                self.status("s_done", final=True)
         except GeminiError as e:
             self.notify(str(e))
             self.say("not_understood")
@@ -234,6 +267,43 @@ class Controller(QObject):
                 self._run_commands(more, ms2, rounds + 1)
             except GeminiError as e:
                 self.notify(str(e))
+
+    # ---------------- wake word ("Jarvis") from the phone's always-on mic
+    def wake_stream(self, on, device):
+        (self.wake_streams.add if on else self.wake_streams.discard)(device)
+        if on and not self.wake.ready and self.s.get("wake_enabled"):
+            threading.Thread(target=self._load_wake, daemon=True).start()
+        self.note(f"{'👂 Always listening' if on else 'Stopped listening'} ({device})")
+        self.wake_changed.emit()
+
+    def _load_wake(self):
+        if getattr(self, "_wake_loading", False):
+            return
+        self._wake_loading = True
+        try:
+            self.wake.load(lambda p: self.state.emit(f"Downloading wake word model… {p}%"))
+            self.note(self.wake.status)
+            self.state.emit("Ready — say 'Jarvis'")
+        finally:
+            self._wake_loading = False
+            self.wake_changed.emit()
+
+    def _on_wake(self):
+        if self.agent.running:  # "Jarvis" while a screen task runs = stop it
+            self.stop_task()
+            return False
+        if self.busy.locked() or self.dictating.is_set():
+            return False
+        self.state.emit("🎙 Listening (Jarvis)…")
+        self.status("s_listening")
+        if self.phone:
+            self.phone.broadcast({"type": "wake"})
+        if self.phone is None or self.phone.play_on_pc():
+            threading.Thread(target=beep, args=(880,), daemon=True).start()
+        return True
+
+    def _on_wake_command(self, audio):
+        self._talk(audio=audio, via="Jarvis (phone mic)")
 
     def stop_task(self):
         self.agent.stop()
@@ -473,6 +543,12 @@ def main():
     overlay.timer.timeout.connect(usage_to_phone)
     if settings.get("phone_enabled"):
         phone.start()
+    from .popup import ResponsePopup
+    bubble = ResponsePopup()
+    ctl.popup_text.connect(bubble.show_text)
+    ctl.wake_changed.connect(lambda: win.set_wake_info(
+        f"👂 {ctl.wake.status} — phone mic: {', '.join(ctl.wake_streams)}" if ctl.wake_streams
+        else f"Wake word: phone not streaming ({ctl.wake.status})"))
     ctl.browser.listeners.append(win.ext_status.emit)
     ctl.browser.start()
     win.clear_chat.connect(ctl.chat.clear)

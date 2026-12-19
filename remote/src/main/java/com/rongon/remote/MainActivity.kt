@@ -64,14 +64,15 @@ import androidx.core.content.ContextCompat
 private val Blue = Color(0xFF3A7AFE)
 
 class MainActivity : ComponentActivity() {
-    private val askMic = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    private val askMic = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Link.init(this)
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            askMic.launch(Manifest.permission.RECORD_AUDIO)
-        }
+        val need = mutableListOf(Manifest.permission.RECORD_AUDIO)
+        if (android.os.Build.VERSION.SDK_INT >= 33) need.add(Manifest.permission.POST_NOTIFICATIONS)
+        val missing = need.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
+        if (missing.isNotEmpty()) askMic.launch(missing.toTypedArray())
         handleShare(intent)
         setContent {
             MaterialTheme {
@@ -220,6 +221,13 @@ fun ChatScreen() {
             item { Spacer(Modifier.height(6.dp)) }
         }
 
+        // always listening for "Jarvis"
+        val ctx = LocalContext.current
+        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            FilterChip(selected = ListenService.running, enabled = Link.connected || ListenService.running, onClick = {
+                if (ListenService.running) ListenService.stop(ctx) else ListenService.start(ctx)
+            }, label = { Text(if (ListenService.running) "👂 Always listening — say “Jarvis”" else "👂 Always listen (say “Jarvis”)", fontSize = 13.sp) })
+        }
         // where replies play
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically) {

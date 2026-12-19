@@ -17,7 +17,7 @@ log = logging.getLogger("agent")
 AGENT_RULES = """You control a Windows PC for {title} to finish ONE task. Each turn you get: the task, the steps done so far,
 a screenshot ({w}x{h} pixels), the front window, and a list of clickable elements with ids.
 Reply with ONE next action as JSON:
-{{"say": "<very short sentence in {lang} about this step, {style} style>",
+{{"say": "<very short sentence about this step, in the language of the task ({lang} if unsure), {style} style>",
   "risky": "none|send|delete|install|settings|payment",
   "action": "<one of the actions below>", ...fields}}
 

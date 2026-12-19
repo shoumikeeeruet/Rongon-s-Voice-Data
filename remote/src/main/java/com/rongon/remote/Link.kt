@@ -50,6 +50,7 @@ object Link {
     var memoryLoaded by mutableStateOf(false)
     var sending by mutableStateOf<String?>(null) // file being sent
     private val pending = ArrayList<() -> Unit>() // shares waiting for the connection
+    @Volatile var streamAnnounced = false            // PC knows the always-on mic stream is running
 
     private lateinit var prefs: SharedPreferences
     private lateinit var appContext: Context
@@ -203,6 +204,7 @@ object Link {
                 connected = true
                 pcName = j.optString("pc")
                 status = "Connected to $pcName"
+                streamAnnounced = false
                 sendPrefs()
                 val todo = ArrayList(pending)
                 pending.clear()
@@ -227,6 +229,14 @@ object Link {
             "state" -> pcState = j.optString("text")
             "ask" -> ask = j.optString("q")
             "asked_done" -> ask = null
+            "wake" -> {
+                ListenService.wakeTone()
+                runCatching {
+                    val v = appContext.getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator
+                    if (Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createOneShot(60, 120))
+                    else @Suppress("DEPRECATION") v.vibrate(60)
+                }
+            }
             "speak" -> runCatching {
                 Player.play(android.util.Base64.decode(j.getString("pcm"), android.util.Base64.DEFAULT), j.optInt("rate", 22050))
             }
@@ -301,6 +311,18 @@ object Link {
         if (name == "screenshot") waitingShot = true
         send(o)
     }
+
+    fun streamStart() {
+        if (send(JSONObject().put("type", "stream_start"))) streamAnnounced = true
+    }
+
+    fun streamStop() {
+        send(JSONObject().put("type", "stream_stop"))
+        streamAnnounced = false
+    }
+
+    /** Mic button while always-listening: the next thing you say is a command (no "Jarvis" needed). */
+    fun wakeNow() { send(JSONObject().put("type", "wake")) }
 
     fun stopTask() { send(JSONObject().put("type", "stop")) }
 

@@ -29,6 +29,8 @@ KEEP_TURNS = 16  # past messages sent with each request (keeps it fast and cheap
 RULES = """You are Jarvis, {title}'s voice assistant on a Windows PC. {title} speaks Bangla, Banglish or English.
 Turn each message (voice or text) into commands for the PC app. Reply ONLY with JSON:
 {{"heard": "<exactly what was said, Bangla words in Bangla script, English words in English>",
+  "lang": "bn" or "en" (the language {title} used: Bangla/Banglish = bn, English = en),
+  "reply": "<very short status in that same language, e.g. 'ক্রোম খুলছি' / 'Opening Chrome', 'করছি' / 'On it'. Bangla always in Bangla script. Empty if commands has SAY>",
   "commands": ["<one command per item, in order>"]}}
 
 Commands (exact format, arguments in double quotes where shown):
@@ -61,7 +63,7 @@ Rules:
 - Use earlier messages in this chat to understand "okhane", "oita", "seta" (there / that).
 - If a name matches a saved item below (even roughly), use OPEN_MEMORY / TYPE_MEMORY with the saved name exactly.
 - If the speech is unclear or only noise, return "commands": ["NONE"].
-- SAY text must be in {lang} and talk to {title} using "{style}" style ({style_hint}).
+- SAY and reply text must be in the SAME language {title} just used (Bangla/Banglish -> Bangla script, English -> English), talking to {title} in "{style}" style ({style_hint}).
 - Never invent file paths. Never add commands the user did not ask for.
 - Do EVERYTHING the user asks: if no fixed command fits, use SCREEN_TASK (or RUN_PS for system jobs). Never answer that you can't.
 - "gaan chalao/thamao" with no song name = MEDIA play/pause. "porer gaan" = MEDIA next.
@@ -73,9 +75,10 @@ Saved items in Memory (name [type] (other names)):
 
 STYLE_HINT = {"apni": "respectful, apni-bolchi form", "tumi": "friendly, tumi form", "tui": "very close friend, tui form"}
 
-SCHEMA = {"type": "OBJECT", "properties": {"heard": {"type": "STRING"},
+SCHEMA = {"type": "OBJECT", "properties": {"heard": {"type": "STRING"}, "lang": {"type": "STRING"},
+                                          "reply": {"type": "STRING"},
                                           "commands": {"type": "ARRAY", "items": {"type": "STRING"}}},
-          "required": ["heard", "commands"]}
+          "required": ["heard", "lang", "reply", "commands"]}
 
 
 class GeminiError(Exception):
@@ -195,6 +198,7 @@ class Gemini:
         self.s, self.mem = settings, memory
         self.chats = Chats(settings)
         self._no_thinking_cfg = set()  # models that refused our thinking setting
+        self.last_reply, self.last_lang = "", None
 
     # ---------------- setup
     @property
@@ -332,10 +336,13 @@ class Gemini:
         try:
             j = json.loads(raw)
             heard = str(j.get("heard") or "").strip() or (text or "")
+            self.last_reply = str(j.get("reply") or "").strip()
+            self.last_lang = "en" if str(j.get("lang", "")).lower().startswith("en") else "bn"
             cmds = [str(c).strip() for c in j.get("commands", []) if str(c).strip()]
         except Exception:
             log.warning("not JSON: %r", raw)
             heard, cmds = text or "", [ln.strip() for ln in raw.splitlines() if ln.strip()]
+            self.last_reply = ""
         self.chats.add_turns(heard if audio is not None else text,
                              json.dumps({"heard": heard, "commands": cmds}, ensure_ascii=False))
         log.info("gemini %d ms heard=%r cmds=%r", ms, heard, cmds)

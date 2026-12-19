@@ -361,6 +361,7 @@ class MainWindow(QMainWindow):
             f.addRow(label, sp)
 
         text("user_title", "What Jarvis calls you")
+        combo("response_mode", ["both", "popup", "voice"], "Jarvis replies (pop-up / voice / both)")
         combo("jarvis_style", ["apni", "tumi", "tui"], "Jarvis talks to you with")
         combo("reply_language", ["bn", "en"], "Reply language")
         combo("claude_opens", ["app", "browser"], "'Claude khulo' opens")
@@ -463,10 +464,24 @@ class MainWindow(QMainWindow):
         lay.addWidget(self.phone_info)
         lay.addWidget(self.phone_status)
         lay.addLayout(row)
+        lay.addWidget(QLabel("<h3>Always listening — say “Jarvis”</h3>In the phone app, turn on <b>👂 Always listen</b>. "
+                             "The phone mic then stays on (also with the screen off) and Jarvis wakes up when you say "
+                             "<b>“Jarvis …”</b>. Saying “Jarvis” during a screen task stops it. Only the word “Jarvis” is "
+                             "checked on this PC (offline); nothing goes to Gemini before you say it."))
+        wcb = QCheckBox("Listen for “Jarvis” when the phone streams its mic")
+        wcb.setChecked(bool(self.s.get("wake_enabled")))
+        wcb.toggled.connect(lambda v: self._set("wake_enabled", v))
+        self.wake_info = QLabel("Wake word: not active")
+        self.wake_info.setStyleSheet("font-weight:bold")
+        lay.addWidget(wcb)
+        lay.addWidget(self.wake_info)
         lay.addStretch()
         self.phone_count.connect(lambda n: self.phone_status.setText(
             "No phone connected" if n == 0 else f"📱 {n} phone{'s' if n > 1 else ''} connected"))
         return w
+
+    def set_wake_info(self, text):
+        self.wake_info.setText(text)
 
     def set_phone_info(self, name, ips, code):
         self.phone_code.setText(code)
