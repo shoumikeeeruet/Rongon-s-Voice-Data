@@ -52,6 +52,7 @@ def load(name):
 
 def main():
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+    os.environ["CUDA_VISIBLE_DEVICES"] = "0"  # one GPU: DataParallel gathers full-vocab logits and runs out of memory
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
     # Kaggle ships an old torchao that newer peft refuses to import alongside; it is not needed here.
