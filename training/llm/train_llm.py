@@ -51,6 +51,7 @@ def load(name):
 
 
 def main():
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
     # Kaggle ships an old torchao that newer peft refuses to import alongside; it is not needed here.
@@ -90,8 +91,8 @@ def main():
     model.print_trainable_parameters()
 
     args = TrainingArguments(
-        output_dir="/tmp/llm_ckpt", num_train_epochs=EPOCHS, per_device_train_batch_size=16,
-        gradient_accumulation_steps=2, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=30,
+        output_dir="/tmp/llm_ckpt", num_train_epochs=EPOCHS, per_device_train_batch_size=8,
+        gradient_accumulation_steps=4, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=30,
         logging_steps=50, save_strategy="no", fp16=True, report_to=[], dataloader_num_workers=2)
     Trainer(model=model, args=args, train_dataset=ds_train,
             data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100)).train()
