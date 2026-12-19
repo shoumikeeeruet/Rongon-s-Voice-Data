@@ -83,7 +83,7 @@ def main():
     ds_train = [encode(r) for r in train]
     log(f"max tokens {max(len(x['input_ids']) for x in ds_train)}")
 
-    model = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float32).cuda()
+    model = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float32).cuda()
     model = get_peft_model(model, LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05, task_type="CAUSAL_LM",
                                              target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                                                              "gate_proj", "up_proj", "down_proj"]))
@@ -91,9 +91,8 @@ def main():
 
     args = TrainingArguments(
         output_dir="/tmp/llm_ckpt", num_train_epochs=EPOCHS, per_device_train_batch_size=16,
-        gradient_accumulation_steps=2, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.03,
-        logging_steps=50, save_strategy="no", fp16=True, report_to=[], dataloader_num_workers=2,
-        group_by_length=True)
+        gradient_accumulation_steps=2, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=30,
+        logging_steps=50, save_strategy="no", fp16=True, report_to=[], dataloader_num_workers=2)
     Trainer(model=model, args=args, train_dataset=ds_train,
             data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100)).train()
     log(f"training done in {(time.time() - t0) / 60:.1f} min")
