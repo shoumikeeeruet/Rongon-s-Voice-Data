@@ -1,0 +1,1200 @@
+{"input": "বাক কনভার্টার কীভাবে কাজ করে ইউটিউব এ সার্চ দাও, তারপর হোয়াটসঅ্যাপে সুদীপ্ত কে লিখো আজকে ক্লাস হবে না তারপর মিম জব ফোল্ডার থেকে ল্যাব রিপোর্ট সরিয়ে ডাউনলোডস এ রাখো আর হোয়াটস অ্যাপ খোলো", "output": "SEARCH youtube \"বাক কনভার্টার কীভাবে কাজ করে\"\nWHATSAPP_SEND \"Sudipto\" \"আজকে ক্লাস হবে না\"\nMOVE_FILE \"lab report\" \"mim job folder\" \"downloads\"\nOPEN_APP whatsapp"}
+{"input": "chat gpt er notun update eseche", "output": "NONE"}
+{"input": "i always use claude", "output": "NONE"}
+{"input": "write a leave application, eta gemini ke jiggesh koro tarpor telegram khule dao", "output": "ASK_AI gemini \"write a leave application\"\nOPEN_APP telegram"}
+{"input": "ক্লড অ্যাপ খোলো এরপর একটু সেটিংস চালু করো এরপর জেমিনি কে প্রশ্ন করো যে এই কোডে ভুল কোথায়", "output": "OPEN_APP claude\nOPEN_APP settings\nASK_AI gemini \"এই কোডে ভুল কোথায়\""}
+{"input": "hey jarvis, copy chobi gulo from mim job folder into downloads then give me three viva questions on transformers, ask claude and then can you open claude app", "output": "COPY_FILE \"chobi gulo\" \"mim job folder\" \"downloads\"\nASK_AI claude \"give me three viva questions on transformers\"\nOPEN_APP claude"}
+{"input": "গান থামাও, সাউন্ড সত্তর এ দাও", "output": "MEDIA pause\nVOLUME 70"}
+{"input": "google drive khulo ar ektu claude app chalu koro", "output": "NEW_TAB drive\nOPEN_APP claude"}
+{"input": "ekta screenshot nao, after that resume the music and type in amar phone number then open desktop", "output": "SCREENSHOT\nMEDIA play\nTYPE_MEMORY \"amar phone number\"\nOPEN_FOLDER \"desktop\""}
+{"input": "এখানে আমার ঠিকানা লিখে দাও আর ইউটিউব এ যাও", "output": "TYPE_MEMORY \"amar address\"\nNEW_TAB youtube"}
+{"input": "ei jarvis amar email type koro ar chobi gulo ta lab report folder theke communication folder e copy koro", "output": "TYPE_MEMORY \"amar email\"\nCOPY_FILE \"chobi gulo\" \"lab report folder\" \"communication folder\""}
+{"input": "hey jarvis, type amar email", "output": "TYPE_MEMORY \"amar email\""}
+{"input": "ekhane office er address likhe dao, office er address type koro ar claude ke proshno koro je what is the duty cycle of a buck converter", "output": "TYPE_MEMORY \"office er address\"\nTYPE_MEMORY \"office er address\"\nASK_AI claude \"what is the duty cycle of a buck converter\""}
+{"input": "chrome open koro, duita tab khulo, ektate chat gpt arektate git hub", "output": "OPEN_APP chrome\nNEW_TAB chatgpt\nNEW_TAB github"}
+{"input": "ক্লড কে জিজ্ঞেস করো ভাইভার জন্য কী পড়ব আর অফিসের ঠিকানা টাইপ করো তারপর পরের গান দাও", "output": "ASK_AI claude \"ভাইভার জন্য কী পড়ব\"\nTYPE_MEMORY \"office er address\"\nMEDIA next"}
+{"input": "chobi gulo ta communication folder theke download e copy koro", "output": "COPY_FILE \"chobi gulo\" \"communication folder\" \"downloads\""}
+{"input": "রোভার টিমের ড্রাইভ খোলো তারপর ক্রিকেট খেলার স্কোর গুগল এ সার্চ দাও, সাউন্ড মিউট করো", "output": "OPEN_MEMORY \"rover team er drive\"\nSEARCH google \"ক্রিকেট খেলার স্কোর\"\nVOLUME mute"}
+{"input": "open the lab report folder, after that project er repo ta open koro", "output": "OPEN_FOLDER \"lab report folder\"\nOPEN_MEMORY \"project er repo\""}
+{"input": "project er repo khulo tarpor tab ta kete dao, ekta tab khulo tarpor ekta tab khulo", "output": "OPEN_MEMORY \"project er repo\"\nCLOSE_TAB\nNEW_TAB\nNEW_TAB"}
+{"input": "telegram khule dao, type kora bondho koro, gpt ke proshno koro je why is my esp32 not connecting, tarpor next song", "output": "OPEN_APP telegram\nDICTATE stop\nASK_AI chatgpt \"why is my esp32 not connecting\"\nMEDIA next"}
+{"input": "পরের গান দাও, তারপর নাফিস কে জানাও রাতে কল দিও", "output": "MEDIA next\nWHATSAPP_SEND \"Nafis\" \"রাতে কল দিও\""}
+{"input": "এই জার্ভিস, হোয়াটসঅ্যাপে তানভীর কে লিখো কালকে ল্যাবে দেখা হবে", "output": "WHATSAPP_SEND \"Tanvir\" \"কালকে ল্যাবে দেখা হবে\""}
+{"input": "পরের গান দাও তারপর এখানে আমার রোল নম্বর লিখে দাও তারপর ক্লড কে জিজ্ঞেস করো আজকে কী রান্না করা যায়", "output": "MEDIA next\nTYPE_MEMORY \"amar roll number\"\nASK_AI claude \"আজকে কী রান্না করা যায়\""}
+{"input": "ক্লড কে প্রশ্ন করো যে এই কোডে ভুল কোথায় তারপর আগের গানটা দাও আর ক্লড কে প্রশ্ন করো যে মডুলেশন কত প্রকার তারপর do type", "output": "ASK_AI claude \"এই কোডে ভুল কোথায়\"\nMEDIA previous\nASK_AI claude \"মডুলেশন কত প্রকার\"\nDICTATE en"}
+{"input": "google search best laptop under 80k, open the project er repo then youtube search how to write a lab report", "output": "SEARCH google \"best laptop under 80k\"\nOPEN_MEMORY \"project er repo\"\nSEARCH youtube \"how to write a lab report\""}
+{"input": "ডেস্কটপ থেকে ল্যাব রিপোর্ট সরিয়ে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ রাখো", "output": "MOVE_FILE \"lab report\" \"desktop\" \"power electronics folder\""}
+{"input": "next song dao erpor how to write a lab report you tube e khojo erpor notun tab e gmail kholo, ektu chrome chalu koro", "output": "MEDIA next\nSEARCH youtube \"how to write a lab report\"\nNEW_TAB gmail\nOPEN_APP chrome"}
+{"input": "টাইপ করো, টাইপ করা বন্ধ করো আর একটা স্ক্রিনশট নাও", "output": "DICTATE bn\nDICTATE stop\nSCREENSHOT"}
+{"input": "hey jarvis, stop the song", "output": "MEDIA pause"}
+{"input": "routine er link khulo, desktop theke notes copy kore mim job folder e rakho", "output": "OPEN_MEMORY \"routine er link\"\nCOPY_FILE \"notes\" \"desktop\" \"mim job folder\""}
+{"input": "whatsapp e Ammu ke likho see you in the lab tomorrow tarpor ekta notun tab kholo", "output": "WHATSAPP_SEND \"Ammu\" \"see you in the lab tomorrow\"\nNEW_TAB"}
+{"input": "জেমিনি কে প্রশ্ন করো যে পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ", "output": "ASK_AI gemini \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\""}
+{"input": "move cv from documents into desktop", "output": "MOVE_FILE \"cv\" \"documents\" \"desktop\""}
+{"input": "give me three viva questions on transformers, eta chatgpt ke jiggesh koro আর ক্লাস টেস্টের শিট টা ওপেন করো", "output": "ASK_AI chatgpt \"give me three viva questions on transformers\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "mute the sound, launch notepad, message Abbu ami dosh minute e ashchi", "output": "VOLUME mute\nOPEN_APP notepad\nWHATSAPP_SEND \"Abbu\" \"ami dosh minute e ashchi\""}
+{"input": "ল্যাব রিপোর্ট টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে কমিউনিকেশন ফোল্ডার এ কপি করো", "output": "COPY_FILE \"lab report\" \"power electronics folder\" \"communication folder\""}
+{"input": "প্রজেক্টের রিপো খোলো তারপর পাওয়ার ইলেকট্রনিক্স লেকচার গুগল এ সার্চ দাও", "output": "OPEN_MEMORY \"project er repo\"\nSEARCH google \"পাওয়ার ইলেকট্রনিক্স লেকচার\""}
+{"input": "jarvis, volume 100 koro", "output": "VOLUME 100"}
+{"input": "ক্লাস টেস্টের শিট টা ওপেন করো আর আমার ঠিকানা টাইপ করো আর প্রজেক্টের রিপো খোলো এরপর এখানে আমার ফোন নম্বর লিখে দাও", "output": "OPEN_MEMORY \"class test er sheet\"\nTYPE_MEMORY \"amar address\"\nOPEN_MEMORY \"project er repo\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "জার্ভিস, সুদীপ্ত কে মেসেজ দাও যে নোটটা রেডি করেছ কিনা আর হোয়াটসঅ্যাপে সুদীপ্ত কে লিখো কালকে ল্যাবে দেখা হবে", "output": "WHATSAPP_SEND \"Sudipto\" \"নোটটা রেডি করেছ কিনা\"\nWHATSAPP_SEND \"Sudipto\" \"কালকে ল্যাবে দেখা হবে\""}
+{"input": "jarvis, ask gemini explain amplitude modulation simply and then type amar email", "output": "ASK_AI gemini \"explain amplitude modulation simply\"\nTYPE_MEMORY \"amar email\""}
+{"input": "ট্যাবটা কেটে দাও এরপর ডু টাইপ", "output": "CLOSE_TAB\nDICTATE en"}
+{"input": "এই জার্ভিস, একটা নতুন ট্যাব খোলো, তারপর চ্যাটজিপিটি কে জিজ্ঞেস করো মডুলেশন কত প্রকার এরপর একটা ট্যাব খুলো", "output": "NEW_TAB\nASK_AI chatgpt \"মডুলেশন কত প্রকার\"\nNEW_TAB"}
+{"input": "ms excel khulo ar notun tab e google drive kholo, tarpor type bondho", "output": "OPEN_APP excel\nNEW_TAB drive\nDICTATE stop"}
+{"input": "play the last song again, after that open the power electronics folder", "output": "MEDIA previous\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "jarvis, volume komao erpor spotify ta khulo to", "output": "VOLUME down\nOPEN_APP spotify"}
+{"input": "open up ms excel please, open up settings please", "output": "OPEN_APP excel\nOPEN_APP settings"}
+{"input": "do type tarpor youtube e tasnim lofi bangla search koro tarpor next song dao, tarpor volume komao", "output": "DICTATE en\nSEARCH youtube \"tasnim lofi bangla\"\nMEDIA next\nVOLUME down"}
+{"input": "deepseek e jao ar awaj komao", "output": "NEW_TAB deepseek\nVOLUME down"}
+{"input": "tab ta kete dao erpor notun tab e chatgpt kholo", "output": "CLOSE_TAB\nNEW_TAB chatgpt"}
+{"input": "type koro, whatsapp e Tanvir ke likho see you in the lab tomorrow, open a new tab", "output": "DICTATE bn\nWHATSAPP_SEND \"Tanvir\" \"see you in the lab tomorrow\"\nNEW_TAB"}
+{"input": "নতুন ট্যাবে জিমেইল খোলো আর রাজশাহীর ট্রেনের সময় ইউটিউব এ সার্চ দাও", "output": "NEW_TAB gmail\nSEARCH youtube \"রাজশাহীর ট্রেনের সময়\""}
+{"input": "ভাইভার জন্য কী পড়ব, এটা জেমিনি কে জিজ্ঞেস করো আর পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো", "output": "ASK_AI gemini \"ভাইভার জন্য কী পড়ব\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "jarvis, gpt ke jiggesh koro what is the duty cycle of a buck converter ar gemini ke proshno koro je write a leave application", "output": "ASK_AI chatgpt \"what is the duty cycle of a buck converter\"\nASK_AI gemini \"write a leave application\""}
+{"input": "open chrome, open two tabs, one with kaggle and the other with google", "output": "OPEN_APP chrome\nNEW_TAB kaggle\nNEW_TAB google"}
+{"input": "নাফিস কে মেসেজ দাও যে রাতে কল দিও", "output": "WHATSAPP_SEND \"Nafis\" \"রাতে কল দিও\""}
+{"input": "জেমিনি কে প্রশ্ন করো যে এই কোডে ভুল কোথায় তারপর টেলিগ্রাম টা খোলো তো আর power electronics folder khulo, এখানে আমার ফোন নম্বর লিখে দাও", "output": "ASK_AI gemini \"এই কোডে ভুল কোথায়\"\nOPEN_APP telegram\nOPEN_FOLDER \"power electronics folder\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "টাইপ করো এরপর এই ট্যাবটা বন্ধ করো আর আগের গানটা দাও", "output": "DICTATE bn\nCLOSE_TAB\nMEDIA previous"}
+{"input": "copy the lab report from communication er folder to power electronics folder", "output": "COPY_FILE \"lab report\" \"communication folder\" \"power electronics folder\""}
+{"input": "jarvis, gaan chalao tarpor rover team er drive ta open koro tarpor you tube e esp32 bluetooth example search koro, google e esp32 bluetooth example likhe search dao", "output": "MEDIA play\nOPEN_MEMORY \"rover team er drive\"\nSEARCH youtube \"esp32 bluetooth example\"\nSEARCH google \"esp32 bluetooth example\""}
+{"input": "ল্যাব রিপোর্ট ফোল্ডার খোলো, notepad khule dao", "output": "OPEN_FOLDER \"lab report folder\"\nOPEN_APP notepad"}
+{"input": "telegram khulo, screenshot nao, volume barao, tarpor notepad khulo", "output": "OPEN_APP telegram\nSCREENSHOT\nVOLUME up\nOPEN_APP notepad"}
+{"input": "hey jarvis, open lab report folder", "output": "OPEN_FOLDER \"lab report folder\""}
+{"input": "Rafi ke janao see you in the lab tomorrow, tarpor communication er folder theke lab report move kore pictures e rakho", "output": "WHATSAPP_SEND \"Rafi\" \"see you in the lab tomorrow\"\nMOVE_FILE \"lab report\" \"communication folder\" \"pictures\""}
+{"input": "jarvis, play music, after that search taylor swift new song on you tube, after that search python list comprehension on youtube then previous song", "output": "MEDIA play\nSEARCH youtube \"taylor swift new song\"\nSEARCH youtube \"python list comprehension\"\nMEDIA previous"}
+{"input": "volume 50 koro ar Nusrat ke msg dao je see you in the lab tomorrow", "output": "VOLUME 50\nWHATSAPP_SEND \"Nusrat\" \"see you in the lab tomorrow\""}
+{"input": "lab report ta documents theke lab report folder e copy koro", "output": "COPY_FILE \"lab report\" \"documents\" \"lab report folder\""}
+{"input": "নাফিস কে জানাও নোটটা রেডি করেছ কিনা, গান প্লে করো তারপর এখানে অফিসের ঠিকানা লিখে দাও, তারপর হোয়াটসঅ্যাপে আরিফ স্যার কে লিখো রাতে কল দিও", "output": "WHATSAPP_SEND \"Nafis\" \"নোটটা রেডি করেছ কিনা\"\nMEDIA play\nTYPE_MEMORY \"office er address\"\nWHATSAPP_SEND \"Arif sir\" \"রাতে কল দিও\""}
+{"input": "type koro, after that open pictures", "output": "DICTATE bn\nOPEN_FOLDER \"pictures\""}
+{"input": "communication folder theke result er pdf copy kore pictures e rakho আর ঋষি ভাইয়ের ড্রাইভ লিংক খোলো", "output": "COPY_FILE \"result er pdf\" \"communication folder\" \"pictures\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "youtube e matlab plot tutorial likhe search dao, tarpor communication er folder ta open koro", "output": "SEARCH youtube \"matlab plot tutorial\"\nOPEN_FOLDER \"communication folder\""}
+{"input": "search arduino servo tutorial on youtube and then start powerpoint", "output": "SEARCH youtube \"arduino servo tutorial\"\nOPEN_APP powerpoint"}
+{"input": "launch settings then open rishi vai er drive link", "output": "OPEN_APP settings\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "jarvis, gaan thamao, awaj komao, tarpor next song dao", "output": "MEDIA pause\nVOLUME down\nMEDIA next"}
+{"input": "ক্লাস টেস্টের শিট টা ওপেন করো তারপর প্রজেক্টের রিপো খোলো", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_MEMORY \"project er repo\""}
+{"input": "claude khulo", "output": "NEW_TAB claude"}
+{"input": "notun tab e claude kholo", "output": "NEW_TAB claude"}
+{"input": "সাউন্ড একটু বাড়াও এরপর স্ক্রিনশট নাও", "output": "VOLUME up\nSCREENSHOT"}
+{"input": "নতুন ট্যাবে ফেসবুক খোলো, তারপর রাফি কে জানাও আমি দশ মিনিটে আসছি", "output": "NEW_TAB facebook\nWHATSAPP_SEND \"Rafi\" \"আমি দশ মিনিটে আসছি\""}
+{"input": "গান চালাও এরপর পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো, তারপর টাইপ করো, তারপর গুগল এ ক্রিকেট খেলার স্কোর সার্চ করো", "output": "MEDIA play\nOPEN_FOLDER \"power electronics folder\"\nDICTATE bn\nSEARCH google \"ক্রিকেট খেলার স্কোর\""}
+{"input": "jarvis, message Abbu see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Abbu\" \"see you in the lab tomorrow\""}
+{"input": "Rafi ke msg dao je did you finish the report", "output": "WHATSAPP_SEND \"Rafi\" \"did you finish the report\""}
+{"input": "google e jao tarpor mim job folder theke result er pdf copy kore desktop e rakho ar notes ta mim job folder theke desktop e move koro", "output": "NEW_TAB google\nCOPY_FILE \"result er pdf\" \"mim job folder\" \"desktop\"\nMOVE_FILE \"notes\" \"mim job folder\" \"desktop\""}
+{"input": "আওয়াজ কমাও আর সাউন্ড চল্লিশ এ দাও", "output": "VOLUME down\nVOLUME 40"}
+{"input": "ডিপসিক এ যাও তারপর ল্যাব রিপোর্ট ফোল্ডার থেকে ল্যাব রিপোর্ট সরিয়ে ডকুমেন্টস এ রাখো তারপর type bondho", "output": "NEW_TAB deepseek\nMOVE_FILE \"lab report\" \"lab report folder\" \"documents\"\nDICTATE stop"}
+{"input": "go to git hub then open the mim job folder, how do i fix a python import error, ask deepseek, after that open office er notice", "output": "NEW_TAB github\nOPEN_FOLDER \"mim job folder\"\nASK_AI deepseek \"how do i fix a python import error\"\nOPEN_MEMORY \"office er notice\""}
+{"input": "ক্লড এ যাও আর আম্মু কে মেসেজ দাও যে ফাইলটা পাঠিয়ে দাও", "output": "NEW_TAB claude\nWHATSAPP_SEND \"Ammu\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "সাকিব কে মেসেজ দাও যে রাতে কল দিও আর ইউটিউব এ বাক কনভার্টার কীভাবে কাজ করে সার্চ করো", "output": "WHATSAPP_SEND \"Sakib\" \"রাতে কল দিও\"\nSEARCH youtube \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "জার্ভিস, গুগল এ নতুন বাংলা গান খোঁজো", "output": "SEARCH google \"নতুন বাংলা গান\""}
+{"input": "how do i fix a python import error, eta gpt ke jiggesh koro ar type koro ar notun tab e google kholo", "output": "ASK_AI chatgpt \"how do i fix a python import error\"\nDICTATE bn\nNEW_TAB google"}
+{"input": "settings open koro erpor type koro, tarpor notepad khulo", "output": "OPEN_APP settings\nDICTATE bn\nOPEN_APP notepad"}
+{"input": "type koro, type koro", "output": "DICTATE bn\nDICTATE bn"}
+{"input": "desktop ta open koro, tarpor class test er sheet khulo", "output": "OPEN_FOLDER \"desktop\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "ask deepseek why is my esp32 not connecting", "output": "ASK_AI deepseek \"why is my esp32 not connecting\""}
+{"input": "hey jarvis, launch claude, stop typing and then launch whatsapp", "output": "OPEN_APP claude\nDICTATE stop\nOPEN_APP whatsapp"}
+{"input": "jarvis, tab ta kete dao ar tab ta kete dao, do type", "output": "CLOSE_TAB\nCLOSE_TAB\nDICTATE en"}
+{"input": "আরিফ স্যার কে জানাও আজকে ক্লাস হবে না এরপর স্পটিফাই খোলো", "output": "WHATSAPP_SEND \"Arif sir\" \"আজকে ক্লাস হবে না\"\nOPEN_APP spotify"}
+{"input": "close this tab then close this tab and then এখানে অফিসের ঠিকানা লিখে দাও, after that you tube search matlab plot tutorial", "output": "CLOSE_TAB\nCLOSE_TAB\nTYPE_MEMORY \"office er address\"\nSEARCH youtube \"matlab plot tutorial\""}
+{"input": "ছবিগুলো টা ছবির ফোল্ডার থেকে ডকুমেন্টস এ মুভ করো", "output": "MOVE_FILE \"chobi gulo\" \"pictures\" \"documents\""}
+{"input": "arduino servo tutorial youtube e khojo, tarpor ektu notepad chalu koro", "output": "SEARCH youtube \"arduino servo tutorial\"\nOPEN_APP notepad"}
+{"input": "copy presentation from desktop into power electronics folder, after that ask gpt explain amplitude modulation simply", "output": "COPY_FILE \"presentation\" \"desktop\" \"power electronics folder\"\nASK_AI chatgpt \"explain amplitude modulation simply\""}
+{"input": "sound ektu barao, ms word ta khulo to erpor ei tab ta bondho koro", "output": "VOLUME up\nOPEN_APP word\nCLOSE_TAB"}
+{"input": "hey jarvis, open a tab and stop typing, after that ask gpt this: what is the duty cycle of a buck converter", "output": "NEW_TAB\nDICTATE stop\nASK_AI chatgpt \"what is the duty cycle of a buck converter\""}
+{"input": "পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো আর পাওয়ার ইলেকট্রনিক্স ফোল্ডার খোলো", "output": "OPEN_FOLDER \"power electronics folder\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "গান প্লে করো, তারপর গান বন্ধ করো", "output": "MEDIA play\nMEDIA pause"}
+{"input": "জেমিনি কে জিজ্ঞেস করো মডুলেশন কত প্রকার, গান থামাও আর গুগল এ ফুরিয়ার ট্রান্সফর্ম বাংলায় খোঁজো, প্রেজেন্টেশন টা পিকচার্স থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো", "output": "ASK_AI gemini \"মডুলেশন কত প্রকার\"\nMEDIA pause\nSEARCH google \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\"\nCOPY_FILE \"presentation\" \"pictures\" \"power electronics folder\""}
+{"input": "hey jarvis, set volume to 50 and then move the notes from communication er folder to downloads", "output": "VOLUME 50\nMOVE_FILE \"notes\" \"communication folder\" \"downloads\""}
+{"input": "look up arduino servo tutorial on google and then take a screenshot and then set volume to 100", "output": "SEARCH google \"arduino servo tutorial\"\nSCREENSHOT\nVOLUME 100"}
+{"input": "ক্যাগল এ যাও আর ট্যাবটা কেটে দাও", "output": "NEW_TAB kaggle\nCLOSE_TAB"}
+{"input": "ask gpt this: what is the duty cycle of a buck converter and then open claude app then ask deep seek this: how do i fix a python import error", "output": "ASK_AI chatgpt \"what is the duty cycle of a buck converter\"\nOPEN_APP claude\nASK_AI deepseek \"how do i fix a python import error\""}
+{"input": "open chrome, open two tabs, one with google and the other with you tube, then search lofi study music on google", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB youtube\nSEARCH google \"lofi study music\""}
+{"input": "copy presentation from power electronics folder into downloads and then start word", "output": "COPY_FILE \"presentation\" \"power electronics folder\" \"downloads\"\nOPEN_APP word"}
+{"input": "launch matlab, close the tab and go to deepseek", "output": "OPEN_APP matlab\nCLOSE_TAB\nNEW_TAB deepseek"}
+{"input": "পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে প্রেজেন্টেশন সরিয়ে ডেস্কটপ এ রাখো", "output": "MOVE_FILE \"presentation\" \"power electronics folder\" \"desktop\""}
+{"input": "turn it down, after that start whatsapp", "output": "VOLUME down\nOPEN_APP whatsapp"}
+{"input": "জার্ভিস, ডিপসিক কে জিজ্ঞেস করো একটা ছুটির আবেদন লিখে দাও", "output": "ASK_AI deepseek \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "file explorer ta khulo to erpor google e fourier transform explained likhe search dao", "output": "OPEN_APP explorer\nSEARCH google \"fourier transform explained\""}
+{"input": "jarvis, gaan thamao erpor git hub e jao", "output": "MEDIA pause\nNEW_TAB github"}
+{"input": "notun tab e linkedin kholo ar buck converter working principle you tube e khojo ar gemini ke jiggesh koro summarize ohm's law", "output": "NEW_TAB linkedin\nSEARCH youtube \"buck converter working principle\"\nASK_AI gemini \"summarize ohm's law\""}
+{"input": "পাওয়ারপয়েন্ট খুলে দাও তারপর ইউটিউব এ বাক কনভার্টার কীভাবে কাজ করে খোঁজো আর আওয়াজ কমাও এরপর ভাইভার জন্য কী পড়ব, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "OPEN_APP powerpoint\nSEARCH youtube \"বাক কনভার্টার কীভাবে কাজ করে\"\nVOLUME down\nASK_AI deepseek \"ভাইভার জন্য কী পড়ব\""}
+{"input": "tell Mim did you finish the report", "output": "WHATSAPP_SEND \"Mim\" \"did you finish the report\""}
+{"input": "সাউন্ড একটু বাড়াও আর আমার ফোন নম্বর টাইপ করো তারপর ছবির ফোল্ডার খোলো", "output": "VOLUME up\nTYPE_MEMORY \"amar phone number\"\nOPEN_FOLDER \"pictures\""}
+{"input": "এই জার্ভিস, গান বন্ধ করো, নাফিস কে জানাও আমি দশ মিনিটে আসছি এরপর ফেসবুক ওপেন করো তারপর ডু টাইপ", "output": "MEDIA pause\nWHATSAPP_SEND \"Nafis\" \"আমি দশ মিনিটে আসছি\"\nNEW_TAB facebook\nDICTATE en"}
+{"input": "claude e jao, deepseek ke jiggesh koro how do i fix a python import error", "output": "NEW_TAB claude\nASK_AI deepseek \"how do i fix a python import error\""}
+{"input": "ট্যাবটা কেটে দাও, তারপর ডু টাইপ আর ভলিউম বাড়াও আর একটু নোটপ্যাড চালু করো", "output": "CLOSE_TAB\nDICTATE en\nVOLUME up\nOPEN_APP notepad"}
+{"input": "close this tab, after that take a screenshot, open up notepad please", "output": "CLOSE_TAB\nSCREENSHOT\nOPEN_APP notepad"}
+{"input": "এই জার্ভিস, স্ক্রিনশট নাও", "output": "SCREENSHOT"}
+{"input": "সিভি টা ডেস্কটপ থেকে ডকুমেন্টস এ কপি করো আর সুদীপ্ত কে মেসেজ দাও যে আমি দশ মিনিটে আসছি", "output": "COPY_FILE \"cv\" \"desktop\" \"documents\"\nWHATSAPP_SEND \"Sudipto\" \"আমি দশ মিনিটে আসছি\""}
+{"input": "এই জার্ভিস, পাওয়ারপয়েন্ট টা খোলো তো আর অ্যাসাইনমেন্ট টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে মিম জব ফোল্ডার এ মুভ করো এরপর ডাউনলোডস খোলো", "output": "OPEN_APP powerpoint\nMOVE_FILE \"assignment\" \"power electronics folder\" \"mim job folder\"\nOPEN_FOLDER \"downloads\""}
+{"input": "start telegram, open claude app and open rover team er drive and open a tab", "output": "OPEN_APP telegram\nOPEN_APP claude\nOPEN_MEMORY \"rover team er drive\"\nNEW_TAB"}
+{"input": "Sakib ke janao file ta pathiye dao tarpor mute koro", "output": "WHATSAPP_SEND \"Sakib\" \"file ta pathiye dao\"\nVOLUME mute"}
+{"input": "ekta tab khulo এরপর ভলিউম সত্তর করো", "output": "NEW_TAB\nVOLUME 70"}
+{"input": "রেজাল্টের পিডিএফ টা ল্যাব রিপোর্ট ফোল্ডার থেকে কমিউনিকেশন ফোল্ডার এ কপি করো", "output": "COPY_FILE \"result er pdf\" \"lab report folder\" \"communication folder\""}
+{"input": "সাউন্ড মিউট করো তারপর জেমিনি কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী", "output": "VOLUME mute\nASK_AI gemini \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "open desktop, after that tell Tanvir ajke class hobe na", "output": "OPEN_FOLDER \"desktop\"\nWHATSAPP_SEND \"Tanvir\" \"ajke class hobe na\""}
+{"input": "লিংকডইন ওপেন করো, ট্যাবটা কেটে দাও, ট্যাবটা কেটে দাও এরপর write a leave application, eta claude ke jiggesh koro", "output": "NEW_TAB linkedin\nCLOSE_TAB\nCLOSE_TAB\nASK_AI claude \"write a leave application\""}
+{"input": "open fb", "output": "NEW_TAB facebook"}
+{"input": "play the last song again then tell Rishi vai ajke class hobe na then copy assignment from communication folder into power electronics folder", "output": "MEDIA previous\nWHATSAPP_SEND \"Rishi vai\" \"ajke class hobe na\"\nCOPY_FILE \"assignment\" \"communication folder\" \"power electronics folder\""}
+{"input": "ekta tab khulo, pictures khulo", "output": "NEW_TAB\nOPEN_FOLDER \"pictures\""}
+{"input": "জার্ভিস, ঋষি ভাইয়ের ড্রাইভ লিংক টা ওপেন করো আর সহজ বিরিয়ানি রেসিপি ইউটিউব এ সার্চ দাও", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nSEARCH youtube \"সহজ বিরিয়ানি রেসিপি\""}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ক্যাগল আরেকটাতে চ্যাটজিপিটি", "output": "OPEN_APP chrome\nNEW_TAB kaggle\nNEW_TAB chatgpt"}
+{"input": "deep seek ke jiggesh koro how do i fix a python import error tarpor message Mim call me tonight ar new tab dao", "output": "ASK_AI deepseek \"how do i fix a python import error\"\nWHATSAPP_SEND \"Mim\" \"call me tonight\"\nNEW_TAB"}
+{"input": "type in office er address", "output": "TYPE_MEMORY \"office er address\""}
+{"input": "নুসরাত কে মেসেজ দাও যে আজকে ক্লাস হবে না, তারপর রাফি কে মেসেজ দাও যে ফাইলটা পাঠিয়ে দাও", "output": "WHATSAPP_SEND \"Nusrat\" \"আজকে ক্লাস হবে না\"\nWHATSAPP_SEND \"Rafi\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "jarvis, ask deep seek what is the duty cycle of a buck converter, after that start claude", "output": "ASK_AI deepseek \"what is the duty cycle of a buck converter\"\nOPEN_APP claude"}
+{"input": "একটা স্ক্রিনশট নাও, তারপর ইএসপি থার্টি টু প্রজেক্ট ইউটিউব এ সার্চ দাও আর ডাউনলোডস টা ওপেন করো", "output": "SCREENSHOT\nSEARCH youtube \"ইএসপি থার্টি টু প্রজেক্ট\"\nOPEN_FOLDER \"downloads\""}
+{"input": "এই জার্ভিস, আব্বু কে জানাও রাতে কল দিও", "output": "WHATSAPP_SEND \"Abbu\" \"রাতে কল দিও\""}
+{"input": "tell Abbu ajke class hobe na", "output": "WHATSAPP_SEND \"Abbu\" \"ajke class hobe na\""}
+{"input": "excel khule dao", "output": "OPEN_APP excel"}
+{"input": "explain amplitude modulation simply, eta gpt ke jiggesh koro ar amar roll number type koro", "output": "ASK_AI chatgpt \"explain amplitude modulation simply\"\nTYPE_MEMORY \"amar roll number\""}
+{"input": "power electronics folder theke lab report move kore desktop e rakho erpor Sudipto ke msg dao je did you finish the report, tab ta kete dao", "output": "MOVE_FILE \"lab report\" \"power electronics folder\" \"desktop\"\nWHATSAPP_SEND \"Sudipto\" \"did you finish the report\"\nCLOSE_TAB"}
+{"input": "microsoft word open koro tarpor ektu calculator chalu koro", "output": "OPEN_APP word\nOPEN_APP calculator"}
+{"input": "jarvis, search lofi study music on google", "output": "SEARCH google \"lofi study music\""}
+{"input": "open chrome, open two tabs, one with youtube and the other with deep seek", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB deepseek"}
+{"input": "stop typing, take a screenshot and open gmail", "output": "DICTATE stop\nSCREENSHOT\nNEW_TAB gmail"}
+{"input": "Sakib ke janao see you in the lab tomorrow erpor gaan chalao", "output": "WHATSAPP_SEND \"Sakib\" \"see you in the lab tomorrow\"\nMEDIA play"}
+{"input": "matlab plot tutorial you tube e khojo, notun tab e claude kholo", "output": "SEARCH youtube \"matlab plot tutorial\"\nNEW_TAB claude"}
+{"input": "ট্যাবটা কেটে দাও, তারপর সাউন্ড মিউট করো", "output": "CLOSE_TAB\nVOLUME mute"}
+{"input": "পাওয়ারপয়েন্ট আমার ভালো লাগে না", "output": "NONE"}
+{"input": "এই জার্ভিস, আমার ঠিকানা টাইপ করো", "output": "TYPE_MEMORY \"amar address\""}
+{"input": "জার্ভিস, ক্লড কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী", "output": "ASK_AI claude \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "আম্মু খেতে ডাকছে", "output": "NONE"}
+{"input": "volume 100 then tell nafis file ta pathiye dao", "output": "VOLUME 100\nWHATSAPP_SEND \"Nafis\" \"file ta pathiye dao\""}
+{"input": "youtube e python list comprehension likhe search dao", "output": "SEARCH youtube \"python list comprehension\""}
+{"input": "ask gpt give me three viva questions on transformers, after that open the pictures", "output": "ASK_AI chatgpt \"give me three viva questions on transformers\"\nOPEN_FOLDER \"pictures\""}
+{"input": "বাক কনভার্টারের ডিউটি সাইকেল কী, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "ASK_AI deepseek \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "এই জার্ভিস, গুগল এ ক্রিকেট খেলার স্কোর সার্চ করো, ইউটিউব এ ইএসপি থার্টি টু প্রজেক্ট খোঁজো", "output": "SEARCH google \"ক্রিকেট খেলার স্কোর\"\nSEARCH youtube \"ইএসপি থার্টি টু প্রজেক্ট\""}
+{"input": "ক্লড এর নতুন আপডেট এসেছে", "output": "NONE"}
+{"input": "একটা স্ক্রিনশট নাও এরপর সাউন্ড মিউট করো, অফিসের নোটিশ খোলো", "output": "SCREENSHOT\nVOLUME mute\nOPEN_MEMORY \"office er notice\""}
+{"input": "open a tab and type amar email and type in amar email", "output": "NEW_TAB\nTYPE_MEMORY \"amar email\"\nTYPE_MEMORY \"amar email\""}
+{"input": "hey jarvis, open the documents", "output": "OPEN_FOLDER \"documents\""}
+{"input": "ডিপসিক এ যাও এরপর ক্লড কে প্রশ্ন করো যে এই কোডে ভুল কোথায়", "output": "NEW_TAB deepseek\nASK_AI claude \"এই কোডে ভুল কোথায়\""}
+{"input": "আগের গানটা দাও আর ট্যাবটা কেটে দাও", "output": "MEDIA previous\nCLOSE_TAB"}
+{"input": "এখানে অফিসের ঠিকানা লিখে দাও আর জেমিনি কে জিজ্ঞেস করো ভাইভার জন্য কী পড়ব", "output": "TYPE_MEMORY \"office er address\"\nASK_AI gemini \"ভাইভার জন্য কী পড়ব\""}
+{"input": "জেমিনি কে জিজ্ঞেস করো মডুলেশন কত প্রকার আর এখানে আমার রোল নম্বর লিখে দাও", "output": "ASK_AI gemini \"মডুলেশন কত প্রকার\"\nTYPE_MEMORY \"amar roll number\""}
+{"input": "আম্মু কে জানাও কালকে ল্যাবে দেখা হবে", "output": "WHATSAPP_SEND \"Ammu\" \"কালকে ল্যাবে দেখা হবে\""}
+{"input": "gemini ke proshno koro je why is my esp32 not connecting ar gpt ke jiggesh koro write a leave application", "output": "ASK_AI gemini \"why is my esp32 not connecting\"\nASK_AI chatgpt \"write a leave application\""}
+{"input": "type koro ar জিপিটি কে প্রশ্ন করো যে আজকে কী রান্না করা যায়", "output": "DICTATE bn\nASK_AI chatgpt \"আজকে কী রান্না করা যায়\""}
+{"input": "ট্যাবটা কেটে দাও, তারপর স্ক্রিনশট নাও", "output": "CLOSE_TAB\nSCREENSHOT"}
+{"input": "send Nafis a whatsapp saying call me tonight", "output": "WHATSAPP_SEND \"Nafis\" \"call me tonight\""}
+{"input": "gaan thamao, tarpor type koro erpor best laptop under 80k you tube e khojo", "output": "MEDIA pause\nDICTATE bn\nSEARCH youtube \"best laptop under 80k\""}
+{"input": "জার্ভিস, কমিউনিকেশনের ফোল্ডার খোলো আর টেলিগ্রাম ওপেন করো", "output": "OPEN_FOLDER \"communication folder\"\nOPEN_APP telegram"}
+{"input": "jarvis, notepad khulo erpor arif sir ke msg dao je ami dosh minute e ashchi, tarpor do type", "output": "OPEN_APP notepad\nWHATSAPP_SEND \"Arif sir\" \"ami dosh minute e ashchi\"\nDICTATE en"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে গুগল আরেকটাতে গিটহাব, তারপর গুগল এ রাজশাহীর ট্রেনের সময় সার্চ দাও", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB github\nSEARCH google \"রাজশাহীর ট্রেনের সময়\""}
+{"input": "hey jarvis, open google in a new tab", "output": "NEW_TAB google"}
+{"input": "jarvis, type kora bondho koro erpor summarize ohm's law, eta claude ke jiggesh koro", "output": "DICTATE stop\nASK_AI claude \"summarize ohm's law\""}
+{"input": "matlab open koro", "output": "OPEN_APP matlab"}
+{"input": "close the tab and open github in a new tab, after that open routine er link", "output": "CLOSE_TAB\nNEW_TAB github\nOPEN_MEMORY \"routine er link\""}
+{"input": "জেমিনি এ যাও, গুগল এ বাক কনভার্টার কীভাবে কাজ করে খোঁজো", "output": "NEW_TAB gemini\nSEARCH google \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "ask gpt how do i fix a python import error and ask deep seek summarize ohm's law", "output": "ASK_AI chatgpt \"how do i fix a python import error\"\nASK_AI deepseek \"summarize ohm's law\""}
+{"input": "copy chobi gulo from documents into lab report folder and then move cv from mim job folder into lab report folder", "output": "COPY_FILE \"chobi gulo\" \"documents\" \"lab report folder\"\nMOVE_FILE \"cv\" \"mim job folder\" \"lab report folder\""}
+{"input": "excel open koro", "output": "OPEN_APP excel"}
+{"input": "class test er sheet ta open koro erpor gaan play koro, tarpor google e rajshahi weather today likhe search dao", "output": "OPEN_MEMORY \"class test er sheet\"\nMEDIA play\nSEARCH google \"rajshahi weather today\""}
+{"input": "send Arif sir a whatsapp saying see you in the lab tomorrow and volume up, after that open claude app", "output": "WHATSAPP_SEND \"Arif sir\" \"see you in the lab tomorrow\"\nVOLUME up\nOPEN_APP claude"}
+{"input": "পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ, এটা ডিপসিক কে জিজ্ঞেস করো আর ক্লাস টেস্টের শিট খোলো", "output": "ASK_AI deepseek \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "জিপিটি কে প্রশ্ন করো যে আজকে কী রান্না করা যায়, তারপর রোভার টিমের ড্রাইভ টা ওপেন করো", "output": "ASK_AI chatgpt \"আজকে কী রান্না করা যায়\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "search lofi study music on you tube and open power electronics folder and what is the duty cycle of a buck converter, ask claude", "output": "SEARCH youtube \"lofi study music\"\nOPEN_FOLDER \"power electronics folder\"\nASK_AI claude \"what is the duty cycle of a buck converter\""}
+{"input": "drive amar bhalo lage na", "output": "NONE"}
+{"input": "volume komao", "output": "VOLUME down"}
+{"input": "volume barao erpor notun tab e claude kholo tarpor youtube e arduino servo tutorial search koro", "output": "VOLUME up\nNEW_TAB claude\nSEARCH youtube \"arduino servo tutorial\""}
+{"input": "পরের গান দাও, ঋষি ভাইয়ের ড্রাইভ লিংক খোলো", "output": "MEDIA next\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "type bondho, tarpor type koro", "output": "DICTATE stop\nDICTATE bn"}
+{"input": "গুগল এ আজকের আবহাওয়া খোঁজো tarpor explain amplitude modulation simply, eta claude ke jiggesh koro erpor Nusrat ke janao did you finish the report", "output": "SEARCH google \"আজকের আবহাওয়া\"\nASK_AI claude \"explain amplitude modulation simply\"\nWHATSAPP_SEND \"Nusrat\" \"did you finish the report\""}
+{"input": "google e jao, powerpoint khule dao", "output": "NEW_TAB google\nOPEN_APP powerpoint"}
+{"input": "assignment ta power electronics folder theke desktop e move koro tarpor rishi vai er drive link ta open koro erpor chobi gulo ta communication er folder theke documents e copy koro", "output": "MOVE_FILE \"assignment\" \"power electronics folder\" \"desktop\"\nOPEN_MEMORY \"rishi vai er drive link\"\nCOPY_FILE \"chobi gulo\" \"communication folder\" \"documents\""}
+{"input": "open the rover team er drive then type in amar address", "output": "OPEN_MEMORY \"rover team er drive\"\nTYPE_MEMORY \"amar address\""}
+{"input": "এই জার্ভিস, ক্লড কে প্রশ্ন করো যে আজকে কী রান্না করা যায়", "output": "ASK_AI claude \"আজকে কী রান্না করা যায়\""}
+{"input": "নোটগুলো টা পিকচার্স থেকে মিম জব ফোল্ডার এ মুভ করো", "output": "MOVE_FILE \"notes\" \"pictures\" \"mim job folder\""}
+{"input": "drive e jao ar mim job folder ta open koro", "output": "NEW_TAB drive\nOPEN_FOLDER \"mim job folder\""}
+{"input": "জার্ভিস, ডু টাইপ তারপর ল্যাব রিপোর্ট ফোল্ডার থেকে রেজাল্টের পিডিএফ কপি করে ডাউনলোডস এ রাখো আর টাইপ করো", "output": "DICTATE en\nCOPY_FILE \"result er pdf\" \"lab report folder\" \"downloads\"\nDICTATE bn"}
+{"input": "এই জার্ভিস, ডেস্কটপ টা ওপেন করো তারপর নোটগুলো টা ল্যাব রিপোর্ট ফোল্ডার থেকে মিম জব ফোল্ডার এ কপি করো", "output": "OPEN_FOLDER \"desktop\"\nCOPY_FILE \"notes\" \"lab report folder\" \"mim job folder\""}
+{"input": "type amar email, after that screenshot please", "output": "TYPE_MEMORY \"amar email\"\nSCREENSHOT"}
+{"input": "tanvir ke msg dao je see you in the lab tomorrow, deepseek ke proshno koro je what is the duty cycle of a buck converter", "output": "WHATSAPP_SEND \"Tanvir\" \"see you in the lab tomorrow\"\nASK_AI deepseek \"what is the duty cycle of a buck converter\""}
+{"input": "জার্ভিস, নতুন ট্যাবে চ্যাটজিপিটি খোলো, তারপর অ্যাসাইনমেন্ট টা ডেস্কটপ থেকে কমিউনিকেশন ফোল্ডার এ কপি করো", "output": "NEW_TAB chatgpt\nCOPY_FILE \"assignment\" \"desktop\" \"communication folder\""}
+{"input": "জার্ভিস, হোয়াটসঅ্যাপে ঋষি ভাই কে লিখো নোটটা রেডি করেছ কিনা", "output": "WHATSAPP_SEND \"Rishi vai\" \"নোটটা রেডি করেছ কিনা\""}
+{"input": "start visual studio code then resume the music then stop typing", "output": "OPEN_APP vscode\nMEDIA play\nDICTATE stop"}
+{"input": "প্রেজেন্টেশন টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে ডেস্কটপ এ মুভ করো এরপর মাহিন কে মেসেজ দাও যে ফাইলটা পাঠিয়ে দাও", "output": "MOVE_FILE \"presentation\" \"power electronics folder\" \"desktop\"\nWHATSAPP_SEND \"Mahin\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "জিপিটি কে জিজ্ঞেস করো একটা ছুটির আবেদন লিখে দাও এরপর রাজশাহীর ট্রেনের সময় গুগল এ সার্চ দাও এরপর আওয়াজ কমাও", "output": "ASK_AI chatgpt \"একটা ছুটির আবেদন লিখে দাও\"\nSEARCH google \"রাজশাহীর ট্রেনের সময়\"\nVOLUME down"}
+{"input": "launch whats app ar ডকুমেন্টস টা ওপেন করো", "output": "OPEN_APP whatsapp\nOPEN_FOLDER \"documents\""}
+{"input": "কালকে হোয়াটস অ্যাপ এ একটা ভিডিও দেখলাম", "output": "NONE"}
+{"input": "jarvis, google e taylor swift new song search koro", "output": "SEARCH google \"taylor swift new song\""}
+{"input": "ডকুমেন্টস খোলো, তারপর ক্লড এ যাও", "output": "OPEN_FOLDER \"documents\"\nNEW_TAB claude"}
+{"input": "আম্মু কে জানাও রাতে কল দিও এরপর আগের গানটা দাও, ঋষি ভাইয়ের ড্রাইভ লিংক খোলো আর ইউটিউব এ পাইথন টিউটোরিয়াল খোঁজো", "output": "WHATSAPP_SEND \"Ammu\" \"রাতে কল দিও\"\nMEDIA previous\nOPEN_MEMORY \"rishi vai er drive link\"\nSEARCH youtube \"পাইথন টিউটোরিয়াল\""}
+{"input": "open microsoft word then type office er address", "output": "OPEN_APP word\nTYPE_MEMORY \"office er address\""}
+{"input": "পিকচার্স টা ওপেন করো, ডাউনলোডস থেকে রেজাল্টের পিডিএফ সরিয়ে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ রাখো", "output": "OPEN_FOLDER \"pictures\"\nMOVE_FILE \"result er pdf\" \"downloads\" \"power electronics folder\""}
+{"input": "প্রজেক্টের রিপো খোলো, তারপর একটা স্ক্রিনশট নাও", "output": "OPEN_MEMORY \"project er repo\"\nSCREENSHOT"}
+{"input": "hey jarvis, copy lab report from mim job folder into lab report folder, after that open the download and then search arduino servo tutorial on google then do type", "output": "COPY_FILE \"lab report\" \"mim job folder\" \"lab report folder\"\nOPEN_FOLDER \"downloads\"\nSEARCH google \"arduino servo tutorial\"\nDICTATE en"}
+{"input": "volume komao ar gaan thamao", "output": "VOLUME down\nMEDIA pause"}
+{"input": "pictures theke chobi gulo copy kore communication er folder e rakho, tarpor ক্লাস টেস্টের শিট খোলো", "output": "COPY_FILE \"chobi gulo\" \"pictures\" \"communication folder\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "ইউটিউব এ পাওয়ার ইলেকট্রনিক্স লেকচার সার্চ করো, গান থামাও তারপর ম্যাটল্যাব টা খোলো তো", "output": "SEARCH youtube \"পাওয়ার ইলেকট্রনিক্স লেকচার\"\nMEDIA pause\nOPEN_APP matlab"}
+{"input": "ei jarvis ekta screenshot nao, song play koro erpor lab report ta power electronics folder theke documents e move koro", "output": "SCREENSHOT\nMEDIA play\nMOVE_FILE \"lab report\" \"power electronics folder\" \"documents\""}
+{"input": "রেজাল্টের পিডিএফ টা ডেস্কটপ থেকে ল্যাব রিপোর্ট ফোল্ডার এ কপি করো, সাউন্ড মিউট করো", "output": "COPY_FILE \"result er pdf\" \"desktop\" \"lab report folder\"\nVOLUME mute"}
+{"input": "send Ammu a whatsapp saying call me tonight tarpor what is the duty cycle of a buck converter, eta gemini ke jiggesh koro", "output": "WHATSAPP_SEND \"Ammu\" \"call me tonight\"\nASK_AI gemini \"what is the duty cycle of a buck converter\""}
+{"input": "মাহিন কে জানাও ফাইলটা পাঠিয়ে দাও", "output": "WHATSAPP_SEND \"Mahin\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "ক্লড কে জিজ্ঞেস করো মডুলেশন কত প্রকার এরপর আমার রোল নম্বর টাইপ করো এরপর একটা স্ক্রিনশট নাও", "output": "ASK_AI claude \"মডুলেশন কত প্রকার\"\nTYPE_MEMORY \"amar roll number\"\nSCREENSHOT"}
+{"input": "হোয়াটসঅ্যাপে রাফি কে লিখো ফাইলটা পাঠিয়ে দাও", "output": "WHATSAPP_SEND \"Rafi\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "can you open telegram then message Rafi note ta ready korecho kina", "output": "OPEN_APP telegram\nWHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\""}
+{"input": "সিভি টা ডেস্কটপ থেকে পিকচার্স এ কপি করো, তারপর সিভি টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে ডকুমেন্টস এ কপি করো", "output": "COPY_FILE \"cv\" \"desktop\" \"pictures\"\nCOPY_FILE \"cv\" \"power electronics folder\" \"documents\""}
+{"input": "ask gpt this: explain amplitude modulation simply and turn it down", "output": "ASK_AI chatgpt \"explain amplitude modulation simply\"\nVOLUME down"}
+{"input": "ekhane office er address likhe dao, rover team er drive ta open koro", "output": "TYPE_MEMORY \"office er address\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "take me to kaggle and open a new tab, after that আওয়াজ কমাও", "output": "NEW_TAB kaggle\nNEW_TAB\nVOLUME down"}
+{"input": "google e rajshahi weather today search koro ar gaan play koro", "output": "SEARCH google \"rajshahi weather today\"\nMEDIA play"}
+{"input": "ei jarvis claude ke jiggesh koro explain amplitude modulation simply", "output": "ASK_AI claude \"explain amplitude modulation simply\""}
+{"input": "class test er sheet ta open koro tarpor deep seek ke proshno koro je what is the duty cycle of a buck converter, tarpor Rishi vai ke msg dao je did you finish the report ar ei tab ta bondho koro", "output": "OPEN_MEMORY \"class test er sheet\"\nASK_AI deepseek \"what is the duty cycle of a buck converter\"\nWHATSAPP_SEND \"Rishi vai\" \"did you finish the report\"\nCLOSE_TAB"}
+{"input": "ভলিউম বাড়াও এরপর লিংকডইন খোলো", "output": "VOLUME up\nNEW_TAB linkedin"}
+{"input": "ektu power point chalu koro ar Sudipto ke msg dao je call me tonight erpor ms excel open koro", "output": "OPEN_APP powerpoint\nWHATSAPP_SEND \"Sudipto\" \"call me tonight\"\nOPEN_APP excel"}
+{"input": "open up telegram please", "output": "OPEN_APP telegram"}
+{"input": "গান বন্ধ করো তারপর ভলিউম বাড়াও", "output": "MEDIA pause\nVOLUME up"}
+{"input": "ei jarvis notepad ta khulo to tarpor ager gaan ta dao", "output": "OPEN_APP notepad\nMEDIA previous"}
+{"input": "jarvis, search arduino servo tutorial on google, after that এখানে আমার রোল নম্বর লিখে দাও and stop typing", "output": "SEARCH google \"arduino servo tutorial\"\nTYPE_MEMORY \"amar roll number\"\nDICTATE stop"}
+{"input": "ডিপসিক কে প্রশ্ন করো যে মডুলেশন কত প্রকার", "output": "ASK_AI deepseek \"মডুলেশন কত প্রকার\""}
+{"input": "jarvis, tab ta kete dao erpor claude ke jiggesh koro explain amplitude modulation simply, Rafi ke msg dao je ajke class hobe na", "output": "CLOSE_TAB\nASK_AI claude \"explain amplitude modulation simply\"\nWHATSAPP_SEND \"Rafi\" \"ajke class hobe na\""}
+{"input": "ল্যাব রিপোর্ট ফোল্ডার টা ওপেন করো এরপর ইউটিউব এ বাক কনভার্টার কীভাবে কাজ করে খোঁজো", "output": "OPEN_FOLDER \"lab report folder\"\nSEARCH youtube \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "close this tab, after that open project er repo then summarize ohm's law, ask gemini", "output": "CLOSE_TAB\nOPEN_MEMORY \"project er repo\"\nASK_AI gemini \"summarize ohm's law\""}
+{"input": "do type then open a new tab", "output": "DICTATE en\nNEW_TAB"}
+{"input": "গান চালাও, ক্রিকেট খেলার স্কোর ইউটিউব এ সার্চ দাও", "output": "MEDIA play\nSEARCH youtube \"ক্রিকেট খেলার স্কোর\""}
+{"input": "jarvis, youtube search taylor swift new song", "output": "SEARCH youtube \"taylor swift new song\""}
+{"input": "screenshot please and then open up power point please", "output": "SCREENSHOT\nOPEN_APP powerpoint"}
+{"input": "word khulo, google e arduino servo tutorial likhe search dao", "output": "OPEN_APP word\nSEARCH google \"arduino servo tutorial\""}
+{"input": "কালকে ক্যাগল এ একটা ভিডিও দেখলাম", "output": "NONE"}
+{"input": "ekhane amar address likhe dao erpor settings khulo", "output": "TYPE_MEMORY \"amar address\"\nOPEN_APP settings"}
+{"input": "গুগল ক্রোম টা খোলো তো আর পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো তারপর গিটহাব ওপেন করো", "output": "OPEN_APP chrome\nOPEN_FOLDER \"power electronics folder\"\nNEW_TAB github"}
+{"input": "ক্লাস টেস্টের শিট খোলো, এখানে আমার রোল নম্বর লিখে দাও", "output": "OPEN_MEMORY \"class test er sheet\"\nTYPE_MEMORY \"amar roll number\""}
+{"input": "open spotify and then volume up and then volume 50", "output": "OPEN_APP spotify\nVOLUME up\nVOLUME 50"}
+{"input": "ammu ke msg dao je see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Ammu\" \"see you in the lab tomorrow\""}
+{"input": "take a screenshot then open the routine er link", "output": "SCREENSHOT\nOPEN_MEMORY \"routine er link\""}
+{"input": "chrome open koro, duita tab khulo, ektate chatgpt arektate youtube", "output": "OPEN_APP chrome\nNEW_TAB chatgpt\nNEW_TAB youtube"}
+{"input": "ক্লড ওপেন করো erpor power point ta khulo to, mim job folder theke chobi gulo copy kore lab report folder e rakho tarpor explain amplitude modulation simply, eta deepseek ke jiggesh koro", "output": "NEW_TAB claude\nOPEN_APP powerpoint\nCOPY_FILE \"chobi gulo\" \"mim job folder\" \"lab report folder\"\nASK_AI deepseek \"explain amplitude modulation simply\""}
+{"input": "hey jarvis, claude ke jiggesh koro summarize ohm's law", "output": "ASK_AI claude \"summarize ohm's law\""}
+{"input": "explain amplitude modulation simply, eta deep seek ke jiggesh koro, claude e jao", "output": "ASK_AI deepseek \"explain amplitude modulation simply\"\nNEW_TAB claude"}
+{"input": "jarvis, open a tab and then screenshot please", "output": "NEW_TAB\nSCREENSHOT"}
+{"input": "ফেসবুক ওপেন করো এরপর telegram ta khulo to তারপর ল্যাব রিপোর্ট ফোল্ডার খোলো", "output": "NEW_TAB facebook\nOPEN_APP telegram\nOPEN_FOLDER \"lab report folder\""}
+{"input": "desktop ta open koro ar gemini ke jiggesh koro write a leave application", "output": "OPEN_FOLDER \"desktop\"\nASK_AI gemini \"write a leave application\""}
+{"input": "gpt ke proshno koro je explain amplitude modulation simply, tarpor desktop theke cv copy kore communication folder e rakho", "output": "ASK_AI chatgpt \"explain amplitude modulation simply\"\nCOPY_FILE \"cv\" \"desktop\" \"communication folder\""}
+{"input": "git hub khulo erpor why is my esp32 not connecting, eta claude ke jiggesh koro, tarpor ei tab ta bondho koro", "output": "NEW_TAB github\nASK_AI claude \"why is my esp32 not connecting\"\nCLOSE_TAB"}
+{"input": "এই ট্যাবটা বন্ধ করো, তারপর স্ক্রিনশট নাও", "output": "CLOSE_TAB\nSCREENSHOT"}
+{"input": "open communication folder, tell Tanvir did you finish the report", "output": "OPEN_FOLDER \"communication folder\"\nWHATSAPP_SEND \"Tanvir\" \"did you finish the report\""}
+{"input": "close this tab, turn it up, launch calculator", "output": "CLOSE_TAB\nVOLUME up\nOPEN_APP calculator"}
+{"input": "jarvis, জেমিনি খোলো", "output": "NEW_TAB gemini"}
+{"input": "send Rishi vai a whatsapp saying ajke class hobe na", "output": "WHATSAPP_SEND \"Rishi vai\" \"ajke class hobe na\""}
+{"input": "ডু টাইপ, তারপর fourier transform explained you tube e khojo আর notun tab e fb kholo", "output": "DICTATE en\nSEARCH youtube \"fourier transform explained\"\nNEW_TAB facebook"}
+{"input": "i do not like google chrome", "output": "NONE"}
+{"input": "hey jarvis, move chobi gulo from desktop into mim job folder", "output": "MOVE_FILE \"chobi gulo\" \"desktop\" \"mim job folder\""}
+{"input": "claude ke proshno koro je give me three viva questions on transformers, তারপর ছবিগুলো টা মিম জব ফোল্ডার থেকে পিকচার্স এ কপি করো", "output": "ASK_AI claude \"give me three viva questions on transformers\"\nCOPY_FILE \"chobi gulo\" \"mim job folder\" \"pictures\""}
+{"input": "screenshot please then do type", "output": "SCREENSHOT\nDICTATE en"}
+{"input": "সাকিব কে জানাও টাকাটা পেয়েছি and ask deep seek how do i fix a python import error and volume 20 and go to google", "output": "WHATSAPP_SEND \"Sakib\" \"টাকাটা পেয়েছি\"\nASK_AI deepseek \"how do i fix a python import error\"\nVOLUME 20\nNEW_TAB google"}
+{"input": "chatgpt ke proshno koro je write a leave application, google e python list comprehension likhe search dao", "output": "ASK_AI chatgpt \"write a leave application\"\nSEARCH google \"python list comprehension\""}
+{"input": "সেটিংস খোলো", "output": "OPEN_APP settings"}
+{"input": "rover team er drive khulo, power electronics folder khulo", "output": "OPEN_MEMORY \"rover team er drive\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "জার্ভিস, ক্লড কে প্রশ্ন করো যে একটা ছুটির আবেদন লিখে দাও", "output": "ASK_AI claude \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "gaan bondho koro ar python list comprehension you tube e khojo ar do type", "output": "MEDIA pause\nSEARCH youtube \"python list comprehension\"\nDICTATE en"}
+{"input": "এমএস ওয়ার্ড খোলো তারপর desktop theke assignment copy kore downloads e rakho", "output": "OPEN_APP word\nCOPY_FILE \"assignment\" \"desktop\" \"downloads\""}
+{"input": "একটু সেটিংস চালু করো, আগের গানটা দাও এরপর একটা ট্যাব খুলো", "output": "OPEN_APP settings\nMEDIA previous\nNEW_TAB"}
+{"input": "ছবিগুলো টা ডেস্কটপ থেকে পিকচার্স এ কপি করো", "output": "COPY_FILE \"chobi gulo\" \"desktop\" \"pictures\""}
+{"input": "জার্ভিস, ক্লড খুলে দাও, তারপর নতুন ট্যাবে ক্যাগল খোলো এরপর গুগল এ বাক কনভার্টার কীভাবে কাজ করে সার্চ করো তারপর সাউন্ড মিউট করো", "output": "OPEN_APP claude\nNEW_TAB kaggle\nSEARCH google \"বাক কনভার্টার কীভাবে কাজ করে\"\nVOLUME mute"}
+{"input": "জার্ভিস, type amar phone number, তারপর এই ট্যাবটা বন্ধ করো, তারপর ক্যাগল এ যাও", "output": "TYPE_MEMORY \"amar phone number\"\nCLOSE_TAB\nNEW_TAB kaggle"}
+{"input": "type in amar roll number and then ask deep seek give me three viva questions on transformers", "output": "TYPE_MEMORY \"amar roll number\"\nASK_AI deepseek \"give me three viva questions on transformers\""}
+{"input": "deep seek ke jiggesh koro explain amplitude modulation simply", "output": "ASK_AI deepseek \"explain amplitude modulation simply\""}
+{"input": "office er notice ta open koro, type koro", "output": "OPEN_MEMORY \"office er notice\"\nDICTATE bn"}
+{"input": "নতুন বাংলা গান গুগল এ সার্চ দাও, তারপর অফিসের ঠিকানা টাইপ করো", "output": "SEARCH google \"নতুন বাংলা গান\"\nTYPE_MEMORY \"office er address\""}
+{"input": "সাকিব কে জানাও আজকে ক্লাস হবে না", "output": "WHATSAPP_SEND \"Sakib\" \"আজকে ক্লাস হবে না\""}
+{"input": "take me to gmail and then ask gemini this: explain amplitude modulation simply then type koro", "output": "NEW_TAB gmail\nASK_AI gemini \"explain amplitude modulation simply\"\nDICTATE bn"}
+{"input": "ekhane amar phone number likhe dao ar best laptop under 80k google e khojo", "output": "TYPE_MEMORY \"amar phone number\"\nSEARCH google \"best laptop under 80k\""}
+{"input": "type kora bondho koro, cv ta mim job folder theke power electronics folder e copy koro tarpor notun tab e google kholo", "output": "DICTATE stop\nCOPY_FILE \"cv\" \"mim job folder\" \"power electronics folder\"\nNEW_TAB google"}
+{"input": "টাইপ করা বন্ধ করো, গুগল এ পাইথন টিউটোরিয়াল সার্চ করো, তারপর ক্লড টা খোলো তো, ক্লড কে জিজ্ঞেস করো এই কোডে ভুল কোথায়", "output": "DICTATE stop\nSEARCH google \"পাইথন টিউটোরিয়াল\"\nOPEN_APP claude\nASK_AI claude \"এই কোডে ভুল কোথায়\""}
+{"input": "gaan chalao erpor routine er link khulo", "output": "MEDIA play\nOPEN_MEMORY \"routine er link\""}
+{"input": "jarvis, type amar roll number then open pictures", "output": "TYPE_MEMORY \"amar roll number\"\nOPEN_FOLDER \"pictures\""}
+{"input": "জার্ভিস, গিটহাব এ যাও, ইউটিউব এ পাইথন টিউটোরিয়াল সার্চ করো তারপর পাওয়ার ইলেকট্রনিক্স লেকচার ইউটিউব এ সার্চ দাও আর হোয়াটসঅ্যাপে মাহিন কে লিখো রাতে কল দিও", "output": "NEW_TAB github\nSEARCH youtube \"পাইথন টিউটোরিয়াল\"\nSEARCH youtube \"পাওয়ার ইলেকট্রনিক্স লেকচার\"\nWHATSAPP_SEND \"Mahin\" \"রাতে কল দিও\""}
+{"input": "gemini ke jiggesh koro how do i fix a python import error", "output": "ASK_AI gemini \"how do i fix a python import error\""}
+{"input": "ei jarvis rishi vai ke janao note ta ready korecho kina", "output": "WHATSAPP_SEND \"Rishi vai\" \"note ta ready korecho kina\""}
+{"input": "screenshot nao tarpor ekta screenshot nao", "output": "SCREENSHOT\nSCREENSHOT"}
+{"input": "routine er link ta open koro, tarpor drive open koro", "output": "OPEN_MEMORY \"routine er link\"\nNEW_TAB drive"}
+{"input": "spotify ta khulo to tarpor হোয়াটসঅ্যাপে তানভীর কে লিখো রাতে কল দিও, claude khulo", "output": "OPEN_APP spotify\nWHATSAPP_SEND \"Tanvir\" \"রাতে কল দিও\"\nNEW_TAB claude"}
+{"input": "তানভীর কে মেসেজ দাও যে টাকাটা পেয়েছি, সেটিংস টা খোলো তো", "output": "WHATSAPP_SEND \"Tanvir\" \"টাকাটা পেয়েছি\"\nOPEN_APP settings"}
+{"input": "Mim ke msg dao je did you finish the report, ektu excel chalu koro erpor volume komao", "output": "WHATSAPP_SEND \"Mim\" \"did you finish the report\"\nOPEN_APP excel\nVOLUME down"}
+{"input": "fb got a new update", "output": "NONE"}
+{"input": "i do not like telegram", "output": "NONE"}
+{"input": "volume komao erpor github open koro", "output": "VOLUME down\nNEW_TAB github"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ইউটিউব আরেকটাতে গুগল ড্রাইভ, তারপর ইউটিউব এ ফুরিয়ার ট্রান্সফর্ম বাংলায় সার্চ দাও", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB drive\nSEARCH youtube \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\""}
+{"input": "জার্ভিস, একটু এক্সেল চালু করো", "output": "OPEN_APP excel"}
+{"input": "চ্যাটজিপিটি খোলো, ডেস্কটপ খোলো", "output": "NEW_TAB chatgpt\nOPEN_FOLDER \"desktop\""}
+{"input": "hey jarvis, type koro, after that pause the music", "output": "DICTATE bn\nMEDIA pause"}
+{"input": "launch excel and then open office er notice", "output": "OPEN_APP excel\nOPEN_MEMORY \"office er notice\""}
+{"input": "পরের গান দাও এরপর ক্যাগল খোলো এরপর গান চালাও", "output": "MEDIA next\nNEW_TAB kaggle\nMEDIA play"}
+{"input": "jarvis, whatsapp e arif sir ke likho ami dosh minute e ashchi", "output": "WHATSAPP_SEND \"Arif sir\" \"ami dosh minute e ashchi\""}
+{"input": "গান চালাও and open a tab, copy the chobi gulo from documents to power electronics folder", "output": "MEDIA play\nNEW_TAB\nCOPY_FILE \"chobi gulo\" \"documents\" \"power electronics folder\""}
+{"input": "type bondho, type koro", "output": "DICTATE stop\nDICTATE bn"}
+{"input": "start claude and then open claude and tell Mahin file ta pathiye dao", "output": "OPEN_APP claude\nNEW_TAB claude\nWHATSAPP_SEND \"Mahin\" \"file ta pathiye dao\""}
+{"input": "message Rishi vai file ta pathiye dao", "output": "WHATSAPP_SEND \"Rishi vai\" \"file ta pathiye dao\""}
+{"input": "ক্লড কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী এরপর এখানে আমার ঠিকানা লিখে দাও", "output": "ASK_AI claude \"বাক কনভার্টারের ডিউটি সাইকেল কী\"\nTYPE_MEMORY \"amar address\""}
+{"input": "open the office er notice and youtube search buck converter working principle", "output": "OPEN_MEMORY \"office er notice\"\nSEARCH youtube \"buck converter working principle\""}
+{"input": "chrome open koro, duita tab khulo, ektate google arektate linkedin", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB linkedin"}
+{"input": "ei tab ta bondho koro tarpor gemini ke jiggesh koro how do i fix a python import error erpor class test er sheet khulo", "output": "CLOSE_TAB\nASK_AI gemini \"how do i fix a python import error\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "start ms excel", "output": "OPEN_APP excel"}
+{"input": "send Tanvir a whatsapp saying ajke class hobe na and open the project er repo", "output": "WHATSAPP_SEND \"Tanvir\" \"ajke class hobe na\"\nOPEN_MEMORY \"project er repo\""}
+{"input": "নতুন বাংলা গান গুগল এ সার্চ দাও, তারপর সাউন্ড চল্লিশ এ দাও", "output": "SEARCH google \"নতুন বাংলা গান\"\nVOLUME 40"}
+{"input": "জার্ভিস, search python list comprehension on google", "output": "SEARCH google \"python list comprehension\""}
+{"input": "রোভার টিমের ড্রাইভ খোলো আর ask chatgpt explain amplitude modulation simply এরপর জিপিটি কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী, টাইপ করো", "output": "OPEN_MEMORY \"rover team er drive\"\nASK_AI chatgpt \"explain amplitude modulation simply\"\nASK_AI chatgpt \"বাক কনভার্টারের ডিউটি সাইকেল কী\"\nDICTATE bn"}
+{"input": "ami shobshomoy visual studio code use kori", "output": "NONE"}
+{"input": "buck converter working principle youtube e khojo ar awaj komao", "output": "SEARCH youtube \"buck converter working principle\"\nVOLUME down"}
+{"input": "পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো এরপর close the tab", "output": "OPEN_FOLDER \"power electronics folder\"\nCLOSE_TAB"}
+{"input": "jarvis, ekhane office er address likhe dao, tarpor gemini ke proshno koro je explain amplitude modulation simply, tarpor notun tab e kaggle kholo", "output": "TYPE_MEMORY \"office er address\"\nASK_AI gemini \"explain amplitude modulation simply\"\nNEW_TAB kaggle"}
+{"input": "এই ট্যাবটা বন্ধ করো আর ইউটিউব এ আজকের আবহাওয়া সার্চ করো আর আরিফ স্যার কে মেসেজ দাও যে টাকাটা পেয়েছি", "output": "CLOSE_TAB\nSEARCH youtube \"আজকের আবহাওয়া\"\nWHATSAPP_SEND \"Arif sir\" \"টাকাটা পেয়েছি\""}
+{"input": "new tab dao, tarpor Sakib ke msg dao je ajke class hobe na", "output": "NEW_TAB\nWHATSAPP_SEND \"Sakib\" \"ajke class hobe na\""}
+{"input": "chatgpt ke jiggesh koro what is the duty cycle of a buck converter", "output": "ASK_AI chatgpt \"what is the duty cycle of a buck converter\""}
+{"input": "ekta screenshot nao, tarpor type amar address ar ekhane amar email likhe dao", "output": "SCREENSHOT\nTYPE_MEMORY \"amar address\"\nTYPE_MEMORY \"amar email\""}
+{"input": "class test er sheet ta open koro ar how do i fix a python import error, eta chatgpt ke jiggesh koro", "output": "OPEN_MEMORY \"class test er sheet\"\nASK_AI chatgpt \"how do i fix a python import error\""}
+{"input": "এই জার্ভিস, copy the notes from power electronics folder to pictures", "output": "COPY_FILE \"notes\" \"power electronics folder\" \"pictures\""}
+{"input": "look up how to write a lab report on youtube and then open power electronics folder", "output": "SEARCH youtube \"how to write a lab report\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "Rishi vai ke msg dao je did you finish the report ar gaan chalao", "output": "WHATSAPP_SEND \"Rishi vai\" \"did you finish the report\"\nMEDIA play"}
+{"input": "ei jarvis you tube e fourier transform explained likhe search dao", "output": "SEARCH youtube \"fourier transform explained\""}
+{"input": "copy presentation from download into power electronics folder then move the result er pdf from desktop to communication er folder", "output": "COPY_FILE \"presentation\" \"downloads\" \"power electronics folder\"\nMOVE_FILE \"result er pdf\" \"desktop\" \"communication folder\""}
+{"input": "ক্রোম ওপেন করো আর একটা নতুন ট্যাব খোলো", "output": "OPEN_APP chrome\nNEW_TAB"}
+{"input": "take me to deep seek, after that what is the duty cycle of a buck converter, ask claude then send Tanvir a whatsapp saying see you in the lab tomorrow, stop typing", "output": "NEW_TAB deepseek\nASK_AI claude \"what is the duty cycle of a buck converter\"\nWHATSAPP_SEND \"Tanvir\" \"see you in the lab tomorrow\"\nDICTATE stop"}
+{"input": "ask deep seek this: explain amplitude modulation simply, after that copy result er pdf from pictures into communication er folder and open the power electronics folder", "output": "ASK_AI deepseek \"explain amplitude modulation simply\"\nCOPY_FILE \"result er pdf\" \"pictures\" \"communication folder\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "আরিফ স্যার কে জানাও রাতে কল দিও এরপর ক্যাগল খোলো", "output": "WHATSAPP_SEND \"Arif sir\" \"রাতে কল দিও\"\nNEW_TAB kaggle"}
+{"input": "write a leave application, eta gemini ke jiggesh koro tarpor project er repo ta open koro erpor google e python list comprehension search koro", "output": "ASK_AI gemini \"write a leave application\"\nOPEN_MEMORY \"project er repo\"\nSEARCH google \"python list comprehension\""}
+{"input": "ekta notun tab kholo ar ei tab ta bondho koro", "output": "NEW_TAB\nCLOSE_TAB"}
+{"input": "class test er sheet ta open koro", "output": "OPEN_MEMORY \"class test er sheet\""}
+{"input": "হোয়াটসঅ্যাপে রাফি কে লিখো নোটটা রেডি করেছ কিনা", "output": "WHATSAPP_SEND \"Rafi\" \"নোটটা রেডি করেছ কিনা\""}
+{"input": "open the project er repo, after that open the download, play a song", "output": "OPEN_MEMORY \"project er repo\"\nOPEN_FOLDER \"downloads\"\nMEDIA play"}
+{"input": "we can talk about word later", "output": "NONE"}
+{"input": "jarvis, tell Rishi vai did you finish the report", "output": "WHATSAPP_SEND \"Rishi vai\" \"did you finish the report\""}
+{"input": "ei jarvis office er notice khulo, tarpor ফুরিয়ার ট্রান্সফর্ম বাংলায় ইউটিউব এ সার্চ দাও", "output": "OPEN_MEMORY \"office er notice\"\nSEARCH youtube \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\""}
+{"input": "start excel, after that volume up", "output": "OPEN_APP excel\nVOLUME up"}
+{"input": "google e best laptop under 80k search koro, nusrat ke janao note ta ready korecho kina ar write a leave application, eta deep seek ke jiggesh koro", "output": "SEARCH google \"best laptop under 80k\"\nWHATSAPP_SEND \"Nusrat\" \"note ta ready korecho kina\"\nASK_AI deepseek \"write a leave application\""}
+{"input": "ইউটিউব এ পাইথন টিউটোরিয়াল সার্চ করো, হোয়াটসঅ্যাপে সাকিব কে লিখো রাতে কল দিও, তারপর ডেস্কটপ টা ওপেন করো, তারপর mute the sound", "output": "SEARCH youtube \"পাইথন টিউটোরিয়াল\"\nWHATSAPP_SEND \"Sakib\" \"রাতে কল দিও\"\nOPEN_FOLDER \"desktop\"\nVOLUME mute"}
+{"input": "এই ট্যাবটা বন্ধ করো তারপর জেমিনি কে প্রশ্ন করো যে বাক কনভার্টারের ডিউটি সাইকেল কী", "output": "CLOSE_TAB\nASK_AI gemini \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "type bondho, type koro, new tab dao ar desktop theke cv copy kore pictures e rakho", "output": "DICTATE stop\nDICTATE bn\nNEW_TAB\nCOPY_FILE \"cv\" \"desktop\" \"pictures\""}
+{"input": "রেজাল্টের পিডিএফ টা কমিউনিকেশন ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো তারপর নতুন ট্যাবে গুগল ড্রাইভ খোলো", "output": "COPY_FILE \"result er pdf\" \"communication folder\" \"power electronics folder\"\nNEW_TAB drive"}
+{"input": "রেজাল্টের পিডিএফ টা ল্যাব রিপোর্ট ফোল্ডার থেকে মিম জব ফোল্ডার এ কপি করো", "output": "COPY_FILE \"result er pdf\" \"lab report folder\" \"mim job folder\""}
+{"input": "deep seek ke jiggesh koro how do i fix a python import error and close the tab", "output": "ASK_AI deepseek \"how do i fix a python import error\"\nCLOSE_TAB"}
+{"input": "class test er sheet khulo, summarize ohm's law, eta gemini ke jiggesh koro", "output": "OPEN_MEMORY \"class test er sheet\"\nASK_AI gemini \"summarize ohm's law\""}
+{"input": "result er pdf ta communication folder theke lab report folder e move koro", "output": "MOVE_FILE \"result er pdf\" \"communication folder\" \"lab report folder\""}
+{"input": "এই জার্ভিস, মাহিন কে মেসেজ দাও যে নোটটা রেডি করেছ কিনা তারপর ডিপসিক এ যাও আর আগের গানটা দাও", "output": "WHATSAPP_SEND \"Mahin\" \"নোটটা রেডি করেছ কিনা\"\nNEW_TAB deepseek\nMEDIA previous"}
+{"input": "lab report folder ta open koro erpor office er address type koro, tarpor claude khulo", "output": "OPEN_FOLDER \"lab report folder\"\nTYPE_MEMORY \"office er address\"\nNEW_TAB claude"}
+{"input": "copy cv from pictures into documents then volume up", "output": "COPY_FILE \"cv\" \"pictures\" \"documents\"\nVOLUME up"}
+{"input": "youtube e buck converter working principle likhe search dao erpor type kora bondho koro", "output": "SEARCH youtube \"buck converter working principle\"\nDICTATE stop"}
+{"input": "close the tab then volume 70 then open mim job folder then screenshot please", "output": "CLOSE_TAB\nVOLUME 70\nOPEN_FOLDER \"mim job folder\"\nSCREENSHOT"}
+{"input": "ekhane office er address likhe dao ar একটা ট্যাব খুলো", "output": "TYPE_MEMORY \"office er address\"\nNEW_TAB"}
+{"input": "আজকের আবহাওয়া ইউটিউব এ সার্চ দাও আর পিকচার্স টা ওপেন করো তারপর ক্লড কে জিজ্ঞেস করো ভাইভার জন্য কী পড়ব", "output": "SEARCH youtube \"আজকের আবহাওয়া\"\nOPEN_FOLDER \"pictures\"\nASK_AI claude \"ভাইভার জন্য কী পড়ব\""}
+{"input": "rover team er drive khulo, after that open up calculator please", "output": "OPEN_MEMORY \"rover team er drive\"\nOPEN_APP calculator"}
+{"input": "can you open calculator and then look up lofi study music on youtube", "output": "OPEN_APP calculator\nSEARCH youtube \"lofi study music\""}
+{"input": "jarvis, lofi study music youtube e khojo", "output": "SEARCH youtube \"lofi study music\""}
+{"input": "hey jarvis, stop typing, volume up", "output": "DICTATE stop\nVOLUME up"}
+{"input": "এখানে আমার ফোন নম্বর লিখে দাও এরপর ইউটিউব এ রাজশাহীর ট্রেনের সময় খোঁজো আর বাক কনভার্টারের ডিউটি সাইকেল কী, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "TYPE_MEMORY \"amar phone number\"\nSEARCH youtube \"রাজশাহীর ট্রেনের সময়\"\nASK_AI deepseek \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "এমএস ওয়ার্ড খোলো, তারপর ইউটিউব এ পাওয়ার ইলেকট্রনিক্স লেকচার সার্চ করো", "output": "OPEN_APP word\nSEARCH youtube \"পাওয়ার ইলেকট্রনিক্স লেকচার\""}
+{"input": "notun tab e chat gpt kholo, tarpor cv ta communication folder theke power electronics folder e copy koro", "output": "NEW_TAB chatgpt\nCOPY_FILE \"cv\" \"communication folder\" \"power electronics folder\""}
+{"input": "claude app niye pore kotha bolbo", "output": "NONE"}
+{"input": "copy result er pdf from lab report folder into communication folder and open routine er link and move result er pdf from download into documents, after that you tube search best laptop under 80k", "output": "COPY_FILE \"result er pdf\" \"lab report folder\" \"communication folder\"\nOPEN_MEMORY \"routine er link\"\nMOVE_FILE \"result er pdf\" \"downloads\" \"documents\"\nSEARCH youtube \"best laptop under 80k\""}
+{"input": "open routine er link then copy the chobi gulo from downloads to documents and google search how to write a lab report and then open up matlab please", "output": "OPEN_MEMORY \"routine er link\"\nCOPY_FILE \"chobi gulo\" \"downloads\" \"documents\"\nSEARCH google \"how to write a lab report\"\nOPEN_APP matlab"}
+{"input": "ei jarvis whatsapp e Tanvir ke likho ami dosh minute e ashchi", "output": "WHATSAPP_SEND \"Tanvir\" \"ami dosh minute e ashchi\""}
+{"input": "নোটপ্যাড আমার ভালো লাগে না", "output": "NONE"}
+{"input": "python list comprehension youtube e khojo, tarpor Nafis ke janao ajke class hobe na", "output": "SEARCH youtube \"python list comprehension\"\nWHATSAPP_SEND \"Nafis\" \"ajke class hobe na\""}
+{"input": "whatsapp e Rishi vai ke likho file ta pathiye dao", "output": "WHATSAPP_SEND \"Rishi vai\" \"file ta pathiye dao\""}
+{"input": "এই জার্ভিস, আমার রোল নম্বর টাইপ করো আর আগের গানটা দাও, তারপর একটা নতুন ট্যাব খোলো তারপর নতুন ট্যাবে জিমেইল খোলো", "output": "TYPE_MEMORY \"amar roll number\"\nMEDIA previous\nNEW_TAB\nNEW_TAB gmail"}
+{"input": "hey jarvis, new tab, একটা ছুটির আবেদন লিখে দাও, এটা ক্লড কে জিজ্ঞেস করো and copy notes from downloads into mim job folder, after that open the lab report folder", "output": "NEW_TAB\nASK_AI claude \"একটা ছুটির আবেদন লিখে দাও\"\nCOPY_FILE \"notes\" \"downloads\" \"mim job folder\"\nOPEN_FOLDER \"lab report folder\""}
+{"input": "google e taylor swift new song likhe search dao, tarpor rover team er drive ta open koro", "output": "SEARCH google \"taylor swift new song\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "jarvis, go to chatgpt erpor documents theke assignment copy kore mim job folder e rakho", "output": "NEW_TAB chatgpt\nCOPY_FILE \"assignment\" \"documents\" \"mim job folder\""}
+{"input": "vs code khulo, tarpor ekta notun tab kholo, tarpor tab ta kete dao", "output": "OPEN_APP vscode\nNEW_TAB\nCLOSE_TAB"}
+{"input": "routine er link ta open koro erpor calculator ta khulo to, tarpor volume barao", "output": "OPEN_MEMORY \"routine er link\"\nOPEN_APP calculator\nVOLUME up"}
+{"input": "ei jarvis Nafis ke janao ami dosh minute e ashchi", "output": "WHATSAPP_SEND \"Nafis\" \"ami dosh minute e ashchi\""}
+{"input": "youtube e how to write a lab report search koro tarpor ager gaan ta dao", "output": "SEARCH youtube \"how to write a lab report\"\nMEDIA previous"}
+{"input": "type amar roll number and then move the lab report from lab report folder to download and then open power electronics folder", "output": "TYPE_MEMORY \"amar roll number\"\nMOVE_FILE \"lab report\" \"lab report folder\" \"downloads\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "ekhane amar email likhe dao erpor deep seek ke jiggesh koro what is the duty cycle of a buck converter", "output": "TYPE_MEMORY \"amar email\"\nASK_AI deepseek \"what is the duty cycle of a buck converter\""}
+{"input": "জার্ভিস, ক্লড ওপেন করো, চ্যাটজিপিটি কে জিজ্ঞেস করো মডুলেশন কত প্রকার", "output": "OPEN_APP claude\nASK_AI chatgpt \"মডুলেশন কত প্রকার\""}
+{"input": "chrome open koro, duita tab khulo, ektate google drive arektate github", "output": "OPEN_APP chrome\nNEW_TAB drive\nNEW_TAB github"}
+{"input": "ট্যাবটা কেটে দাও তারপর ডকুমেন্টস থেকে নোটগুলো কপি করে ডেস্কটপ এ রাখো", "output": "CLOSE_TAB\nCOPY_FILE \"notes\" \"documents\" \"desktop\""}
+{"input": "project er repo khulo, tarpor type koro, tarpor type bondho erpor word khule dao", "output": "OPEN_MEMORY \"project er repo\"\nDICTATE bn\nDICTATE stop\nOPEN_APP word"}
+{"input": "লিংকডইন খোলো", "output": "NEW_TAB linkedin"}
+{"input": "chrome open koro, duita tab khulo, ektate youtube arektate facebook, erpor youtube e lofi study music likhe search dao", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB facebook\nSEARCH youtube \"lofi study music\""}
+{"input": "ভলিউম বাড়াও আর ইউটিউব এ আজকের আবহাওয়া খোঁজো", "output": "VOLUME up\nSEARCH youtube \"আজকের আবহাওয়া\""}
+{"input": "summarize ohm's law, eta gemini ke jiggesh koro tarpor deepseek ke jiggesh koro how do i fix a python import error", "output": "ASK_AI gemini \"summarize ohm's law\"\nASK_AI deepseek \"how do i fix a python import error\""}
+{"input": "ডাউনলোড খোলো, রুটিনের লিংক টা ওপেন করো তারপর ক্লড কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী এরপর একটু সেটিংস চালু করো", "output": "OPEN_FOLDER \"downloads\"\nOPEN_MEMORY \"routine er link\"\nASK_AI claude \"বাক কনভার্টারের ডিউটি সাইকেল কী\"\nOPEN_APP settings"}
+{"input": "open claude in a new tab and then summarize ohm's law, ask deep seek, look up buck converter working principle on youtube", "output": "NEW_TAB claude\nASK_AI deepseek \"summarize ohm's law\"\nSEARCH youtube \"buck converter working principle\""}
+{"input": "এই জার্ভিস, youtube e rajshahi weather today likhe search dao এরপর সহজ বিরিয়ানি রেসিপি গুগল এ সার্চ দাও", "output": "SEARCH youtube \"rajshahi weather today\"\nSEARCH google \"সহজ বিরিয়ানি রেসিপি\""}
+{"input": "open chrome, open two tabs, one with google and the other with claude", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB claude"}
+{"input": "Nafis ke msg dao je ami dosh minute e ashchi erpor ager gaan ta dao", "output": "WHATSAPP_SEND \"Nafis\" \"ami dosh minute e ashchi\"\nMEDIA previous"}
+{"input": "আওয়াজ কমাও তারপর পরের গান দাও, ট্যাবটা কেটে দাও এরপর কমিউনিকেশনের ফোল্ডার খোলো", "output": "VOLUME down\nMEDIA next\nCLOSE_TAB\nOPEN_FOLDER \"communication folder\""}
+{"input": "ডিপসিক টা আজকে অনেক স্লো", "output": "NONE"}
+{"input": "porer gaan dao tarpor spotify khule dao", "output": "MEDIA next\nOPEN_APP spotify"}
+{"input": "অফিসের ঠিকানা টাইপ করো, একটু এক্সেল চালু করো", "output": "TYPE_MEMORY \"office er address\"\nOPEN_APP excel"}
+{"input": "hey jarvis, open the power electronics folder", "output": "OPEN_FOLDER \"power electronics folder\""}
+{"input": "এক্সেল টা খোলো তো আর গুগল এ পাওয়ার ইলেকট্রনিক্স লেকচার সার্চ করো", "output": "OPEN_APP excel\nSEARCH google \"পাওয়ার ইলেকট্রনিক্স লেকচার\""}
+{"input": "start word", "output": "OPEN_APP word"}
+{"input": "type in amar address and then open documents", "output": "TYPE_MEMORY \"amar address\"\nOPEN_FOLDER \"documents\""}
+{"input": "ক্লড কে প্রশ্ন করো যে পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ আর ক্লড কে প্রশ্ন করো যে একটা ছুটির আবেদন লিখে দাও, তারপর সেটিংস খুলে দাও", "output": "ASK_AI claude \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\"\nASK_AI claude \"একটা ছুটির আবেদন লিখে দাও\"\nOPEN_APP settings"}
+{"input": "ei tab ta bondho koro tarpor tanvir ke janao ami dosh minute e ashchi, gaan thamao", "output": "CLOSE_TAB\nWHATSAPP_SEND \"Tanvir\" \"ami dosh minute e ashchi\"\nMEDIA pause"}
+{"input": "sound 40 e dao, ager gaan ta dao", "output": "VOLUME 40\nMEDIA previous"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে গুগল আরেকটাতে ডিপসিক, তারপর গুগল এ বাক কনভার্টার কীভাবে কাজ করে সার্চ দাও", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB deepseek\nSEARCH google \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "open chrome, open two tabs, one with google and the other with google drive, then search matlab plot tutorial on google", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB drive\nSEARCH google \"matlab plot tutorial\""}
+{"input": "google search lofi study music", "output": "SEARCH google \"lofi study music\""}
+{"input": "open chrome, open two tabs, one with github and the other with google", "output": "OPEN_APP chrome\nNEW_TAB github\nNEW_TAB google"}
+{"input": "ক্যাগল এ যাও, তারপর একটা নতুন ট্যাব খোলো, তারপর মডুলেশন কত প্রকার, এটা ডিপসিক কে জিজ্ঞেস করো তারপর রোভার টিমের ড্রাইভ টা ওপেন করো", "output": "NEW_TAB kaggle\nNEW_TAB\nASK_AI deepseek \"মডুলেশন কত প্রকার\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "জেমিনি কে প্রশ্ন করো যে মডুলেশন কত প্রকার এরপর নতুন ট্যাব দাও", "output": "ASK_AI gemini \"মডুলেশন কত প্রকার\"\nNEW_TAB"}
+{"input": "youtube e buck converter working principle search koro and then mute and then go to deepseek, after that search fourier transform explained on google", "output": "SEARCH youtube \"buck converter working principle\"\nVOLUME mute\nNEW_TAB deepseek\nSEARCH google \"fourier transform explained\""}
+{"input": "screenshot please and then open project er repo and then fb khulo", "output": "SCREENSHOT\nOPEN_MEMORY \"project er repo\"\nNEW_TAB facebook"}
+{"input": "অফিসের নোটিশ টা ওপেন করো তারপর পাইথন টিউটোরিয়াল ইউটিউব এ সার্চ দাও", "output": "OPEN_MEMORY \"office er notice\"\nSEARCH youtube \"পাইথন টিউটোরিয়াল\""}
+{"input": "notun tab e gmail kholo tarpor গান প্লে করো", "output": "NEW_TAB gmail\nMEDIA play"}
+{"input": "search lofi study music on google", "output": "SEARCH google \"lofi study music\""}
+{"input": "এই জার্ভিস, পিকচার্স থেকে নোটগুলো কপি করে ডাউনলোড এ রাখো", "output": "COPY_FILE \"notes\" \"pictures\" \"downloads\""}
+{"input": "type in office er address and then open the documents", "output": "TYPE_MEMORY \"office er address\"\nOPEN_FOLDER \"documents\""}
+{"input": "new tab dao, open downloads", "output": "NEW_TAB\nOPEN_FOLDER \"downloads\""}
+{"input": "search python list comprehension on google, mute", "output": "SEARCH google \"python list comprehension\"\nVOLUME mute"}
+{"input": "chatgpt niye pore kotha bolbo", "output": "NONE"}
+{"input": "এই জার্ভিস, পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে অ্যাসাইনমেন্ট সরিয়ে ছবির ফোল্ডার এ রাখো", "output": "MOVE_FILE \"assignment\" \"power electronics folder\" \"pictures\""}
+{"input": "jarvis, launch ms word", "output": "OPEN_APP word"}
+{"input": "jarvis, whatsapp e Mahin ke likho did you finish the report ar claude khulo", "output": "WHATSAPP_SEND \"Mahin\" \"did you finish the report\"\nNEW_TAB claude"}
+{"input": "একটা স্ক্রিনশট নাও এরপর আওয়াজ কমাও আর ক্যাগল এ যাও", "output": "SCREENSHOT\nVOLUME down\nNEW_TAB kaggle"}
+{"input": "নতুন ট্যাব দাও, after that play a song", "output": "NEW_TAB\nMEDIA play"}
+{"input": "whatsapp e mahin ke likho ami dosh minute e ashchi ar google e how to write a lab report likhe search dao tarpor desktop ta open koro", "output": "WHATSAPP_SEND \"Mahin\" \"ami dosh minute e ashchi\"\nSEARCH google \"how to write a lab report\"\nOPEN_FOLDER \"desktop\""}
+{"input": "ei jarvis ekta tab khulo", "output": "NEW_TAB"}
+{"input": "open power electronics folder and then open the communication folder", "output": "OPEN_FOLDER \"power electronics folder\"\nOPEN_FOLDER \"communication folder\""}
+{"input": "open the office er notice, give me three viva questions on transformers, ask deep seek and then class test er sheet ta open koro", "output": "OPEN_MEMORY \"office er notice\"\nASK_AI deepseek \"give me three viva questions on transformers\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "sound 80 e dao, ekta tab khulo", "output": "VOLUME 80\nNEW_TAB"}
+{"input": "explorer khulo", "output": "OPEN_APP explorer"}
+{"input": "take me to claude, after that হোয়াটস অ্যাপ ওপেন করো and then open kaggle in a new tab", "output": "NEW_TAB claude\nOPEN_APP whatsapp\nNEW_TAB kaggle"}
+{"input": "জেমিনি কে জিজ্ঞেস করো মডুলেশন কত প্রকার", "output": "ASK_AI gemini \"মডুলেশন কত প্রকার\""}
+{"input": "এই জার্ভিস, গান চালাও আর গুগল এ যাও, তারপর গান চালাও", "output": "MEDIA play\nNEW_TAB google\nMEDIA play"}
+{"input": "কালকে চ্যাটজিপিটি এ একটা ভিডিও দেখলাম", "output": "NONE"}
+{"input": "open facebook then move assignment from downloads into power electronics folder", "output": "NEW_TAB facebook\nMOVE_FILE \"assignment\" \"downloads\" \"power electronics folder\""}
+{"input": "jarvis, ask deep seek write a leave application", "output": "ASK_AI deepseek \"write a leave application\""}
+{"input": "open microsoft word", "output": "OPEN_APP word"}
+{"input": "ডেস্কটপ থেকে রেজাল্টের পিডিএফ কপি করে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ রাখো, তারপর একটা ছুটির আবেদন লিখে দাও, এটা জিপিটি কে জিজ্ঞেস করো", "output": "COPY_FILE \"result er pdf\" \"desktop\" \"power electronics folder\"\nASK_AI chatgpt \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "claude app khulo ar porer gaan dao", "output": "OPEN_APP claude\nMEDIA next"}
+{"input": "message Abbu ajke class hobe na", "output": "WHATSAPP_SEND \"Abbu\" \"ajke class hobe na\""}
+{"input": "communication er folder theke result er pdf move kore download e rakho, chatgpt ke proshno koro je give me three viva questions on transformers", "output": "MOVE_FILE \"result er pdf\" \"communication folder\" \"downloads\"\nASK_AI chatgpt \"give me three viva questions on transformers\""}
+{"input": "এই জার্ভিস, মিম জব ফোল্ডার খোলো, ড্রাইভ খোলো", "output": "OPEN_FOLDER \"mim job folder\"\nNEW_TAB drive"}
+{"input": "প্রজেক্টের রিপো টা ওপেন করো, তারপর ক্যালকুলেটর খোলো, আগের গানটা দাও", "output": "OPEN_MEMORY \"project er repo\"\nOPEN_APP calculator\nMEDIA previous"}
+{"input": "এই ট্যাবটা বন্ধ করো তারপর ঋষি ভাইয়ের ড্রাইভ লিংক খোলো তারপর একটা স্ক্রিনশট নাও, লিংকডইন খোলো", "output": "CLOSE_TAB\nOPEN_MEMORY \"rishi vai er drive link\"\nSCREENSHOT\nNEW_TAB linkedin"}
+{"input": "মিম জব ফোল্ডার টা ওপেন করো, এখানে আমার রোল নম্বর লিখে দাও, তারপর গান প্লে করো", "output": "OPEN_FOLDER \"mim job folder\"\nTYPE_MEMORY \"amar roll number\"\nMEDIA play"}
+{"input": "জার্ভিস, এই ট্যাবটা বন্ধ করো, তারপর ইউটিউব এ পাওয়ার ইলেকট্রনিক্স লেকচার খোঁজো তারপর পিকচার্স খোলো", "output": "CLOSE_TAB\nSEARCH youtube \"পাওয়ার ইলেকট্রনিক্স লেকচার\"\nOPEN_FOLDER \"pictures\""}
+{"input": "start excel and then open pictures", "output": "OPEN_APP excel\nOPEN_FOLDER \"pictures\""}
+{"input": "নতুন ট্যাব দাও এরপর ইউটিউব এ বাক কনভার্টার কীভাবে কাজ করে খোঁজো", "output": "NEW_TAB\nSEARCH youtube \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "ক্লড অ্যাপ টা খোলো তো, ইউটিউব এ যাও এরপর ডেস্কটপ টা ওপেন করো, তারপর পরের গান দাও", "output": "OPEN_APP claude\nNEW_TAB youtube\nOPEN_FOLDER \"desktop\"\nMEDIA next"}
+{"input": "ager gaan ta dao erpor chatgpt ke jiggesh koro how do i fix a python import error", "output": "MEDIA previous\nASK_AI chatgpt \"how do i fix a python import error\""}
+{"input": "power electronics folder ta open koro, tarpor rover team er drive khulo", "output": "OPEN_FOLDER \"power electronics folder\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "sound mute koro ar ekhane amar phone number likhe dao", "output": "VOLUME mute\nTYPE_MEMORY \"amar phone number\""}
+{"input": "type amar phone number and look up rajshahi weather today on google then close the tab and open the downloads", "output": "TYPE_MEMORY \"amar phone number\"\nSEARCH google \"rajshahi weather today\"\nCLOSE_TAB\nOPEN_FOLDER \"downloads\""}
+{"input": "set volume to 30 then move chobi gulo from downloads into power electronics folder, open the rover team er drive", "output": "VOLUME 30\nMOVE_FILE \"chobi gulo\" \"downloads\" \"power electronics folder\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "tell Rafi call me tonight আর পাওয়ার ইলেকট্রনিক্স ফোল্ডার খোলো, ইউটিউব ওপেন করো", "output": "WHATSAPP_SEND \"Rafi\" \"call me tonight\"\nOPEN_FOLDER \"power electronics folder\"\nNEW_TAB youtube"}
+{"input": "ei jarvis class test er sheet ta open koro, tarpor crome khulo erpor desktop ta open koro", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_APP chrome\nOPEN_FOLDER \"desktop\""}
+{"input": "ট্যাবটা কেটে দাও এরপর গিটহাব এ যাও", "output": "CLOSE_TAB\nNEW_TAB github"}
+{"input": "ei tab ta bondho koro, explain amplitude modulation simply, ask gemini", "output": "CLOSE_TAB\nASK_AI gemini \"explain amplitude modulation simply\""}
+{"input": "ডিপসিক খোলো, সাউন্ড মিউট করো, একটু নোটপ্যাড চালু করো", "output": "NEW_TAB deepseek\nVOLUME mute\nOPEN_APP notepad"}
+{"input": "chrome open koro, duita tab khulo, ektate you tube arektate git hub, erpor you tube e esp32 bluetooth example likhe search dao", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB github\nSEARCH youtube \"esp32 bluetooth example\""}
+{"input": "lab report folder theke lab report copy kore communication er folder e rakho", "output": "COPY_FILE \"lab report\" \"lab report folder\" \"communication folder\""}
+{"input": "routine er link ta open koro, tarpor gemini ke jiggesh koro what is the duty cycle of a buck converter", "output": "OPEN_MEMORY \"routine er link\"\nASK_AI gemini \"what is the duty cycle of a buck converter\""}
+{"input": "open the office er notice and then copy the lab report from documents to mim job folder", "output": "OPEN_MEMORY \"office er notice\"\nCOPY_FILE \"lab report\" \"documents\" \"mim job folder\""}
+{"input": "জেমিনি নিয়ে পরে কথা বলব", "output": "NONE"}
+{"input": "পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে প্রেজেন্টেশন কপি করে ডাউনলোড এ রাখো, তারপর স্ক্রিনশট নাও", "output": "COPY_FILE \"presentation\" \"power electronics folder\" \"downloads\"\nSCREENSHOT"}
+{"input": "move cv from pictures into documents", "output": "MOVE_FILE \"cv\" \"pictures\" \"documents\""}
+{"input": "ফেসবুক ওপেন করো তারপর ঋষি ভাই কে মেসেজ দাও যে নোটটা রেডি করেছ কিনা এরপর পরের গান দাও", "output": "NEW_TAB facebook\nWHATSAPP_SEND \"Rishi vai\" \"নোটটা রেডি করেছ কিনা\"\nMEDIA next"}
+{"input": "পিকচার্স টা ওপেন করো, আগের গানটা দাও", "output": "OPEN_FOLDER \"pictures\"\nMEDIA previous"}
+{"input": "whatsapp e abbu ke likho ajke class hobe na tarpor amar roll number type koro", "output": "WHATSAPP_SEND \"Abbu\" \"ajke class hobe na\"\nTYPE_MEMORY \"amar roll number\""}
+{"input": "desktop theke assignment copy kore mim job folder e rakho ar ager gaan ta dao erpor google e matlab plot tutorial search koro erpor pictures ta open koro", "output": "COPY_FILE \"assignment\" \"desktop\" \"mim job folder\"\nMEDIA previous\nSEARCH google \"matlab plot tutorial\"\nOPEN_FOLDER \"pictures\""}
+{"input": "গুগল এ ক্রিকেট খেলার স্কোর সার্চ করো এরপর গুগল এ রাজশাহীর ট্রেনের সময় সার্চ করো", "output": "SEARCH google \"ক্রিকেট খেলার স্কোর\"\nSEARCH google \"রাজশাহীর ট্রেনের সময়\""}
+{"input": "you tube e python list comprehension search koro", "output": "SEARCH youtube \"python list comprehension\""}
+{"input": "hey jarvis, launch calculator then tell Ammu note ta ready korecho kina then previous song, resume the music", "output": "OPEN_APP calculator\nWHATSAPP_SEND \"Ammu\" \"note ta ready korecho kina\"\nMEDIA previous\nMEDIA play"}
+{"input": "টেলিগ্রাম খুলে দাও, ম্যাটল্যাব খুলে দাও", "output": "OPEN_APP telegram\nOPEN_APP matlab"}
+{"input": "jarvis, routine er link ta open koro", "output": "OPEN_MEMORY \"routine er link\""}
+{"input": "ওয়ার্ড খোলো, নতুন ট্যাবে গিটহাব খোলো", "output": "OPEN_APP word\nNEW_TAB github"}
+{"input": "fourier transform explained google e khojo, tarpor youtube e best laptop under 80k likhe search dao", "output": "SEARCH google \"fourier transform explained\"\nSEARCH youtube \"best laptop under 80k\""}
+{"input": "ভলিউম বাড়াও, স্ক্রিনশট নাও", "output": "VOLUME up\nSCREENSHOT"}
+{"input": "project er repo khulo tarpor mim job folder khulo", "output": "OPEN_MEMORY \"project er repo\"\nOPEN_FOLDER \"mim job folder\""}
+{"input": "google e fourier transform explained likhe search dao tarpor amar address type koro tarpor do type erpor song play koro", "output": "SEARCH google \"fourier transform explained\"\nTYPE_MEMORY \"amar address\"\nDICTATE en\nMEDIA play"}
+{"input": "take me to chatgpt and then take a screenshot", "output": "NEW_TAB chatgpt\nSCREENSHOT"}
+{"input": "ekhane amar email likhe dao ar you tube e taylor swift new song likhe search dao ar Nafis ke msg dao je ajke class hobe na", "output": "TYPE_MEMORY \"amar email\"\nSEARCH youtube \"taylor swift new song\"\nWHATSAPP_SEND \"Nafis\" \"ajke class hobe na\""}
+{"input": "presentation ta documents theke mim job folder e copy koro, তারপর পাওয়ার ইলেকট্রনিক্স ফোল্ডার খোলো আর পাওয়ারপয়েন্ট ওপেন করো", "output": "COPY_FILE \"presentation\" \"documents\" \"mim job folder\"\nOPEN_FOLDER \"power electronics folder\"\nOPEN_APP powerpoint"}
+{"input": "type kora bondho koro erpor google e buck converter working principle likhe search dao tarpor Sakib ke janao note ta ready korecho kina", "output": "DICTATE stop\nSEARCH google \"buck converter working principle\"\nWHATSAPP_SEND \"Sakib\" \"note ta ready korecho kina\""}
+{"input": "open settings and then copy chobi gulo from pictures into lab report folder, search rajshahi weather today on google and then skip this song", "output": "OPEN_APP settings\nCOPY_FILE \"chobi gulo\" \"pictures\" \"lab report folder\"\nSEARCH google \"rajshahi weather today\"\nMEDIA next"}
+{"input": "jarvis, pictures khulo", "output": "OPEN_FOLDER \"pictures\""}
+{"input": "সিভি টা ছবির ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো", "output": "COPY_FILE \"cv\" \"pictures\" \"power electronics folder\""}
+{"input": "jarvis, launch whatsapp", "output": "OPEN_APP whatsapp"}
+{"input": "টাইপ করো এরপর ইউটিউব এ নতুন বাংলা গান খোঁজো, তারপর ঋষি ভাইয়ের ড্রাইভ লিংক খোলো", "output": "DICTATE bn\nSEARCH youtube \"নতুন বাংলা গান\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "gmail e jao erpor spotify khule dao", "output": "NEW_TAB gmail\nOPEN_APP spotify"}
+{"input": "ডিপসিক কে জিজ্ঞেস করো আজকে কী রান্না করা যায়, ইউটিউব এ ইএসপি থার্টি টু প্রজেক্ট খোঁজো", "output": "ASK_AI deepseek \"আজকে কী রান্না করা যায়\"\nSEARCH youtube \"ইএসপি থার্টি টু প্রজেক্ট\""}
+{"input": "ল্যাব রিপোর্ট টা ডকুমেন্টস থেকে মিম জব ফোল্ডার এ মুভ করো", "output": "MOVE_FILE \"lab report\" \"documents\" \"mim job folder\""}
+{"input": "amar address type koro ar google e python list comprehension search koro", "output": "TYPE_MEMORY \"amar address\"\nSEARCH google \"python list comprehension\""}
+{"input": "ল্যাব রিপোর্ট ফোল্ডার খোলো, স্ক্রিনশট নাও", "output": "OPEN_FOLDER \"lab report folder\"\nSCREENSHOT"}
+{"input": "pictures ta open koro erpor google e rajshahi weather today likhe search dao, desktop khulo tarpor claude ke jiggesh koro what is the duty cycle of a buck converter", "output": "OPEN_FOLDER \"pictures\"\nSEARCH google \"rajshahi weather today\"\nOPEN_FOLDER \"desktop\"\nASK_AI claude \"what is the duty cycle of a buck converter\""}
+{"input": "rishi vai er drive link ta open koro ar office er notice khulo", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nOPEN_MEMORY \"office er notice\""}
+{"input": "এই জার্ভিস, sound mute koro, তারপর ডাউনলোডস থেকে নোটগুলো কপি করে ডকুমেন্টস এ রাখো", "output": "VOLUME mute\nCOPY_FILE \"notes\" \"downloads\" \"documents\""}
+{"input": "notepad khule dao, ekta notun tab kholo", "output": "OPEN_APP notepad\nNEW_TAB"}
+{"input": "জার্ভিস, result er pdf ta mim job folder theke download e copy koro, ডাউনলোড টা ওপেন করো", "output": "COPY_FILE \"result er pdf\" \"mim job folder\" \"downloads\"\nOPEN_FOLDER \"downloads\""}
+{"input": "send Nusrat a whatsapp saying see you in the lab tomorrow, after that summarize ohm's law, ask chatgpt", "output": "WHATSAPP_SEND \"Nusrat\" \"see you in the lab tomorrow\"\nASK_AI chatgpt \"summarize ohm's law\""}
+{"input": "পাওয়ারপয়েন্ট ওপেন করো তারপর আমার ফোন নম্বর টাইপ করো এরপর গুগল এ সহজ বিরিয়ানি রেসিপি সার্চ করো", "output": "OPEN_APP powerpoint\nTYPE_MEMORY \"amar phone number\"\nSEARCH google \"সহজ বিরিয়ানি রেসিপি\""}
+{"input": "claude ke proshno koro je what is the duty cycle of a buck converter tarpor mim job folder ta open koro", "output": "ASK_AI claude \"what is the duty cycle of a buck converter\"\nOPEN_FOLDER \"mim job folder\""}
+{"input": "rajshahi weather today you tube e khojo, tarpor kaggle e jao", "output": "SEARCH youtube \"rajshahi weather today\"\nNEW_TAB kaggle"}
+{"input": "ডিপসিক কে জিজ্ঞেস করো এই কোডে ভুল কোথায় তারপর ইউটিউব এ পাওয়ার ইলেকট্রনিক্স লেকচার সার্চ করো", "output": "ASK_AI deepseek \"এই কোডে ভুল কোথায়\"\nSEARCH youtube \"পাওয়ার ইলেকট্রনিক্স লেকচার\""}
+{"input": "জার্ভিস, ল্যাব রিপোর্ট ফোল্ডার খোলো", "output": "OPEN_FOLDER \"lab report folder\""}
+{"input": "তানভীর কে মেসেজ দাও যে নোটটা রেডি করেছ কিনা, ডু টাইপ এরপর একটা স্ক্রিনশট নাও তারপর টাইপ করো", "output": "WHATSAPP_SEND \"Tanvir\" \"নোটটা রেডি করেছ কিনা\"\nDICTATE en\nSCREENSHOT\nDICTATE bn"}
+{"input": "open a new tab and একটু নোটপ্যাড চালু করো and then google e fourier transform explained likhe search dao", "output": "NEW_TAB\nOPEN_APP notepad\nSEARCH google \"fourier transform explained\""}
+{"input": "একটা ছুটির আবেদন লিখে দাও, এটা ডিপসিক কে জিজ্ঞেস করো এরপর ভলিউম বাড়াও", "output": "ASK_AI deepseek \"একটা ছুটির আবেদন লিখে দাও\"\nVOLUME up"}
+{"input": "ডেস্কটপ থেকে প্রেজেন্টেশন সরিয়ে কমিউনিকেশনের ফোল্ডার এ রাখো", "output": "MOVE_FILE \"presentation\" \"desktop\" \"communication folder\""}
+{"input": "গান বন্ধ করো, open up calculator please then open the office er notice", "output": "MEDIA pause\nOPEN_APP calculator\nOPEN_MEMORY \"office er notice\""}
+{"input": "ডু টাইপ, আমার ঠিকানা টাইপ করো তারপর ঋষি ভাইয়ের ড্রাইভ লিংক খোলো", "output": "DICTATE en\nTYPE_MEMORY \"amar address\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "google search tasnim lofi bangla, after that mute", "output": "SEARCH google \"tasnim lofi bangla\"\nVOLUME mute"}
+{"input": "google e matlab plot tutorial search koro ar message Nusrat ajke class hobe na", "output": "SEARCH google \"matlab plot tutorial\"\nWHATSAPP_SEND \"Nusrat\" \"ajke class hobe na\""}
+{"input": "explain amplitude modulation simply, eta deepseek ke jiggesh koro erpor ক্লাস টেস্টের শিট টা ওপেন করো", "output": "ASK_AI deepseek \"explain amplitude modulation simply\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "new tab and মিম জব ফোল্ডার টা ওপেন করো and give me three viva questions on transformers, ask deep seek", "output": "NEW_TAB\nOPEN_FOLDER \"mim job folder\"\nASK_AI deepseek \"give me three viva questions on transformers\""}
+{"input": "আজকের আবহাওয়া গুগল এ সার্চ দাও তারপর গুগল এ ইএসপি থার্টি টু প্রজেক্ট সার্চ করো", "output": "SEARCH google \"আজকের আবহাওয়া\"\nSEARCH google \"ইএসপি থার্টি টু প্রজেক্ট\""}
+{"input": "chobi gulo ta communication folder theke power electronics folder e copy koro", "output": "COPY_FILE \"chobi gulo\" \"communication folder\" \"power electronics folder\""}
+{"input": "jarvis, tell Abbu call me tonight, after that look up python list comprehension on youtube and skip this song", "output": "WHATSAPP_SEND \"Abbu\" \"call me tonight\"\nSEARCH youtube \"python list comprehension\"\nMEDIA next"}
+{"input": "ekhane amar roll number likhe dao tarpor mim job folder khulo tarpor whatsapp e Nafis ke likho see you in the lab tomorrow", "output": "TYPE_MEMORY \"amar roll number\"\nOPEN_FOLDER \"mim job folder\"\nWHATSAPP_SEND \"Nafis\" \"see you in the lab tomorrow\""}
+{"input": "ami shobshomoy google use kori", "output": "NONE"}
+{"input": "এই জার্ভিস, রুটিনের লিংক টা ওপেন করো, আরিফ স্যার কে জানাও টাকাটা পেয়েছি, তারপর open the class test er sheet", "output": "OPEN_MEMORY \"routine er link\"\nWHATSAPP_SEND \"Arif sir\" \"টাকাটা পেয়েছি\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "hey jarvis, close this tab", "output": "CLOSE_TAB"}
+{"input": "you tube e best laptop under 80k likhe search dao, tarpor why is my esp32 not connecting, eta chatgpt ke jiggesh koro", "output": "SEARCH youtube \"best laptop under 80k\"\nASK_AI chatgpt \"why is my esp32 not connecting\""}
+{"input": "send Sakib a whatsapp saying call me tonight, open office er notice", "output": "WHATSAPP_SEND \"Sakib\" \"call me tonight\"\nOPEN_MEMORY \"office er notice\""}
+{"input": "ei jarvis taylor swift new song google e khojo", "output": "SEARCH google \"taylor swift new song\""}
+{"input": "open explorer and then play a song", "output": "OPEN_APP explorer\nMEDIA play"}
+{"input": "youtube e how to write a lab report likhe search dao erpor rishi vai er drive link khulo", "output": "SEARCH youtube \"how to write a lab report\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "chrome open koro, duita tab khulo, ektate you tube arektate gmail", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB gmail"}
+{"input": "ল্যাব রিপোর্ট ফোল্ডার থেকে প্রেজেন্টেশন কপি করে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ রাখো", "output": "COPY_FILE \"presentation\" \"lab report folder\" \"power electronics folder\""}
+{"input": "rajshahi weather today google e khojo erpor new tab dao", "output": "SEARCH google \"rajshahi weather today\"\nNEW_TAB"}
+{"input": "jarvis, sound 40 e dao ar spotify ta khulo to", "output": "VOLUME 40\nOPEN_APP spotify"}
+{"input": "volume komao erpor amar roll number type koro", "output": "VOLUME down\nTYPE_MEMORY \"amar roll number\""}
+{"input": "open chrome, open two tabs, one with google and the other with you tube, then search arduino servo tutorial on google", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB youtube\nSEARCH google \"arduino servo tutorial\""}
+{"input": "jarvis, do type, screenshot please", "output": "DICTATE en\nSCREENSHOT"}
+{"input": "জেমিনি কে প্রশ্ন করো যে এই কোডে ভুল কোথায়", "output": "ASK_AI gemini \"এই কোডে ভুল কোথায়\""}
+{"input": "সাউন্ড একটু বাড়াও তারপর ক্লাস টেস্টের শিট খোলো আর স্ক্রিনশট নাও এরপর টাইপ করা বন্ধ করো", "output": "VOLUME up\nOPEN_MEMORY \"class test er sheet\"\nSCREENSHOT\nDICTATE stop"}
+{"input": "open up powerpoint please", "output": "OPEN_APP powerpoint"}
+{"input": "ask gpt explain amplitude modulation simply", "output": "ASK_AI chatgpt \"explain amplitude modulation simply\""}
+{"input": "power electronics folder theke cv copy kore lab report folder e rakho", "output": "COPY_FILE \"cv\" \"power electronics folder\" \"lab report folder\""}
+{"input": "পিকচার্স থেকে নোটগুলো সরিয়ে ডেস্কটপ এ রাখো তারপর লিংকডইন এ যাও আর open claude in a new tab", "output": "MOVE_FILE \"notes\" \"pictures\" \"desktop\"\nNEW_TAB linkedin\nNEW_TAB claude"}
+{"input": "Nafis ke msg dao je did you finish the report", "output": "WHATSAPP_SEND \"Nafis\" \"did you finish the report\""}
+{"input": "message Ammu file ta pathiye dao", "output": "WHATSAPP_SEND \"Ammu\" \"file ta pathiye dao\""}
+{"input": "সেটিংস ওপেন করো, ল্যাব রিপোর্ট ফোল্ডার খোলো তারপর ভিএসকোড টা খোলো তো", "output": "OPEN_APP settings\nOPEN_FOLDER \"lab report folder\"\nOPEN_APP vscode"}
+{"input": "google e python list comprehension likhe search dao, result er pdf ta power electronics folder theke lab report folder e copy koro erpor ager gaan ta dao", "output": "SEARCH google \"python list comprehension\"\nCOPY_FILE \"result er pdf\" \"power electronics folder\" \"lab report folder\"\nMEDIA previous"}
+{"input": "why is my esp32 not connecting, eta gpt ke jiggesh koro, tarpor you tube e lofi study music search koro", "output": "ASK_AI chatgpt \"why is my esp32 not connecting\"\nSEARCH youtube \"lofi study music\""}
+{"input": "ekta tab khulo ar matlab ta khulo to, amar address type koro", "output": "NEW_TAB\nOPEN_APP matlab\nTYPE_MEMORY \"amar address\""}
+{"input": "এই জার্ভিস, আগের গানটা দাও এরপর এই কোডে ভুল কোথায়, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "MEDIA previous\nASK_AI deepseek \"এই কোডে ভুল কোথায়\""}
+{"input": "type koro, google search matlab plot tutorial", "output": "DICTATE bn\nSEARCH google \"matlab plot tutorial\""}
+{"input": "পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ, এটা চ্যাটজিপিটি কে জিজ্ঞেস করো আর ডেস্কটপ থেকে ছবিগুলো কপি করে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ রাখো তারপর ক্লাস টেস্টের শিট টা ওপেন করো", "output": "ASK_AI chatgpt \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\"\nCOPY_FILE \"chobi gulo\" \"desktop\" \"power electronics folder\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "you tube search fourier transform explained", "output": "SEARCH youtube \"fourier transform explained\""}
+{"input": "চ্যাটজিপিটি কে জিজ্ঞেস করো একটা ছুটির আবেদন লিখে দাও", "output": "ASK_AI chatgpt \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "কালকে ক্রোম এ একটা ভিডিও দেখলাম", "output": "NONE"}
+{"input": "chrome open koro, duita tab khulo, ektate youtube arektate github, erpor youtube e python list comprehension likhe search dao", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB github\nSEARCH youtube \"python list comprehension\""}
+{"input": "new tab dao, tarpor deepseek ke proshno koro je explain amplitude modulation simply tarpor gemini ke jiggesh koro write a leave application", "output": "NEW_TAB\nASK_AI deepseek \"explain amplitude modulation simply\"\nASK_AI gemini \"write a leave application\""}
+{"input": "ক্লাস টেস্টের শিট খোলো, একটু সেটিংস চালু করো", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_APP settings"}
+{"input": "jarvis, message sudipto call me tonight and tell nusrat did you finish the report", "output": "WHATSAPP_SEND \"Sudipto\" \"call me tonight\"\nWHATSAPP_SEND \"Nusrat\" \"did you finish the report\""}
+{"input": "আগের গানটা দাও, tarpor whatsapp open koro tarpor desktop khulo", "output": "MEDIA previous\nOPEN_APP whatsapp\nOPEN_FOLDER \"desktop\""}
+{"input": "can you open settings then open chatgpt in a new tab", "output": "OPEN_APP settings\nNEW_TAB chatgpt"}
+{"input": "লিংকডইন ওপেন করো, তারপর type amar phone number", "output": "NEW_TAB linkedin\nTYPE_MEMORY \"amar phone number\""}
+{"input": "chrome open koro, duita tab khulo, ektate you tube arektate gmail, erpor you tube e lofi study music likhe search dao", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB gmail\nSEARCH youtube \"lofi study music\""}
+{"input": "ager gaan ta dao erpor settings khulo", "output": "MEDIA previous\nOPEN_APP settings"}
+{"input": "tell Rafi note ta ready korecho kina, after that type amar email", "output": "WHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\"\nTYPE_MEMORY \"amar email\""}
+{"input": "ask chatgpt what is the duty cycle of a buck converter আর প্রেজেন্টেশন টা মিম জব ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো", "output": "ASK_AI chatgpt \"what is the duty cycle of a buck converter\"\nCOPY_FILE \"presentation\" \"mim job folder\" \"power electronics folder\""}
+{"input": "সেটিংস টা খোলো তো এরপর চ্যাটজিপিটি কে প্রশ্ন করো যে ভাইভার জন্য কী পড়ব", "output": "OPEN_APP settings\nASK_AI chatgpt \"ভাইভার জন্য কী পড়ব\""}
+{"input": "ask gpt write a leave application and type koro", "output": "ASK_AI chatgpt \"write a leave application\"\nDICTATE bn"}
+{"input": "ডকুমেন্টস থেকে নোটগুলো কপি করে কমিউনিকেশনের ফোল্ডার এ রাখো", "output": "COPY_FILE \"notes\" \"documents\" \"communication folder\""}
+{"input": "এই জার্ভিস, পাইথন টিউটোরিয়াল ইউটিউব এ সার্চ দাও, নুসরাত কে জানাও রাতে কল দিও", "output": "SEARCH youtube \"পাইথন টিউটোরিয়াল\"\nWHATSAPP_SEND \"Nusrat\" \"রাতে কল দিও\""}
+{"input": "result er pdf ta mim job folder theke pictures e copy koro ar google e best laptop under 80k search koro", "output": "COPY_FILE \"result er pdf\" \"mim job folder\" \"pictures\"\nSEARCH google \"best laptop under 80k\""}
+{"input": "ছবির ফোল্ডার টা ওপেন করো এরপর ইউটিউব খোলো", "output": "OPEN_FOLDER \"pictures\"\nNEW_TAB youtube"}
+{"input": "youtube e lofi study music likhe search dao, google drive khulo ar ডিপসিক কে জিজ্ঞেস করো একটা ছুটির আবেদন লিখে দাও, can you open notepad", "output": "SEARCH youtube \"lofi study music\"\nNEW_TAB drive\nASK_AI deepseek \"একটা ছুটির আবেদন লিখে দাও\"\nOPEN_APP notepad"}
+{"input": "message Ammu see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Ammu\" \"see you in the lab tomorrow\""}
+{"input": "volume 60 and then close the tab", "output": "VOLUME 60\nCLOSE_TAB"}
+{"input": "notun tab e deepseek kholo ar gaan play koro, claude ke jiggesh koro what is the duty cycle of a buck converter", "output": "NEW_TAB deepseek\nMEDIA play\nASK_AI claude \"what is the duty cycle of a buck converter\""}
+{"input": "volume 70 then take a screenshot", "output": "VOLUME 70\nSCREENSHOT"}
+{"input": "আম্মু আজকে আসবে না", "output": "NONE"}
+{"input": "একটা ট্যাব খুলো এরপর আমার ইমেইল টাইপ করো, ডকুমেন্টস টা ওপেন করো", "output": "NEW_TAB\nTYPE_MEMORY \"amar email\"\nOPEN_FOLDER \"documents\""}
+{"input": "claude ke jiggesh koro write a leave application, tarpor arduino servo tutorial google e khojo, pictures theke lab report move kore download e rakho, tarpor google e fourier transform explained search koro", "output": "ASK_AI claude \"write a leave application\"\nSEARCH google \"arduino servo tutorial\"\nMOVE_FILE \"lab report\" \"pictures\" \"downloads\"\nSEARCH google \"fourier transform explained\""}
+{"input": "আমার রোল নম্বর টাইপ করো তারপর চ্যাটজিপিটি কে জিজ্ঞেস করো ভাইভার জন্য কী পড়ব", "output": "TYPE_MEMORY \"amar roll number\"\nASK_AI chatgpt \"ভাইভার জন্য কী পড়ব\""}
+{"input": "i always use facebook", "output": "NONE"}
+{"input": "type koro erpor deep seek ke jiggesh koro why is my esp32 not connecting, type koro", "output": "DICTATE bn\nASK_AI deepseek \"why is my esp32 not connecting\"\nDICTATE bn"}
+{"input": "next song dao, tarpor project er repo khulo", "output": "MEDIA next\nOPEN_MEMORY \"project er repo\""}
+{"input": "notun tab e drive kholo", "output": "NEW_TAB drive"}
+{"input": "fb e jao ar microsoft word khulo ar porer gaan dao", "output": "NEW_TAB facebook\nOPEN_APP word\nMEDIA next"}
+{"input": "ক্যাগল ওপেন করো এরপর গান বন্ধ করো", "output": "NEW_TAB kaggle\nMEDIA pause"}
+{"input": "ei jarvis deep seek ke jiggesh koro what is the duty cycle of a buck converter", "output": "ASK_AI deepseek \"what is the duty cycle of a buck converter\""}
+{"input": "song play koro, tarpor google khulo erpor do type", "output": "MEDIA play\nNEW_TAB google\nDICTATE en"}
+{"input": "copy the lab report from lab report folder to mim job folder", "output": "COPY_FILE \"lab report\" \"lab report folder\" \"mim job folder\""}
+{"input": "copy notes from documents into pictures, after that youtube search best laptop under 80k, type in amar roll number", "output": "COPY_FILE \"notes\" \"documents\" \"pictures\"\nSEARCH youtube \"best laptop under 80k\"\nTYPE_MEMORY \"amar roll number\""}
+{"input": "স্পটিফাই ওপেন করো, সাউন্ড মিউট করো", "output": "OPEN_APP spotify\nVOLUME mute"}
+{"input": "jarvis, open the documents", "output": "OPEN_FOLDER \"documents\""}
+{"input": "spotify khule dao tarpor gmail open koro tarpor google e buck converter working principle search koro", "output": "OPEN_APP spotify\nNEW_TAB gmail\nSEARCH google \"buck converter working principle\""}
+{"input": "জার্ভিস, আমার ঠিকানা টাইপ করো এরপর আব্বু কে মেসেজ দাও যে রাতে কল দিও", "output": "TYPE_MEMORY \"amar address\"\nWHATSAPP_SEND \"Abbu\" \"রাতে কল দিও\""}
+{"input": "ei jarvis power electronics folder khulo", "output": "OPEN_FOLDER \"power electronics folder\""}
+{"input": "ei jarvis google e esp32 bluetooth example likhe search dao, tarpor mute koro", "output": "SEARCH google \"esp32 bluetooth example\"\nVOLUME mute"}
+{"input": "ask gpt this: give me three viva questions on transformers", "output": "ASK_AI chatgpt \"give me three viva questions on transformers\""}
+{"input": "ক্যাগল এ যাও, তারপর আমার ইমেইল টাইপ করো", "output": "NEW_TAB kaggle\nTYPE_MEMORY \"amar email\""}
+{"input": "launch calculator then explain amplitude modulation simply, ask claude and then close the tab", "output": "OPEN_APP calculator\nASK_AI claude \"explain amplitude modulation simply\"\nCLOSE_TAB"}
+{"input": "নতুন বাংলা গান গুগল এ সার্চ দাও, ইউটিউব খোলো", "output": "SEARCH google \"নতুন বাংলা গান\"\nNEW_TAB youtube"}
+{"input": "move presentation from lab report folder into mim job folder, message Rafi note ta ready korecho kina then resume the music", "output": "MOVE_FILE \"presentation\" \"lab report folder\" \"mim job folder\"\nWHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\"\nMEDIA play"}
+{"input": "google search python list comprehension, launch settings, ask gemini what is the duty cycle of a buck converter", "output": "SEARCH google \"python list comprehension\"\nOPEN_APP settings\nASK_AI gemini \"what is the duty cycle of a buck converter\""}
+{"input": "লিংকডইন খোলো, জিপিটি কে জিজ্ঞেস করো আজকে কী রান্না করা যায়, রুটিনের লিংক টা ওপেন করো", "output": "NEW_TAB linkedin\nASK_AI chatgpt \"আজকে কী রান্না করা যায়\"\nOPEN_MEMORY \"routine er link\""}
+{"input": "ager gaan ta dao erpor taylor swift new song google e khojo ar project er repo khulo, claude ke proshno koro je explain amplitude modulation simply", "output": "MEDIA previous\nSEARCH google \"taylor swift new song\"\nOPEN_MEMORY \"project er repo\"\nASK_AI claude \"explain amplitude modulation simply\""}
+{"input": "i watched something on gemini yesterday", "output": "NONE"}
+{"input": "jarvis, lab report folder theke cv copy kore documents e rakho ar ekhane office er address likhe dao", "output": "COPY_FILE \"cv\" \"lab report folder\" \"documents\"\nTYPE_MEMORY \"office er address\""}
+{"input": "জার্ভিস, নোটপ্যাড খোলো এরপর ডাউনলোড খোলো", "output": "OPEN_APP notepad\nOPEN_FOLDER \"downloads\""}
+{"input": "we can talk about deep seek later", "output": "NONE"}
+{"input": "message Tanvir ajke class hobe na", "output": "WHATSAPP_SEND \"Tanvir\" \"ajke class hobe na\""}
+{"input": "mute koro, google e arduino servo tutorial likhe search dao", "output": "VOLUME mute\nSEARCH google \"arduino servo tutorial\""}
+{"input": "go to claude, volume 100", "output": "NEW_TAB claude\nVOLUME 100"}
+{"input": "pictures khulo, gemini ke jiggesh koro explain amplitude modulation simply tarpor gaan play koro", "output": "OPEN_FOLDER \"pictures\"\nASK_AI gemini \"explain amplitude modulation simply\"\nMEDIA play"}
+{"input": "গান থামাও, তারপর লিংকডইন ওপেন করো, ডেস্কটপ থেকে নোটগুলো কপি করে কমিউনিকেশন ফোল্ডার এ রাখো", "output": "MEDIA pause\nNEW_TAB linkedin\nCOPY_FILE \"notes\" \"desktop\" \"communication folder\""}
+{"input": "chatgpt ke jiggesh koro write a leave application tarpor gaan play koro, tarpor gaan thamao, awaj komao", "output": "ASK_AI chatgpt \"write a leave application\"\nMEDIA play\nMEDIA pause\nVOLUME down"}
+{"input": "jarvis, type in amar roll number and then open the communication folder", "output": "TYPE_MEMORY \"amar roll number\"\nOPEN_FOLDER \"communication folder\""}
+{"input": "open the routine er link and then what is the duty cycle of a buck converter, ask gpt", "output": "OPEN_MEMORY \"routine er link\"\nASK_AI chatgpt \"what is the duty cycle of a buck converter\""}
+{"input": "আমার ফোন নম্বর টাইপ করো তারপর রোভার টিমের ড্রাইভ খোলো", "output": "TYPE_MEMORY \"amar phone number\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "ম্যাটল্যাব খুলে দাও তারপর ক্লড কে প্রশ্ন করো যে মডুলেশন কত প্রকার", "output": "OPEN_APP matlab\nASK_AI claude \"মডুলেশন কত প্রকার\""}
+{"input": "porer gaan dao, tarpor excel khulo", "output": "MEDIA next\nOPEN_APP excel"}
+{"input": "hey jarvis, search buck converter working principle on google", "output": "SEARCH google \"buck converter working principle\""}
+{"input": "এখানে অফিসের ঠিকানা লিখে দাও আর সাউন্ড একটু বাড়াও", "output": "TYPE_MEMORY \"office er address\"\nVOLUME up"}
+{"input": "ফেসবুক আমার ভালো লাগে না", "output": "NONE"}
+{"input": "ask claude how do i fix a python import error, explain amplitude modulation simply, ask deepseek", "output": "ASK_AI claude \"how do i fix a python import error\"\nASK_AI deepseek \"explain amplitude modulation simply\""}
+{"input": "এই জার্ভিস, আমার ইমেইল টাইপ করো", "output": "TYPE_MEMORY \"amar email\""}
+{"input": "launch excel", "output": "OPEN_APP excel"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ইউটিউব আরেকটাতে ক্যাগল, তারপর ইউটিউব এ আজকের আবহাওয়া সার্চ দাও", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB kaggle\nSEARCH youtube \"আজকের আবহাওয়া\""}
+{"input": "google e matlab plot tutorial search koro, amar roll number type koro tarpor notepad khule dao", "output": "SEARCH google \"matlab plot tutorial\"\nTYPE_MEMORY \"amar roll number\"\nOPEN_APP notepad"}
+{"input": "সিভি টা ছবির ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ মুভ করো and google search fourier transform explained", "output": "MOVE_FILE \"cv\" \"pictures\" \"power electronics folder\"\nSEARCH google \"fourier transform explained\""}
+{"input": "পিকচার্স থেকে সিভি কপি করে মিম জব ফোল্ডার এ রাখো", "output": "COPY_FILE \"cv\" \"pictures\" \"mim job folder\""}
+{"input": "how do i fix a python import error, ask deep seek then new tab, after that youtube search rajshahi weather today and then why is my esp32 not connecting, ask gpt", "output": "ASK_AI deepseek \"how do i fix a python import error\"\nNEW_TAB\nSEARCH youtube \"rajshahi weather today\"\nASK_AI chatgpt \"why is my esp32 not connecting\""}
+{"input": "Ammu ke janao see you in the lab tomorrow, give me three viva questions on transformers, eta gpt ke jiggesh koro, আগের গানটা দাও ar tab ta kete dao", "output": "WHATSAPP_SEND \"Ammu\" \"see you in the lab tomorrow\"\nASK_AI chatgpt \"give me three viva questions on transformers\"\nMEDIA previous\nCLOSE_TAB"}
+{"input": "chrome open koro, duita tab khulo, ektate gmail arektate fb", "output": "OPEN_APP chrome\nNEW_TAB gmail\nNEW_TAB facebook"}
+{"input": "jarvis, volume up ar download theke result er pdf move kore lab report folder e rakho", "output": "VOLUME up\nMOVE_FILE \"result er pdf\" \"downloads\" \"lab report folder\""}
+{"input": "ডকুমেন্টস টা ওপেন করো, নতুন ট্যাবে গিটহাব খোলো আর জেমিনি খোলো তারপর ম্যাটল্যাব খোলো", "output": "OPEN_FOLDER \"documents\"\nNEW_TAB github\nNEW_TAB gemini\nOPEN_APP matlab"}
+{"input": "jarvis, claude ta khulo to", "output": "OPEN_APP claude"}
+{"input": "copy result er pdf from desktop into communication er folder and then open up claude please and then can you open matlab then do type", "output": "COPY_FILE \"result er pdf\" \"desktop\" \"communication folder\"\nOPEN_APP claude\nOPEN_APP matlab\nDICTATE en"}
+{"input": "claude khulo erpor ei tab ta bondho koro", "output": "OPEN_APP claude\nCLOSE_TAB"}
+{"input": "জেমিনি কে জিজ্ঞেস করো এই কোডে ভুল কোথায় তারপর অ্যাসাইনমেন্ট টা পিকচার্স থেকে ডাউনলোড এ কপি করো", "output": "ASK_AI gemini \"এই কোডে ভুল কোথায়\"\nCOPY_FILE \"assignment\" \"pictures\" \"downloads\""}
+{"input": "একটা ট্যাব খুলো আর জেমিনি কে প্রশ্ন করো যে আজকে কী রান্না করা যায়", "output": "NEW_TAB\nASK_AI gemini \"আজকে কী রান্না করা যায়\""}
+{"input": "start claude", "output": "OPEN_APP claude"}
+{"input": "open chrome, open two tabs, one with deepseek and the other with github", "output": "OPEN_APP chrome\nNEW_TAB deepseek\nNEW_TAB github"}
+{"input": "ম্যাটল্যাব খোলো, রোভার টিমের ড্রাইভ টা ওপেন করো আর google e how to write a lab report search koro তারপর আজকের আবহাওয়া গুগল এ সার্চ দাও", "output": "OPEN_APP matlab\nOPEN_MEMORY \"rover team er drive\"\nSEARCH google \"how to write a lab report\"\nSEARCH google \"আজকের আবহাওয়া\""}
+{"input": "documents khulo, take me to google erpor screenshot nao", "output": "OPEN_FOLDER \"documents\"\nNEW_TAB google\nSCREENSHOT"}
+{"input": "গুগল এ বাক কনভার্টার কীভাবে কাজ করে খোঁজো এরপর পাওয়ারপয়েন্ট খুলে দাও", "output": "SEARCH google \"বাক কনভার্টার কীভাবে কাজ করে\"\nOPEN_APP powerpoint"}
+{"input": "chrome open koro, duita tab khulo, ektate fb arektate linkedin", "output": "OPEN_APP chrome\nNEW_TAB facebook\nNEW_TAB linkedin"}
+{"input": "ভলিউম পঞ্চাশ করো তারপর ট্যাবটা কেটে দাও, চ্যাটজিপিটি এ যাও", "output": "VOLUME 50\nCLOSE_TAB\nNEW_TAB chatgpt"}
+{"input": "ekhane amar email likhe dao erpor documents ta open koro tarpor chatgpt ke proshno koro je give me three viva questions on transformers ar new tab dao", "output": "TYPE_MEMORY \"amar email\"\nOPEN_FOLDER \"documents\"\nASK_AI chatgpt \"give me three viva questions on transformers\"\nNEW_TAB"}
+{"input": "ল্যাব রিপোর্ট টা কমিউনিকেশন ফোল্ডার থেকে ডেস্কটপ এ মুভ করো", "output": "MOVE_FILE \"lab report\" \"communication folder\" \"desktop\""}
+{"input": "এই জার্ভিস, গুগল এ আজকের আবহাওয়া খোঁজো, তারপর টাইপ করো, তারপর পরের গান দাও আর একটা স্ক্রিনশট নাও", "output": "SEARCH google \"আজকের আবহাওয়া\"\nDICTATE bn\nMEDIA next\nSCREENSHOT"}
+{"input": "এই ট্যাবটা বন্ধ করো আর ক্লাস টেস্টের শিট খোলো", "output": "CLOSE_TAB\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "start notepad then ask deep seek this: how do i fix a python import error", "output": "OPEN_APP notepad\nASK_AI deepseek \"how do i fix a python import error\""}
+{"input": "routine er link ta open koro ar tab ta kete dao", "output": "OPEN_MEMORY \"routine er link\"\nCLOSE_TAB"}
+{"input": "how do i fix a python import error, eta deep seek ke jiggesh koro erpor sound mute koro, tarpor ekta screenshot nao, Nafis ke msg dao je call me tonight", "output": "ASK_AI deepseek \"how do i fix a python import error\"\nVOLUME mute\nSCREENSHOT\nWHATSAPP_SEND \"Nafis\" \"call me tonight\""}
+{"input": "এই জার্ভিস, ক্লড কে জিজ্ঞেস করো এই কোডে ভুল কোথায় আর অফিসের ঠিকানা টাইপ করো, ভলিউম পঞ্চাশ করো", "output": "ASK_AI claude \"এই কোডে ভুল কোথায়\"\nTYPE_MEMORY \"office er address\"\nVOLUME 50"}
+{"input": "you tube e rajshahi weather today search koro ar explain amplitude modulation simply, eta deep seek ke jiggesh koro, tarpor best laptop under 80k you tube e khojo", "output": "SEARCH youtube \"rajshahi weather today\"\nASK_AI deepseek \"explain amplitude modulation simply\"\nSEARCH youtube \"best laptop under 80k\""}
+{"input": "claude open koro, google e buck converter working principle search koro", "output": "OPEN_APP claude\nSEARCH google \"buck converter working principle\""}
+{"input": "এই জার্ভিস, ফাইল এক্সপ্লোরার খোলো", "output": "OPEN_APP explorer"}
+{"input": "একটু হোয়াটসঅ্যাপ চালু করো", "output": "OPEN_APP whatsapp"}
+{"input": "ei jarvis copy the result er pdf from mim job folder to downloads erpor ekta screenshot nao tarpor calculator khule dao erpor google open koro", "output": "COPY_FILE \"result er pdf\" \"mim job folder\" \"downloads\"\nSCREENSHOT\nOPEN_APP calculator\nNEW_TAB google"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ইউটিউব আরেকটাতে গুগল, তারপর ইউটিউব এ ইএসপি থার্টি টু প্রজেক্ট সার্চ দাও", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB google\nSEARCH youtube \"ইএসপি থার্টি টু প্রজেক্ট\""}
+{"input": "why is my esp32 not connecting, ask chatgpt এরপর ট্যাবটা কেটে দাও তারপর এখানে অফিসের ঠিকানা লিখে দাও", "output": "ASK_AI chatgpt \"why is my esp32 not connecting\"\nCLOSE_TAB\nTYPE_MEMORY \"office er address\""}
+{"input": "open power electronics folder and then google search fourier transform explained and screenshot please", "output": "OPEN_FOLDER \"power electronics folder\"\nSEARCH google \"fourier transform explained\"\nSCREENSHOT"}
+{"input": "sound mute koro, tarpor new tab dao", "output": "VOLUME mute\nNEW_TAB"}
+{"input": "আগের গানটা দাও আর হোয়াটসঅ্যাপে আরিফ স্যার কে লিখো আমি দশ মিনিটে আসছি", "output": "MEDIA previous\nWHATSAPP_SEND \"Arif sir\" \"আমি দশ মিনিটে আসছি\""}
+{"input": "jarvis, youtube e esp32 bluetooth example search koro, Mahin ke msg dao je note ta ready korecho kina", "output": "SEARCH youtube \"esp32 bluetooth example\"\nWHATSAPP_SEND \"Mahin\" \"note ta ready korecho kina\""}
+{"input": "নতুন ট্যাবে চ্যাটজিপিটি খোলো এরপর আমার রোল নম্বর টাইপ করো", "output": "NEW_TAB chatgpt\nTYPE_MEMORY \"amar roll number\""}
+{"input": "play music and launch explorer, ask gemini this: summarize ohm's law", "output": "MEDIA play\nOPEN_APP explorer\nASK_AI gemini \"summarize ohm's law\""}
+{"input": "tell Rishi vai ami dosh minute e ashchi, open the mim job folder, after that open office er notice, google search how to write a lab report", "output": "WHATSAPP_SEND \"Rishi vai\" \"ami dosh minute e ashchi\"\nOPEN_FOLDER \"mim job folder\"\nOPEN_MEMORY \"office er notice\"\nSEARCH google \"how to write a lab report\""}
+{"input": "office er notice khulo, tab ta kete dao", "output": "OPEN_MEMORY \"office er notice\"\nCLOSE_TAB"}
+{"input": "জার্ভিস, টাইপ করো", "output": "DICTATE bn"}
+{"input": "open gemini, after that open class test er sheet", "output": "NEW_TAB gemini\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে চ্যাটজিপিটি আরেকটাতে জেমিনি", "output": "OPEN_APP chrome\nNEW_TAB chatgpt\nNEW_TAB gemini"}
+{"input": "এই জার্ভিস, পিকচার্স টা ওপেন করো তারপর আওয়াজ কমাও", "output": "OPEN_FOLDER \"pictures\"\nVOLUME down"}
+{"input": "arduino servo tutorial youtube e khojo ar deep seek ke jiggesh koro give me three viva questions on transformers", "output": "SEARCH youtube \"arduino servo tutorial\"\nASK_AI deepseek \"give me three viva questions on transformers\""}
+{"input": "hey jarvis, search arduino servo tutorial on you tube", "output": "SEARCH youtube \"arduino servo tutorial\""}
+{"input": "github open koro, tarpor sound 80 e dao", "output": "NEW_TAB github\nVOLUME 80"}
+{"input": "open downloads, send tanvir a whatsapp saying ajke class hobe na and then open kaggle in a new tab", "output": "OPEN_FOLDER \"downloads\"\nWHATSAPP_SEND \"Tanvir\" \"ajke class hobe na\"\nNEW_TAB kaggle"}
+{"input": "ডেস্কটপ থেকে অ্যাসাইনমেন্ট কপি করে মিম জব ফোল্ডার এ রাখো আর গুগল এ পাইথন টিউটোরিয়াল সার্চ করো তারপর রুটিনের লিংক খোলো", "output": "COPY_FILE \"assignment\" \"desktop\" \"mim job folder\"\nSEARCH google \"পাইথন টিউটোরিয়াল\"\nOPEN_MEMORY \"routine er link\""}
+{"input": "জার্ভিস, আরিফ স্যার কে জানাও টাকাটা পেয়েছি", "output": "WHATSAPP_SEND \"Arif sir\" \"টাকাটা পেয়েছি\""}
+{"input": "awaj komao tarpor matlab open koro, tarpor gemini ke jiggesh koro how do i fix a python import error", "output": "VOLUME down\nOPEN_APP matlab\nASK_AI gemini \"how do i fix a python import error\""}
+{"input": "close this tab, after that search best laptop under 80k on youtube", "output": "CLOSE_TAB\nSEARCH youtube \"best laptop under 80k\""}
+{"input": "jarvis, write a leave application, ask gemini", "output": "ASK_AI gemini \"write a leave application\""}
+{"input": "open chrome, open two tabs, one with facebook and the other with claude", "output": "OPEN_APP chrome\nNEW_TAB facebook\nNEW_TAB claude"}
+{"input": "open chrome, open two tabs, one with gmail and the other with you tube", "output": "OPEN_APP chrome\nNEW_TAB gmail\nNEW_TAB youtube"}
+{"input": "জিমেইল টা আজকে অনেক স্লো", "output": "NONE"}
+{"input": "open downloads, ক্লড কে প্রশ্ন করো যে আজকে কী রান্না করা যায়", "output": "OPEN_FOLDER \"downloads\"\nASK_AI claude \"আজকে কী রান্না করা যায়\""}
+{"input": "ক্লড অ্যাপ টা খোলো তো, এখানে আমার ঠিকানা লিখে দাও, রুটিনের লিংক টা ওপেন করো", "output": "OPEN_APP claude\nTYPE_MEMORY \"amar address\"\nOPEN_MEMORY \"routine er link\""}
+{"input": "এই জার্ভিস, রুটিনের লিংক খোলো এরপর আজকের আবহাওয়া গুগল এ সার্চ দাও", "output": "OPEN_MEMORY \"routine er link\"\nSEARCH google \"আজকের আবহাওয়া\""}
+{"input": "volume komao, chobi gulo ta documents theke lab report folder e move koro", "output": "VOLUME down\nMOVE_FILE \"chobi gulo\" \"documents\" \"lab report folder\""}
+{"input": "we can talk about ms excel later", "output": "NONE"}
+{"input": "take me to github", "output": "NEW_TAB github"}
+{"input": "আম্মু কে মেসেজ দাও যে আজকে ক্লাস হবে না, ডাউনলোড খোলো", "output": "WHATSAPP_SEND \"Ammu\" \"আজকে ক্লাস হবে না\"\nOPEN_FOLDER \"downloads\""}
+{"input": "summarize ohm's law, eta gemini ke jiggesh koro ar lab report ta lab report folder theke documents e copy koro, tarpor ei tab ta bondho koro", "output": "ASK_AI gemini \"summarize ohm's law\"\nCOPY_FILE \"lab report\" \"lab report folder\" \"documents\"\nCLOSE_TAB"}
+{"input": "ড্রাইভ এ যাও", "output": "NEW_TAB drive"}
+{"input": "স্ক্রিনশট নাও, তারপর রেজাল্টের পিডিএফ টা ডেস্কটপ থেকে ডাউনলোডস এ মুভ করো এরপর ভাইভার জন্য কী পড়ব, এটা জেমিনি কে জিজ্ঞেস করো", "output": "SCREENSHOT\nMOVE_FILE \"result er pdf\" \"desktop\" \"downloads\"\nASK_AI gemini \"ভাইভার জন্য কী পড়ব\""}
+{"input": "jarvis, best laptop under 80k you tube e khojo", "output": "SEARCH youtube \"best laptop under 80k\""}
+{"input": "এই জার্ভিস, টেলিগ্রাম টা খোলো তো", "output": "OPEN_APP telegram"}
+{"input": "হোয়াটসঅ্যাপে আব্বু কে লিখো আজকে ক্লাস হবে না, তারপর open the rishi vai er drive link", "output": "WHATSAPP_SEND \"Abbu\" \"আজকে ক্লাস হবে না\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "google search buck converter working principle and then ask deepseek explain amplitude modulation simply, copy assignment from lab report folder into pictures", "output": "SEARCH google \"buck converter working principle\"\nASK_AI deepseek \"explain amplitude modulation simply\"\nCOPY_FILE \"assignment\" \"lab report folder\" \"pictures\""}
+{"input": "jarvis, look up matlab plot tutorial on youtube", "output": "SEARCH youtube \"matlab plot tutorial\""}
+{"input": "documents khulo ar গুগল এ সহজ বিরিয়ানি রেসিপি সার্চ করো tarpor type koro, look up lofi study music on google", "output": "OPEN_FOLDER \"documents\"\nSEARCH google \"সহজ বিরিয়ানি রেসিপি\"\nDICTATE bn\nSEARCH google \"lofi study music\""}
+{"input": "নতুন ট্যাব দাও আর তানভীর কে মেসেজ দাও যে কালকে ল্যাবে দেখা হবে, তারপর গুগল এ পাওয়ার ইলেকট্রনিক্স লেকচার সার্চ করো", "output": "NEW_TAB\nWHATSAPP_SEND \"Tanvir\" \"কালকে ল্যাবে দেখা হবে\"\nSEARCH google \"পাওয়ার ইলেকট্রনিক্স লেকচার\""}
+{"input": "look up lofi study music on google and then আজকে কী রান্না করা যায়, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "SEARCH google \"lofi study music\"\nASK_AI deepseek \"আজকে কী রান্না করা যায়\""}
+{"input": "google search arduino servo tutorial, after that open the office er notice and launch powerpoint", "output": "SEARCH google \"arduino servo tutorial\"\nOPEN_MEMORY \"office er notice\"\nOPEN_APP powerpoint"}
+{"input": "sound mute koro, tarpor excel ta khulo to", "output": "VOLUME mute\nOPEN_APP excel"}
+{"input": "ভলিউম কমাও এরপর ল্যাব রিপোর্ট টা ল্যাব রিপোর্ট ফোল্ডার থেকে ছবির ফোল্ডার এ কপি করো আর launch matlab", "output": "VOLUME down\nCOPY_FILE \"lab report\" \"lab report folder\" \"pictures\"\nOPEN_APP matlab"}
+{"input": "move the lab report from power electronics folder to mim job folder", "output": "MOVE_FILE \"lab report\" \"power electronics folder\" \"mim job folder\""}
+{"input": "look up lofi study music on google then চ্যাটজিপিটি কে প্রশ্ন করো যে বাক কনভার্টারের ডিউটি সাইকেল কী", "output": "SEARCH google \"lofi study music\"\nASK_AI chatgpt \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "calculator ta khulo to ar gaan play koro erpor সাউন্ড মিউট করো erpor আমার ইমেইল টাইপ করো", "output": "OPEN_APP calculator\nMEDIA play\nVOLUME mute\nTYPE_MEMORY \"amar email\""}
+{"input": "jarvis, open the project er repo and then open mim job folder", "output": "OPEN_MEMORY \"project er repo\"\nOPEN_FOLDER \"mim job folder\""}
+{"input": "look up esp32 bluetooth example on google, after that open up matlab please and copy the assignment from mim job folder to pictures", "output": "SEARCH google \"esp32 bluetooth example\"\nOPEN_APP matlab\nCOPY_FILE \"assignment\" \"mim job folder\" \"pictures\""}
+{"input": "kaggle e jao", "output": "NEW_TAB kaggle"}
+{"input": "gemini ke jiggesh koro explain amplitude modulation simply", "output": "ASK_AI gemini \"explain amplitude modulation simply\""}
+{"input": "ক্লাস টেস্টের শিট খোলো এরপর ক্লাস টেস্টের শিট টা ওপেন করো, তারপর রোভার টিমের ড্রাইভ খোলো এরপর জেমিনি কে জিজ্ঞেস করো এই কোডে ভুল কোথায়", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_MEMORY \"class test er sheet\"\nOPEN_MEMORY \"rover team er drive\"\nASK_AI gemini \"এই কোডে ভুল কোথায়\""}
+{"input": "you tube e python list comprehension search koro tarpor হোয়াটসঅ্যাপ টা খোলো তো", "output": "SEARCH youtube \"python list comprehension\"\nOPEN_APP whatsapp"}
+{"input": "explorer ta khulo to, documents khulo, tarpor ekta tab khulo", "output": "OPEN_APP explorer\nOPEN_FOLDER \"documents\"\nNEW_TAB"}
+{"input": "jarvis, search tasnim lofi bangla on you tube", "output": "SEARCH youtube \"tasnim lofi bangla\""}
+{"input": "open the class test er sheet and then turn it up", "output": "OPEN_MEMORY \"class test er sheet\"\nVOLUME up"}
+{"input": "ইউটিউব খোলো", "output": "NEW_TAB youtube"}
+{"input": "chrome open koro, duita tab khulo, ektate facebook arektate claude", "output": "OPEN_APP chrome\nNEW_TAB facebook\nNEW_TAB claude"}
+{"input": "claude app open koro, tarpor tab ta kete dao ar mim ke janao see you in the lab tomorrow", "output": "OPEN_APP claude\nCLOSE_TAB\nWHATSAPP_SEND \"Mim\" \"see you in the lab tomorrow\""}
+{"input": "ভাইভার জন্য কী পড়ব, এটা ডিপসিক কে জিজ্ঞেস করো তারপর ইউটিউব এ বাক কনভার্টার কীভাবে কাজ করে খোঁজো", "output": "ASK_AI deepseek \"ভাইভার জন্য কী পড়ব\"\nSEARCH youtube \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "hey jarvis, look up fourier transform explained on google then stop the song", "output": "SEARCH google \"fourier transform explained\"\nMEDIA pause"}
+{"input": "jarvis, you tube search python list comprehension", "output": "SEARCH youtube \"python list comprehension\""}
+{"input": "ডাউনলোড টা ওপেন করো, ager gaan ta dao", "output": "OPEN_FOLDER \"downloads\"\nMEDIA previous"}
+{"input": "type in amar roll number and then open the desktop, search tasnim lofi bangla on youtube", "output": "TYPE_MEMORY \"amar roll number\"\nOPEN_FOLDER \"desktop\"\nSEARCH youtube \"tasnim lofi bangla\""}
+{"input": "chatgpt ke jiggesh koro explain amplitude modulation simply, tarpor volume komao", "output": "ASK_AI chatgpt \"explain amplitude modulation simply\"\nVOLUME down"}
+{"input": "do you know fb", "output": "NONE"}
+{"input": "sakib ke msg dao je ami dosh minute e ashchi", "output": "WHATSAPP_SEND \"Sakib\" \"ami dosh minute e ashchi\""}
+{"input": "look up fourier transform explained on google and then search lofi study music on youtube", "output": "SEARCH google \"fourier transform explained\"\nSEARCH youtube \"lofi study music\""}
+{"input": "sound ektu barao tarpor ekta tab khulo", "output": "VOLUME up\nNEW_TAB"}
+{"input": "jarvis, rover team er drive ta open koro, ager gaan ta dao", "output": "OPEN_MEMORY \"rover team er drive\"\nMEDIA previous"}
+{"input": "message nafis see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Nafis\" \"see you in the lab tomorrow\""}
+{"input": "কালকে সেটিংস এ একটা ভিডিও দেখলাম", "output": "NONE"}
+{"input": "সিভি টা মিম জব ফোল্ডার থেকে ডাউনলোডস এ কপি করো", "output": "COPY_FILE \"cv\" \"mim job folder\" \"downloads\""}
+{"input": "স্পটিফাই নিয়ে পরে কথা বলব", "output": "NONE"}
+{"input": "ei jarvis volume barao, tarpor whatsapp e Mahin ke likho did you finish the report erpor downloads ta open koro", "output": "VOLUME up\nWHATSAPP_SEND \"Mahin\" \"did you finish the report\"\nOPEN_FOLDER \"downloads\""}
+{"input": "পরের গান দাও, তারপর সাউন্ড মিউট করো", "output": "MEDIA next\nVOLUME mute"}
+{"input": "ask chatgpt give me three viva questions on transformers then move lab report from documents into desktop", "output": "ASK_AI chatgpt \"give me three viva questions on transformers\"\nMOVE_FILE \"lab report\" \"documents\" \"desktop\""}
+{"input": "how do i fix a python import error, eta deepseek ke jiggesh koro erpor buck converter working principle youtube e khojo", "output": "ASK_AI deepseek \"how do i fix a python import error\"\nSEARCH youtube \"buck converter working principle\""}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ক্যাগল আরেকটাতে ইউটিউব", "output": "OPEN_APP chrome\nNEW_TAB kaggle\nNEW_TAB youtube"}
+{"input": "মিম কে মেসেজ দাও যে ফাইলটা পাঠিয়ে দাও, তারপর আগের গানটা দাও", "output": "WHATSAPP_SEND \"Mim\" \"ফাইলটা পাঠিয়ে দাও\"\nMEDIA previous"}
+{"input": "ask gemini explain amplitude modulation simply, after that copy the result er pdf from desktop to communication er folder then open project er repo and stop the song", "output": "ASK_AI gemini \"explain amplitude modulation simply\"\nCOPY_FILE \"result er pdf\" \"desktop\" \"communication folder\"\nOPEN_MEMORY \"project er repo\"\nMEDIA pause"}
+{"input": "নতুন ট্যাব দাও তারপর আমার ঠিকানা টাইপ করো তারপর ডেস্কটপ টা ওপেন করো তারপর ডাউনলোড থেকে নোটগুলো কপি করে মিম জব ফোল্ডার এ রাখো", "output": "NEW_TAB\nTYPE_MEMORY \"amar address\"\nOPEN_FOLDER \"desktop\"\nCOPY_FILE \"notes\" \"downloads\" \"mim job folder\""}
+{"input": "ক্লড কে জিজ্ঞেস করো ভাইভার জন্য কী পড়ব", "output": "ASK_AI claude \"ভাইভার জন্য কী পড়ব\""}
+{"input": "হোয়াটস অ্যাপ ওপেন করো আর ভলিউম কমাও", "output": "OPEN_APP whatsapp\nVOLUME down"}
+{"input": "cha khete jabi naki", "output": "NONE"}
+{"input": "সাউন্ড একটু বাড়াও এরপর জিপিটি কে জিজ্ঞেস করো আজকে কী রান্না করা যায়", "output": "VOLUME up\nASK_AI chatgpt \"আজকে কী রান্না করা যায়\""}
+{"input": "open the rover team er drive and then জেমিনি কে প্রশ্ন করো যে এই কোডে ভুল কোথায়", "output": "OPEN_MEMORY \"rover team er drive\"\nASK_AI gemini \"এই কোডে ভুল কোথায়\""}
+{"input": "ইএসপি থার্টি টু প্রজেক্ট গুগল এ সার্চ দাও এরপর এই ট্যাবটা বন্ধ করো এরপর ডেস্কটপ টা ওপেন করো, এখানে আমার ফোন নম্বর লিখে দাও", "output": "SEARCH google \"ইএসপি থার্টি টু প্রজেক্ট\"\nCLOSE_TAB\nOPEN_FOLDER \"desktop\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "ভিএস কোড ওপেন করো", "output": "OPEN_APP vscode"}
+{"input": "hey jarvis, হোয়াটসঅ্যাপে নুসরাত কে লিখো কালকে ল্যাবে দেখা হবে and then type in amar address", "output": "WHATSAPP_SEND \"Nusrat\" \"কালকে ল্যাবে দেখা হবে\"\nTYPE_MEMORY \"amar address\""}
+{"input": "word ta khulo to, tarpor rover team er drive ta open koro", "output": "OPEN_APP word\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "এক্সেল খোলো, ভাইভার জন্য কী পড়ব, এটা ক্লড কে জিজ্ঞেস করো এরপর ক্রোম খোলো, তারপর সাউন্ড ত্রিশ এ দাও", "output": "OPEN_APP excel\nASK_AI claude \"ভাইভার জন্য কী পড়ব\"\nOPEN_APP chrome\nVOLUME 30"}
+{"input": "notun tab e linkedin kholo, what is the duty cycle of a buck converter, eta deepseek ke jiggesh koro", "output": "NEW_TAB linkedin\nASK_AI deepseek \"what is the duty cycle of a buck converter\""}
+{"input": "ekhane amar roll number likhe dao tarpor matlab ta khulo to", "output": "TYPE_MEMORY \"amar roll number\"\nOPEN_APP matlab"}
+{"input": "claude open koro tarpor do type", "output": "NEW_TAB claude\nDICTATE en"}
+{"input": "ক্লড কে প্রশ্ন করো যে ভাইভার জন্য কী পড়ব, আমার ঠিকানা টাইপ করো", "output": "ASK_AI claude \"ভাইভার জন্য কী পড়ব\"\nTYPE_MEMORY \"amar address\""}
+{"input": "open chrome, open two tabs, one with youtube and the other with google, then search rajshahi weather today on youtube", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB google\nSEARCH youtube \"rajshahi weather today\""}
+{"input": "google drive khulo, tarpor office er notice khulo", "output": "NEW_TAB drive\nOPEN_MEMORY \"office er notice\""}
+{"input": "stop typing and open youtube in a new tab then mute and type in amar address", "output": "DICTATE stop\nNEW_TAB youtube\nVOLUME mute\nTYPE_MEMORY \"amar address\""}
+{"input": "volume 40 koro erpor next song dao, tarpor ei tab ta bondho koro", "output": "VOLUME 40\nMEDIA next\nCLOSE_TAB"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে গুগল আরেকটাতে ইউটিউব, তারপর গুগল এ ইএসপি থার্টি টু প্রজেক্ট সার্চ দাও", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB youtube\nSEARCH google \"ইএসপি থার্টি টু প্রজেক্ট\""}
+{"input": "jarvis, power point ta khulo to", "output": "OPEN_APP powerpoint"}
+{"input": "এই জার্ভিস, message Mim see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Mim\" \"see you in the lab tomorrow\""}
+{"input": "ask deepseek this: explain amplitude modulation simply and then open project er repo", "output": "ASK_AI deepseek \"explain amplitude modulation simply\"\nOPEN_MEMORY \"project er repo\""}
+{"input": "open up telegram please and launch claude app", "output": "OPEN_APP telegram\nOPEN_APP claude"}
+{"input": "ei jarvis Abbu ke janao call me tonight erpor open a tab erpor Rafi ke msg dao je note ta ready korecho kina tarpor সুদীপ্ত কে জানাও টাকাটা পেয়েছি", "output": "WHATSAPP_SEND \"Abbu\" \"call me tonight\"\nNEW_TAB\nWHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\"\nWHATSAPP_SEND \"Sudipto\" \"টাকাটা পেয়েছি\""}
+{"input": "vscode open koro", "output": "OPEN_APP vscode"}
+{"input": "মডুলেশন কত প্রকার, এটা ডিপসিক কে জিজ্ঞেস করো, তারপর গান থামাও আর সাউন্ড মিউট করো", "output": "ASK_AI deepseek \"মডুলেশন কত প্রকার\"\nMEDIA pause\nVOLUME mute"}
+{"input": "টাইপ বন্ধ তারপর একটু ওয়ার্ড চালু করো, পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো", "output": "DICTATE stop\nOPEN_APP word\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "জার্ভিস, একটু হোয়াটস অ্যাপ চালু করো, তারপর গুগল এ ফুরিয়ার ট্রান্সফর্ম বাংলায় সার্চ করো, তারপর ভাইভার জন্য কী পড়ব, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "OPEN_APP whatsapp\nSEARCH google \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\"\nASK_AI deepseek \"ভাইভার জন্য কী পড়ব\""}
+{"input": "hey jarvis, move the assignment from desktop to pictures, set volume to 50", "output": "MOVE_FILE \"assignment\" \"desktop\" \"pictures\"\nVOLUME 50"}
+{"input": "go to chatgpt and go to you tube", "output": "NEW_TAB chatgpt\nNEW_TAB youtube"}
+{"input": "go to fb, after that open a tab, after that mute", "output": "NEW_TAB facebook\nNEW_TAB\nVOLUME mute"}
+{"input": "hey jarvis, open a tab and mute", "output": "NEW_TAB\nVOLUME mute"}
+{"input": "move the result er pdf from pictures to documents and then tell Arif sir did you finish the report", "output": "MOVE_FILE \"result er pdf\" \"pictures\" \"documents\"\nWHATSAPP_SEND \"Arif sir\" \"did you finish the report\""}
+{"input": "ক্যালকুলেটর টা খোলো তো তারপর কমিউনিকেশন ফোল্ডার থেকে প্রেজেন্টেশন কপি করে ল্যাব রিপোর্ট ফোল্ডার এ রাখো", "output": "OPEN_APP calculator\nCOPY_FILE \"presentation\" \"communication folder\" \"lab report folder\""}
+{"input": "ফেসবুক এ যাও এরপর গুগল এ রাজশাহীর ট্রেনের সময় সার্চ করো", "output": "NEW_TAB facebook\nSEARCH google \"রাজশাহীর ট্রেনের সময়\""}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ইউটিউব আরেকটাতে ক্লড", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB claude"}
+{"input": "জার্ভিস, জিপিটি কে জিজ্ঞেস করো আজকে কী রান্না করা যায়, তারপর ভিএস কোড টা খোলো তো", "output": "ASK_AI chatgpt \"আজকে কী রান্না করা যায়\"\nOPEN_APP vscode"}
+{"input": "পিকচার্স থেকে প্রেজেন্টেশন কপি করে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ রাখো, তারপর গান থামাও", "output": "COPY_FILE \"presentation\" \"pictures\" \"power electronics folder\"\nMEDIA pause"}
+{"input": "tab ta kete dao, tarpor youtube e arduino servo tutorial likhe search dao", "output": "CLOSE_TAB\nSEARCH youtube \"arduino servo tutorial\""}
+{"input": "ektu spotify chalu koro ar gemini ke jiggesh koro summarize ohm's law", "output": "OPEN_APP spotify\nASK_AI gemini \"summarize ohm's law\""}
+{"input": "Ammu ajke ashbe na", "output": "NONE"}
+{"input": "power electronics folder theke lab report move kore desktop e rakho ar documents khulo", "output": "MOVE_FILE \"lab report\" \"power electronics folder\" \"desktop\"\nOPEN_FOLDER \"documents\""}
+{"input": "এই জার্ভিস, চ্যাটজিপিটি কে জিজ্ঞেস করো এই কোডে ভুল কোথায় আর অফিসের নোটিশ টা ওপেন করো, তারপর এই ট্যাবটা বন্ধ করো", "output": "ASK_AI chatgpt \"এই কোডে ভুল কোথায়\"\nOPEN_MEMORY \"office er notice\"\nCLOSE_TAB"}
+{"input": "take a screenshot, after that can you open ms word, after that next song", "output": "SCREENSHOT\nOPEN_APP word\nMEDIA next"}
+{"input": "ক্লাস টেস্টের শিট খোলো তারপর প্রজেক্টের রিপো খোলো", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_MEMORY \"project er repo\""}
+{"input": "type kora bondho koro erpor class test er sheet ta open koro", "output": "DICTATE stop\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "jarvis, amar roll number type koro", "output": "TYPE_MEMORY \"amar roll number\""}
+{"input": "deep seek ke proshno koro je write a leave application ar amar phone number type koro", "output": "ASK_AI deepseek \"write a leave application\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "টাইপ করা বন্ধ করো তারপর অফিসের ঠিকানা টাইপ করো", "output": "DICTATE stop\nTYPE_MEMORY \"office er address\""}
+{"input": "এই জার্ভিস, গুগল ক্রোম খুলে দাও, আম্মু কে জানাও আমি দশ মিনিটে আসছি এরপর নতুন ট্যাবে ক্যাগল খোলো", "output": "OPEN_APP chrome\nWHATSAPP_SEND \"Ammu\" \"আমি দশ মিনিটে আসছি\"\nNEW_TAB kaggle"}
+{"input": "একটা স্ক্রিনশট নাও আর নাফিস কে জানাও কালকে ল্যাবে দেখা হবে", "output": "SCREENSHOT\nWHATSAPP_SEND \"Nafis\" \"কালকে ল্যাবে দেখা হবে\""}
+{"input": "open rishi vai er drive link and take me to google", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nNEW_TAB google"}
+{"input": "জিপিটি কে জিজ্ঞেস করো মডুলেশন কত প্রকার এরপর গুগল এ পাইথন টিউটোরিয়াল সার্চ করো", "output": "ASK_AI chatgpt \"মডুলেশন কত প্রকার\"\nSEARCH google \"পাইথন টিউটোরিয়াল\""}
+{"input": "ক্লড কে জিজ্ঞেস করো আজকে কী রান্না করা যায় এরপর সিভি টা মিম জব ফোল্ডার থেকে ছবির ফোল্ডার এ কপি করো", "output": "ASK_AI claude \"আজকে কী রান্না করা যায়\"\nCOPY_FILE \"cv\" \"mim job folder\" \"pictures\""}
+{"input": "open facebook in a new tab and start telegram", "output": "NEW_TAB facebook\nOPEN_APP telegram"}
+{"input": "ei jarvis how do i fix a python import error, eta gemini ke jiggesh koro erpor type kora bondho koro ar routine er link khulo, ms word open koro", "output": "ASK_AI gemini \"how do i fix a python import error\"\nDICTATE stop\nOPEN_MEMORY \"routine er link\"\nOPEN_APP word"}
+{"input": "পাওয়ার ইলেকট্রনিক্স ফোল্ডার টা ওপেন করো আর জেমিনি ওপেন করো", "output": "OPEN_FOLDER \"power electronics folder\"\nNEW_TAB gemini"}
+{"input": "chrome open koro, duita tab khulo, ektate drive arektate chat gpt", "output": "OPEN_APP chrome\nNEW_TAB drive\nNEW_TAB chatgpt"}
+{"input": "skip this song, type in amar address and launch visual studio code", "output": "MEDIA next\nTYPE_MEMORY \"amar address\"\nOPEN_APP vscode"}
+{"input": "গুগল খোলো এরপর ক্লাস টেস্টের শিট খোলো, এখানে আমার ফোন নম্বর লিখে দাও", "output": "NEW_TAB google\nOPEN_MEMORY \"class test er sheet\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "open deep seek in a new tab then message ammu call me tonight, after that send abbu a whatsapp saying see you in the lab tomorrow", "output": "NEW_TAB deepseek\nWHATSAPP_SEND \"Ammu\" \"call me tonight\"\nWHATSAPP_SEND \"Abbu\" \"see you in the lab tomorrow\""}
+{"input": "ekta screenshot nao, routine er link ta open koro tarpor rajshahi weather today google e khojo ar notepad khulo", "output": "SCREENSHOT\nOPEN_MEMORY \"routine er link\"\nSEARCH google \"rajshahi weather today\"\nOPEN_APP notepad"}
+{"input": "ওয়ার্ড টা খোলো তো, নতুন ট্যাবে লিংকডইন খোলো", "output": "OPEN_APP word\nNEW_TAB linkedin"}
+{"input": "ক্লড কে প্রশ্ন করো যে এই কোডে ভুল কোথায় এরপর ইউটিউব এ ক্রিকেট খেলার স্কোর সার্চ করো", "output": "ASK_AI claude \"এই কোডে ভুল কোথায়\"\nSEARCH youtube \"ক্রিকেট খেলার স্কোর\""}
+{"input": "how do i fix a python import error, ask claude, after that next song", "output": "ASK_AI claude \"how do i fix a python import error\"\nMEDIA next"}
+{"input": "google e esp32 bluetooth example search koro, tarpor rover team er drive khulo", "output": "SEARCH google \"esp32 bluetooth example\"\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "open up spotify please, open linkedin", "output": "OPEN_APP spotify\nNEW_TAB linkedin"}
+{"input": "ami shobshomoy spotify use kori", "output": "NONE"}
+{"input": "deepseek ke proshno koro je give me three viva questions on transformers, tarpor next song dao", "output": "ASK_AI deepseek \"give me three viva questions on transformers\"\nMEDIA next"}
+{"input": "ei jarvis you tube e fourier transform explained search koro", "output": "SEARCH youtube \"fourier transform explained\""}
+{"input": "gemini ke proshno koro je why is my esp32 not connecting", "output": "ASK_AI gemini \"why is my esp32 not connecting\""}
+{"input": "jarvis, you tube search lofi study music then write a leave application, ask deepseek, take a screenshot", "output": "SEARCH youtube \"lofi study music\"\nASK_AI deepseek \"write a leave application\"\nSCREENSHOT"}
+{"input": "open kaggle in a new tab, ডাউনলোডস টা ওপেন করো তারপর স্ক্রিনশট নাও, তারপর মিম জব ফোল্ডার খোলো", "output": "NEW_TAB kaggle\nOPEN_FOLDER \"downloads\"\nSCREENSHOT\nOPEN_FOLDER \"mim job folder\""}
+{"input": "download theke presentation move kore power electronics folder e rakho", "output": "MOVE_FILE \"presentation\" \"downloads\" \"power electronics folder\""}
+{"input": "chrome open koro, duita tab khulo, ektate drive arektate google", "output": "OPEN_APP chrome\nNEW_TAB drive\nNEW_TAB google"}
+{"input": "এই জার্ভিস, ট্যাবটা কেটে দাও", "output": "CLOSE_TAB"}
+{"input": "নতুন ট্যাবে গুগল খোলো তারপর হোয়াটসঅ্যাপে রাফি কে লিখো ফাইলটা পাঠিয়ে দাও", "output": "NEW_TAB google\nWHATSAPP_SEND \"Rafi\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "এই জার্ভিস, পরের গান দাও", "output": "MEDIA next"}
+{"input": "set volume to 60, take a screenshot, you tube search best laptop under 80k", "output": "VOLUME 60\nSCREENSHOT\nSEARCH youtube \"best laptop under 80k\""}
+{"input": "message Sakib see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Sakib\" \"see you in the lab tomorrow\""}
+{"input": "screenshot nao, gmail khulo", "output": "SCREENSHOT\nNEW_TAB gmail"}
+{"input": "রোভার টিমের ড্রাইভ টা ওপেন করো", "output": "OPEN_MEMORY \"rover team er drive\""}
+{"input": "ট্যাবটা কেটে দাও, তারপর do type, তারপর অফিসের নোটিশ খোলো", "output": "CLOSE_TAB\nDICTATE en\nOPEN_MEMORY \"office er notice\""}
+{"input": "routine er link khulo erpor google e esp32 bluetooth example search koro", "output": "OPEN_MEMORY \"routine er link\"\nSEARCH google \"esp32 bluetooth example\""}
+{"input": "ei tab ta bondho koro, gaan thamao", "output": "CLOSE_TAB\nMEDIA pause"}
+{"input": "open chrome, open two tabs, one with facebook and the other with linkedin", "output": "OPEN_APP chrome\nNEW_TAB facebook\nNEW_TAB linkedin"}
+{"input": "জার্ভিস, office er notice khulo, you tube search lofi study music", "output": "OPEN_MEMORY \"office er notice\"\nSEARCH youtube \"lofi study music\""}
+{"input": "জার্ভিস, সাউন্ড একটু বাড়াও তারপর ক্লড খোলো", "output": "VOLUME up\nNEW_TAB claude"}
+{"input": "jarvis, open documents and open the class test er sheet", "output": "OPEN_FOLDER \"documents\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "ট্যাবটা কেটে দাও, এখানে আমার ফোন নম্বর লিখে দাও, তারপর ডেস্কটপ থেকে নোটগুলো কপি করে ল্যাব রিপোর্ট ফোল্ডার এ রাখো", "output": "CLOSE_TAB\nTYPE_MEMORY \"amar phone number\"\nCOPY_FILE \"notes\" \"desktop\" \"lab report folder\""}
+{"input": "টাইপ করা বন্ধ করো আর হোয়াটসঅ্যাপ খুলে দাও, ekhane office er address likhe dao", "output": "DICTATE stop\nOPEN_APP whatsapp\nTYPE_MEMORY \"office er address\""}
+{"input": "communication er folder khulo, what is the duty cycle of a buck converter, eta claude ke jiggesh koro", "output": "OPEN_FOLDER \"communication folder\"\nASK_AI claude \"what is the duty cycle of a buck converter\""}
+{"input": "তানভীর কে জানাও নোটটা রেডি করেছ কিনা, তারপর rishi vai er drive link khulo, তারপর ছবিগুলো টা মিম জব ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো আর এখানে অফিসের ঠিকানা লিখে দাও", "output": "WHATSAPP_SEND \"Tanvir\" \"নোটটা রেডি করেছ কিনা\"\nOPEN_MEMORY \"rishi vai er drive link\"\nCOPY_FILE \"chobi gulo\" \"mim job folder\" \"power electronics folder\"\nTYPE_MEMORY \"office er address\""}
+{"input": "open class test er sheet then can you open ms excel", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_APP excel"}
+{"input": "নোটগুলো টা ডেস্কটপ থেকে ডাউনলোড এ কপি করো, তারপর ল্যাব রিপোর্ট ফোল্ডার টা ওপেন করো তারপর হোয়াটসঅ্যাপে নাফিস কে লিখো কালকে ল্যাবে দেখা হবে", "output": "COPY_FILE \"notes\" \"desktop\" \"downloads\"\nOPEN_FOLDER \"lab report folder\"\nWHATSAPP_SEND \"Nafis\" \"কালকে ল্যাবে দেখা হবে\""}
+{"input": "do type and type in office er address and type office er address, search arduino servo tutorial on you tube", "output": "DICTATE en\nTYPE_MEMORY \"office er address\"\nTYPE_MEMORY \"office er address\"\nSEARCH youtube \"arduino servo tutorial\""}
+{"input": "জার্ভিস, সুদীপ্ত কে জানাও নোটটা রেডি করেছ কিনা, রাজশাহীর ট্রেনের সময় ইউটিউব এ সার্চ দাও", "output": "WHATSAPP_SEND \"Sudipto\" \"নোটটা রেডি করেছ কিনা\"\nSEARCH youtube \"রাজশাহীর ট্রেনের সময়\""}
+{"input": "gaan bondho koro ar volume 70 koro, tarpor gmail open koro", "output": "MEDIA pause\nVOLUME 70\nNEW_TAB gmail"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে ফেসবুক আরেকটাতে গুগল ড্রাইভ", "output": "OPEN_APP chrome\nNEW_TAB facebook\nNEW_TAB drive"}
+{"input": "rishi vai er drive link ta open koro tarpor gemini ke proshno koro je how do i fix a python import error", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nASK_AI gemini \"how do i fix a python import error\""}
+{"input": "এই ট্যাবটা বন্ধ করো tarpor tab ta kete dao", "output": "CLOSE_TAB\nCLOSE_TAB"}
+{"input": "google e jao, after that search lofi study music on you tube", "output": "NEW_TAB google\nSEARCH youtube \"lofi study music\""}
+{"input": "জার্ভিস, স্ক্রিনশট নাও আর পরের গান দাও এরপর নাফিস কে মেসেজ দাও যে কালকে ল্যাবে দেখা হবে তারপর নতুন ট্যাব দাও", "output": "SCREENSHOT\nMEDIA next\nWHATSAPP_SEND \"Nafis\" \"কালকে ল্যাবে দেখা হবে\"\nNEW_TAB"}
+{"input": "chrome open koro, duita tab khulo, ektate youtube arektate linkedin, erpor youtube e how to write a lab report likhe search dao", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB linkedin\nSEARCH youtube \"how to write a lab report\""}
+{"input": "documents theke assignment move kore communication folder e rakho", "output": "MOVE_FILE \"assignment\" \"documents\" \"communication folder\""}
+{"input": "launch explorer, after that take a screenshot", "output": "OPEN_APP explorer\nSCREENSHOT"}
+{"input": "Rafi ke janao see you in the lab tomorrow erpor ekhane office er address likhe dao", "output": "WHATSAPP_SEND \"Rafi\" \"see you in the lab tomorrow\"\nTYPE_MEMORY \"office er address\""}
+{"input": "এই জার্ভিস, ডাউনলোডস থেকে সিভি কপি করে ডেস্কটপ এ রাখো এরপর জিপিটি কে প্রশ্ন করো যে ভাইভার জন্য কী পড়ব, তারপর ডেস্কটপ খোলো", "output": "COPY_FILE \"cv\" \"downloads\" \"desktop\"\nASK_AI chatgpt \"ভাইভার জন্য কী পড়ব\"\nOPEN_FOLDER \"desktop\""}
+{"input": "সিভি টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে কমিউনিকেশনের ফোল্ডার এ মুভ করো", "output": "MOVE_FILE \"cv\" \"power electronics folder\" \"communication folder\""}
+{"input": "jarvis, give me three viva questions on transformers, eta deepseek ke jiggesh koro ar documents khulo", "output": "ASK_AI deepseek \"give me three viva questions on transformers\"\nOPEN_FOLDER \"documents\""}
+{"input": "go to google", "output": "NEW_TAB google"}
+{"input": "নতুন ট্যাব দাও আর ঋষি ভাইয়ের ড্রাইভ লিংক খোলো আর ইউটিউব এ ইএসপি থার্টি টু প্রজেক্ট সার্চ করো", "output": "NEW_TAB\nOPEN_MEMORY \"rishi vai er drive link\"\nSEARCH youtube \"ইএসপি থার্টি টু প্রজেক্ট\""}
+{"input": "Rishi vai ke msg dao je call me tonight, tarpor class test er sheet ta open koro", "output": "WHATSAPP_SEND \"Rishi vai\" \"call me tonight\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "নতুন ট্যাবে জেমিনি খোলো, claude ke jiggesh koro how do i fix a python import error", "output": "NEW_TAB gemini\nASK_AI claude \"how do i fix a python import error\""}
+{"input": "gaan thamao tarpor google e arduino servo tutorial likhe search dao, tarpor গুগল এ ক্রিকেট খেলার স্কোর খোঁজো", "output": "MEDIA pause\nSEARCH google \"arduino servo tutorial\"\nSEARCH google \"ক্রিকেট খেলার স্কোর\""}
+{"input": "pictures ta open koro, tarpor telegram khule dao", "output": "OPEN_FOLDER \"pictures\"\nOPEN_APP telegram"}
+{"input": "play the last song again then open the documents", "output": "MEDIA previous\nOPEN_FOLDER \"documents\""}
+{"input": "গান থামাও, আগের গানটা দাও", "output": "MEDIA pause\nMEDIA previous"}
+{"input": "deep seek open koro ar ekhane amar roll number likhe dao, gaan play koro", "output": "NEW_TAB deepseek\nTYPE_MEMORY \"amar roll number\"\nMEDIA play"}
+{"input": "jarvis, ms word open koro", "output": "OPEN_APP word"}
+{"input": "take me to kaggle, google search arduino servo tutorial", "output": "NEW_TAB kaggle\nSEARCH google \"arduino servo tutorial\""}
+{"input": "gaan bondho koro, volume komao tarpor porer gaan dao", "output": "MEDIA pause\nVOLUME down\nMEDIA next"}
+{"input": "open chrome, open two tabs, one with google and the other with google drive, then search arduino servo tutorial on google", "output": "OPEN_APP chrome\nNEW_TAB google\nNEW_TAB drive\nSEARCH google \"arduino servo tutorial\""}
+{"input": "jarvis, explorer ta khulo to, tarpor kaggle open koro", "output": "OPEN_APP explorer\nNEW_TAB kaggle"}
+{"input": "send Tanvir a whatsapp saying ami dosh minute e ashchi then open mim job folder, close this tab, after that open the rishi vai er drive link", "output": "WHATSAPP_SEND \"Tanvir\" \"ami dosh minute e ashchi\"\nOPEN_FOLDER \"mim job folder\"\nCLOSE_TAB\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "type kora bondho koro, tarpor give me three viva questions on transformers, eta deepseek ke jiggesh koro", "output": "DICTATE stop\nASK_AI deepseek \"give me three viva questions on transformers\""}
+{"input": "open rishi vai er drive link and then turn it up and start powerpoint", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nVOLUME up\nOPEN_APP powerpoint"}
+{"input": "gaan bondho koro, send Rafi a whatsapp saying note ta ready korecho kina", "output": "MEDIA pause\nWHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\""}
+{"input": "awaj komao, tarpor settings khule dao tarpor deep seek e jao, tarpor volume komao", "output": "VOLUME down\nOPEN_APP settings\nNEW_TAB deepseek\nVOLUME down"}
+{"input": "এই জার্ভিস, পরের গান দাও এরপর ডু টাইপ এরপর গুগল ওপেন করো এরপর আব্বু কে জানাও আজকে ক্লাস হবে না", "output": "MEDIA next\nDICTATE en\nNEW_TAB google\nWHATSAPP_SEND \"Abbu\" \"আজকে ক্লাস হবে না\""}
+{"input": "Ammu ke janao note ta ready korecho kina, tarpor lab report folder ta open koro", "output": "WHATSAPP_SEND \"Ammu\" \"note ta ready korecho kina\"\nOPEN_FOLDER \"lab report folder\""}
+{"input": "give me three viva questions on transformers, ask deepseek and play the last song again", "output": "ASK_AI deepseek \"give me three viva questions on transformers\"\nMEDIA previous"}
+{"input": "গান প্লে করো, হোয়াটসঅ্যাপে আব্বু কে লিখো নোটটা রেডি করেছ কিনা এরপর আমার ইমেইল টাইপ করো আর টাইপ করা বন্ধ করো", "output": "MEDIA play\nWHATSAPP_SEND \"Abbu\" \"নোটটা রেডি করেছ কিনা\"\nTYPE_MEMORY \"amar email\"\nDICTATE stop"}
+{"input": "ektu whats app chalu koro tarpor do type erpor ager gaan ta dao erpor excel khule dao", "output": "OPEN_APP whatsapp\nDICTATE en\nMEDIA previous\nOPEN_APP excel"}
+{"input": "ল্যাব রিপোর্ট টা কমিউনিকেশনের ফোল্ডার থেকে ডেস্কটপ এ কপি করো, তারপর এই ট্যাবটা বন্ধ করো, ফাইল এক্সপ্লোরার খুলে দাও", "output": "COPY_FILE \"lab report\" \"communication folder\" \"desktop\"\nCLOSE_TAB\nOPEN_APP explorer"}
+{"input": "type koro tarpor type kora bondho koro", "output": "DICTATE bn\nDICTATE stop"}
+{"input": "ডেস্কটপ টা ওপেন করো, তারপর লিংকডইন ওপেন করো", "output": "OPEN_FOLDER \"desktop\"\nNEW_TAB linkedin"}
+{"input": "chrome open koro, duita tab khulo, ektate fb arektate drive", "output": "OPEN_APP chrome\nNEW_TAB facebook\nNEW_TAB drive"}
+{"input": "desktop theke assignment copy kore lab report folder e rakho", "output": "COPY_FILE \"assignment\" \"desktop\" \"lab report folder\""}
+{"input": "open the power electronics folder, after that open a new tab", "output": "OPEN_FOLDER \"power electronics folder\"\nNEW_TAB"}
+{"input": "গুগল এ ফুরিয়ার ট্রান্সফর্ম বাংলায় খোঁজো আর ডিপসিক কে প্রশ্ন করো যে এই কোডে ভুল কোথায় তারপর কমিউনিকেশন ফোল্ডার খোলো", "output": "SEARCH google \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\"\nASK_AI deepseek \"এই কোডে ভুল কোথায়\"\nOPEN_FOLDER \"communication folder\""}
+{"input": "gpt ke proshno koro je summarize ohm's law ar ekhane amar phone number likhe dao", "output": "ASK_AI chatgpt \"summarize ohm's law\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "take me to claude and open fb in a new tab", "output": "NEW_TAB claude\nNEW_TAB facebook"}
+{"input": "open chrome, open two tabs, one with gemini and the other with youtube", "output": "OPEN_APP chrome\nNEW_TAB gemini\nNEW_TAB youtube"}
+{"input": "একটু ম্যাটল্যাব চালু করো তারপর ডাউনলোডস টা ওপেন করো", "output": "OPEN_APP matlab\nOPEN_FOLDER \"downloads\""}
+{"input": "রাজশাহীর ট্রেনের সময় গুগল এ সার্চ দাও, cv ta lab report folder theke downloads e copy koro, office er notice ta open koro", "output": "SEARCH google \"রাজশাহীর ট্রেনের সময়\"\nCOPY_FILE \"cv\" \"lab report folder\" \"downloads\"\nOPEN_MEMORY \"office er notice\""}
+{"input": "kaggle open koro, after that open the rover team er drive", "output": "NEW_TAB kaggle\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "claude khule dao ar screenshot nao erpor এখানে অফিসের ঠিকানা লিখে দাও", "output": "OPEN_APP claude\nSCREENSHOT\nTYPE_MEMORY \"office er address\""}
+{"input": "close this tab then type koro, after that open the routine er link, type koro", "output": "CLOSE_TAB\nDICTATE bn\nOPEN_MEMORY \"routine er link\"\nDICTATE bn"}
+{"input": "জার্ভিস, গিটহাব খোলো, সুদীপ্ত কে মেসেজ দাও যে ফাইলটা পাঠিয়ে দাও", "output": "NEW_TAB github\nWHATSAPP_SEND \"Sudipto\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "stop the song and why is my esp32 not connecting, ask claude", "output": "MEDIA pause\nASK_AI claude \"why is my esp32 not connecting\""}
+{"input": "ডিপসিক কে প্রশ্ন করো যে ভাইভার জন্য কী পড়ব", "output": "ASK_AI deepseek \"ভাইভার জন্য কী পড়ব\""}
+{"input": "এই জার্ভিস, বাক কনভার্টার কীভাবে কাজ করে গুগল এ সার্চ দাও", "output": "SEARCH google \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "whats app er notun update eseche", "output": "NONE"}
+{"input": "ক্রোম খোলো, দুইটা ট্যাব খোলো, একটাতে গুগল ড্রাইভ আরেকটাতে ক্লড", "output": "OPEN_APP chrome\nNEW_TAB drive\nNEW_TAB claude"}
+{"input": "open the class test er sheet then copy result er pdf from downloads into power electronics folder", "output": "OPEN_MEMORY \"class test er sheet\"\nCOPY_FILE \"result er pdf\" \"downloads\" \"power electronics folder\""}
+{"input": "ekta tab khulo ar deep seek open koro ar notun tab e chat gpt kholo", "output": "NEW_TAB\nNEW_TAB deepseek\nNEW_TAB chatgpt"}
+{"input": "turn it down and then pause the music", "output": "VOLUME down\nMEDIA pause"}
+{"input": "type koro, tarpor Mim ke msg dao je call me tonight", "output": "DICTATE bn\nWHATSAPP_SEND \"Mim\" \"call me tonight\""}
+{"input": "hey jarvis, search how to write a lab report on youtube", "output": "SEARCH youtube \"how to write a lab report\""}
+{"input": "ইউটিউব এ যাও, তারপর ভলিউম কমাও আর নতুন ট্যাব দাও", "output": "NEW_TAB youtube\nVOLUME down\nNEW_TAB"}
+{"input": "ছবির ফোল্ডার থেকে রেজাল্টের পিডিএফ কপি করে ডকুমেন্টস এ রাখো", "output": "COPY_FILE \"result er pdf\" \"pictures\" \"documents\""}
+{"input": "copy the cv from desktop to documents", "output": "COPY_FILE \"cv\" \"desktop\" \"documents\""}
+{"input": "whatsapp e nafis ke likho call me tonight, tarpor file explorer khule dao", "output": "WHATSAPP_SEND \"Nafis\" \"call me tonight\"\nOPEN_APP explorer"}
+{"input": "ei jarvis whats app open koro, tarpor screenshot nao", "output": "OPEN_APP whatsapp\nSCREENSHOT"}
+{"input": "jarvis, open desktop and stop typing then open facebook in a new tab", "output": "OPEN_FOLDER \"desktop\"\nDICTATE stop\nNEW_TAB facebook"}
+{"input": "gaan play koro tarpor what is the duty cycle of a buck converter, eta chatgpt ke jiggesh koro", "output": "MEDIA play\nASK_AI chatgpt \"what is the duty cycle of a buck converter\""}
+{"input": "hey jarvis, volume up and then type in amar address", "output": "VOLUME up\nTYPE_MEMORY \"amar address\""}
+{"input": "গুগল এ নতুন বাংলা গান সার্চ করো", "output": "SEARCH google \"নতুন বাংলা গান\""}
+{"input": "ডেস্কটপ খোলো তারপর পাওয়ারপয়েন্ট টা খোলো তো, ট্যাবটা কেটে দাও এরপর ল্যাব রিপোর্ট ফোল্ডার টা ওপেন করো", "output": "OPEN_FOLDER \"desktop\"\nOPEN_APP powerpoint\nCLOSE_TAB\nOPEN_FOLDER \"lab report folder\""}
+{"input": "একটা নতুন ট্যাব খোলো, Rishi vai ke msg dao je ami dosh minute e ashchi", "output": "NEW_TAB\nWHATSAPP_SEND \"Rishi vai\" \"ami dosh minute e ashchi\""}
+{"input": "abbu ke msg dao je ajke class hobe na", "output": "WHATSAPP_SEND \"Abbu\" \"ajke class hobe na\""}
+{"input": "mute koro erpor gaan bondho koro tarpor esp32 bluetooth example google e khojo ar power electronics folder khulo", "output": "VOLUME mute\nMEDIA pause\nSEARCH google \"esp32 bluetooth example\"\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "সাউন্ড একটু বাড়াও, একটু পাওয়ারপয়েন্ট চালু করো", "output": "VOLUME up\nOPEN_APP powerpoint"}
+{"input": "git hub e jao, project er repo khulo", "output": "NEW_TAB github\nOPEN_MEMORY \"project er repo\""}
+{"input": "এক্সেল ওপেন করো তারপর ইউটিউব এ ক্রিকেট খেলার স্কোর সার্চ করো", "output": "OPEN_APP excel\nSEARCH youtube \"ক্রিকেট খেলার স্কোর\""}
+{"input": "ফাইল এক্সপ্লোরার ওপেন করো, একটু টেলিগ্রাম চালু করো", "output": "OPEN_APP explorer\nOPEN_APP telegram"}
+{"input": "launch vs code", "output": "OPEN_APP vscode"}
+{"input": "প্রেজেন্টেশন টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে ল্যাব রিপোর্ট ফোল্ডার এ মুভ করো", "output": "MOVE_FILE \"presentation\" \"power electronics folder\" \"lab report folder\""}
+{"input": "ask chatgpt this: summarize ohm's law", "output": "ASK_AI chatgpt \"summarize ohm's law\""}
+{"input": "jarvis, matlab plot tutorial google e khojo", "output": "SEARCH google \"matlab plot tutorial\""}
+{"input": "এই জার্ভিস, ক্লড কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী", "output": "ASK_AI claude \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "sound 40 e dao, mute koro", "output": "VOLUME 40\nVOLUME mute"}
+{"input": "ডেস্কটপ খোলো এরপর ক্লড কে প্রশ্ন করো যে এই কোডে ভুল কোথায়", "output": "OPEN_FOLDER \"desktop\"\nASK_AI claude \"এই কোডে ভুল কোথায়\""}
+{"input": "jarvis, Rafi ke msg dao je note ta ready korecho kina", "output": "WHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\""}
+{"input": "jarvis, how do i fix a python import error, eta gemini ke jiggesh koro", "output": "ASK_AI gemini \"how do i fix a python import error\""}
+{"input": "ask claude give me three viva questions on transformers then volume 30 and then open the downloads", "output": "ASK_AI claude \"give me three viva questions on transformers\"\nVOLUME 30\nOPEN_FOLDER \"downloads\""}
+{"input": "open chrome, open two tabs, one with youtube and the other with google drive, then search fourier transform explained on youtube", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB drive\nSEARCH youtube \"fourier transform explained\""}
+{"input": "telegram ta khulo to", "output": "OPEN_APP telegram"}
+{"input": "সাউন্ড মিউট করো, রেজাল্টের পিডিএফ টা ডকুমেন্টস থেকে কমিউনিকেশন ফোল্ডার এ কপি করো এরপর ল্যাব রিপোর্ট টা মিম জব ফোল্ডার থেকে কমিউনিকেশন ফোল্ডার এ কপি করো তারপর ঋষি ভাই কে মেসেজ দাও যে নোটটা রেডি করেছ কিনা", "output": "VOLUME mute\nCOPY_FILE \"result er pdf\" \"documents\" \"communication folder\"\nCOPY_FILE \"lab report\" \"mim job folder\" \"communication folder\"\nWHATSAPP_SEND \"Rishi vai\" \"নোটটা রেডি করেছ কিনা\""}
+{"input": "ekta screenshot nao, after that resume the music", "output": "SCREENSHOT\nMEDIA play"}
+{"input": "i always use gemini", "output": "NONE"}
+{"input": "send sakib a whatsapp saying did you finish the report", "output": "WHATSAPP_SEND \"Sakib\" \"did you finish the report\""}
+{"input": "open the documents, গুগল এ বাক কনভার্টার কীভাবে কাজ করে সার্চ করো", "output": "OPEN_FOLDER \"documents\"\nSEARCH google \"বাক কনভার্টার কীভাবে কাজ করে\""}
+{"input": "সাউন্ড একটু বাড়াও তারপর রোভার টিমের ড্রাইভ টা ওপেন করো এরপর ডিপসিক কে প্রশ্ন করো যে ভাইভার জন্য কী পড়ব", "output": "VOLUME up\nOPEN_MEMORY \"rover team er drive\"\nASK_AI deepseek \"ভাইভার জন্য কী পড়ব\""}
+{"input": "জার্ভিস, একটা ট্যাব খুলো, গান বন্ধ করো", "output": "NEW_TAB\nMEDIA pause"}
+{"input": "new tab dao, chat gpt e jao, tarpor downloads theke cv move kore desktop e rakho tarpor ekhane amar address likhe dao", "output": "NEW_TAB\nNEW_TAB chatgpt\nMOVE_FILE \"cv\" \"downloads\" \"desktop\"\nTYPE_MEMORY \"amar address\""}
+{"input": "open up google chrome please then ask claude this: give me three viva questions on transformers", "output": "OPEN_APP chrome\nASK_AI claude \"give me three viva questions on transformers\""}
+{"input": "write a leave application, eta deep seek ke jiggesh koro ar gaan chalao erpor explorer open koro", "output": "ASK_AI deepseek \"write a leave application\"\nMEDIA play\nOPEN_APP explorer"}
+{"input": "telegram open koro then open download, after that move chobi gulo from communication er folder into power electronics folder and google search arduino servo tutorial", "output": "OPEN_APP telegram\nOPEN_FOLDER \"downloads\"\nMOVE_FILE \"chobi gulo\" \"communication folder\" \"power electronics folder\"\nSEARCH google \"arduino servo tutorial\""}
+{"input": "google search how to write a lab report, after that tell rafi did you finish the report", "output": "SEARCH google \"how to write a lab report\"\nWHATSAPP_SEND \"Rafi\" \"did you finish the report\""}
+{"input": "go to fb then project er repo khulo, open linkedin in a new tab", "output": "NEW_TAB facebook\nOPEN_MEMORY \"project er repo\"\nNEW_TAB linkedin"}
+{"input": "go to github", "output": "NEW_TAB github"}
+{"input": "hey jarvis, close the tab, after that open the rover team er drive and then open a tab and then volume 20", "output": "CLOSE_TAB\nOPEN_MEMORY \"rover team er drive\"\nNEW_TAB\nVOLUME 20"}
+{"input": "ami shobshomoy git hub use kori", "output": "NONE"}
+{"input": "ei jarvis claude ke jiggesh koro why is my esp32 not connecting ar ডাউনলোডস খোলো", "output": "ASK_AI claude \"why is my esp32 not connecting\"\nOPEN_FOLDER \"downloads\""}
+{"input": "google e tasnim lofi bangla search koro tarpor gemini ke proshno koro je what is the duty cycle of a buck converter", "output": "SEARCH google \"tasnim lofi bangla\"\nASK_AI gemini \"what is the duty cycle of a buck converter\""}
+{"input": "তুমি কি জেমিনি চেনো", "output": "NONE"}
+{"input": "open drive then open drive", "output": "NEW_TAB drive\nNEW_TAB drive"}
+{"input": "go to claude then start explorer and mute the sound, take me to google", "output": "NEW_TAB claude\nOPEN_APP explorer\nVOLUME mute\nNEW_TAB google"}
+{"input": "project er repo khulo tarpor claude khulo", "output": "OPEN_MEMORY \"project er repo\"\nNEW_TAB claude"}
+{"input": "claude e jao ar telegram ta khulo to", "output": "NEW_TAB claude\nOPEN_APP telegram"}
+{"input": "নুসরাত কে জানাও রাতে কল দিও", "output": "WHATSAPP_SEND \"Nusrat\" \"রাতে কল দিও\""}
+{"input": "download theke cv move kore pictures e rakho, tab ta kete dao", "output": "MOVE_FILE \"cv\" \"downloads\" \"pictures\"\nCLOSE_TAB"}
+{"input": "file explorer khulo erpor ei tab ta bondho koro", "output": "OPEN_APP explorer\nCLOSE_TAB"}
+{"input": "ক্লাস টেস্টের শিট টা ওপেন করো, tarpor desktop khulo", "output": "OPEN_MEMORY \"class test er sheet\"\nOPEN_FOLDER \"desktop\""}
+{"input": "jarvis, google e tasnim lofi bangla search koro, tarpor esp32 bluetooth example google e khojo", "output": "SEARCH google \"tasnim lofi bangla\"\nSEARCH google \"esp32 bluetooth example\""}
+{"input": "ask chatgpt this: what is the duty cycle of a buck converter তারপর চ্যাটজিপিটি ওপেন করো", "output": "ASK_AI chatgpt \"what is the duty cycle of a buck converter\"\nNEW_TAB chatgpt"}
+{"input": "open up notepad please, set volume to 80", "output": "OPEN_APP notepad\nVOLUME 80"}
+{"input": "ekta tab khulo, type koro", "output": "NEW_TAB\nDICTATE bn"}
+{"input": "arif sir ke janao ami dosh minute e ashchi, amar roll number type koro", "output": "WHATSAPP_SEND \"Arif sir\" \"ami dosh minute e ashchi\"\nTYPE_MEMORY \"amar roll number\""}
+{"input": "ইউটিউব এ ফুরিয়ার ট্রান্সফর্ম বাংলায় খোঁজো", "output": "SEARCH youtube \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\""}
+{"input": "আগের গানটা দাও তারপর রোভার টিমের ড্রাইভ খোলো", "output": "MEDIA previous\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "open chrome, open two tabs, one with deep seek and the other with linkedin", "output": "OPEN_APP chrome\nNEW_TAB deepseek\nNEW_TAB linkedin"}
+{"input": "open the pictures and open the communication er folder then play the last song again", "output": "OPEN_FOLDER \"pictures\"\nOPEN_FOLDER \"communication folder\"\nMEDIA previous"}
+{"input": "আগের গানটা দাও তারপর একটু হোয়াটস অ্যাপ চালু করো", "output": "MEDIA previous\nOPEN_APP whatsapp"}
+{"input": "সাউন্ড মিউট করো আর রোভার টিমের ড্রাইভ খোলো আর amar address type koro", "output": "VOLUME mute\nOPEN_MEMORY \"rover team er drive\"\nTYPE_MEMORY \"amar address\""}
+{"input": "notun tab e gemini kholo erpor screenshot nao", "output": "NEW_TAB gemini\nSCREENSHOT"}
+{"input": "একটা ছুটির আবেদন লিখে দাও, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "ASK_AI deepseek \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "skip this song then play a song", "output": "MEDIA next\nMEDIA play"}
+{"input": "chrome open koro, duita tab khulo, ektate gmail arektate google", "output": "OPEN_APP chrome\nNEW_TAB gmail\nNEW_TAB google"}
+{"input": "hey jarvis, ঋষি ভাইয়ের ড্রাইভ লিংক খোলো", "output": "OPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "টাইপ করো, তারপর নোটগুলো টা মিম জব ফোল্ডার থেকে কমিউনিকেশন ফোল্ডার এ কপি করো", "output": "DICTATE bn\nCOPY_FILE \"notes\" \"mim job folder\" \"communication folder\""}
+{"input": "ডু টাইপ এরপর গান থামাও", "output": "DICTATE en\nMEDIA pause"}
+{"input": "ডকুমেন্টস থেকে সিভি কপি করে ছবির ফোল্ডার এ রাখো, ডিপসিক এ যাও", "output": "COPY_FILE \"cv\" \"documents\" \"pictures\"\nNEW_TAB deepseek"}
+{"input": "copy assignment from documents into power electronics folder and then go to github", "output": "COPY_FILE \"assignment\" \"documents\" \"power electronics folder\"\nNEW_TAB github"}
+{"input": "presentation ta mim job folder theke communication er folder e copy koro ar rishi vai er drive link khulo", "output": "COPY_FILE \"presentation\" \"mim job folder\" \"communication folder\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "deepseek ke proshno koro je why is my esp32 not connecting erpor ei tab ta bondho koro", "output": "ASK_AI deepseek \"why is my esp32 not connecting\"\nCLOSE_TAB"}
+{"input": "ei jarvis Arif sir ke janao see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Arif sir\" \"see you in the lab tomorrow\""}
+{"input": "গান বন্ধ করো, তারপর সেটিংস ওপেন করো", "output": "MEDIA pause\nOPEN_APP settings"}
+{"input": "close this tab and can you open excel, look up best laptop under 80k on youtube and open the pictures", "output": "CLOSE_TAB\nOPEN_APP excel\nSEARCH youtube \"best laptop under 80k\"\nOPEN_FOLDER \"pictures\""}
+{"input": "jarvis, lab report folder khulo ar awaj komao ar gemini ke proshno koro je how do i fix a python import error, what is the duty cycle of a buck converter, eta deepseek ke jiggesh koro", "output": "OPEN_FOLDER \"lab report folder\"\nVOLUME down\nASK_AI gemini \"how do i fix a python import error\"\nASK_AI deepseek \"what is the duty cycle of a buck converter\""}
+{"input": "take me to git hub then search tasnim lofi bangla on you tube", "output": "NEW_TAB github\nSEARCH youtube \"tasnim lofi bangla\""}
+{"input": "ekta screenshot nao tarpor amar roll number type koro", "output": "SCREENSHOT\nTYPE_MEMORY \"amar roll number\""}
+{"input": "open the office er notice and then pause the music", "output": "OPEN_MEMORY \"office er notice\"\nMEDIA pause"}
+{"input": "এই জার্ভিস, সিভি টা ল্যাব রিপোর্ট ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো", "output": "COPY_FILE \"cv\" \"lab report folder\" \"power electronics folder\""}
+{"input": "জার্ভিস, ল্যাব রিপোর্ট ফোল্ডার থেকে অ্যাসাইনমেন্ট কপি করে কমিউনিকেশন ফোল্ডার এ রাখো", "output": "COPY_FILE \"assignment\" \"lab report folder\" \"communication folder\""}
+{"input": "copy presentation from communication folder into documents, after that play the last song again", "output": "COPY_FILE \"presentation\" \"communication folder\" \"documents\"\nMEDIA previous"}
+{"input": "jarvis, ask gpt what is the duty cycle of a buck converter, launch explorer then open pictures and tell Arif sir did you finish the report", "output": "ASK_AI chatgpt \"what is the duty cycle of a buck converter\"\nOPEN_APP explorer\nOPEN_FOLDER \"pictures\"\nWHATSAPP_SEND \"Arif sir\" \"did you finish the report\""}
+{"input": "অফিসের নোটিশ খোলো আর অ্যাসাইনমেন্ট টা মিম জব ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ মুভ করো এরপর একটা ট্যাব খুলো", "output": "OPEN_MEMORY \"office er notice\"\nMOVE_FILE \"assignment\" \"mim job folder\" \"power electronics folder\"\nNEW_TAB"}
+{"input": "gmail open koro, deepseek ke proshno koro je why is my esp32 not connecting tarpor deepseek open koro", "output": "NEW_TAB gmail\nASK_AI deepseek \"why is my esp32 not connecting\"\nNEW_TAB deepseek"}
+{"input": "do type ar gpt ke jiggesh koro how do i fix a python import error", "output": "DICTATE en\nASK_AI chatgpt \"how do i fix a python import error\""}
+{"input": "টাইপ করো, তারপর ডেস্কটপ খোলো", "output": "DICTATE bn\nOPEN_FOLDER \"desktop\""}
+{"input": "open youtube in a new tab and take a screenshot", "output": "NEW_TAB youtube\nSCREENSHOT"}
+{"input": "assignment ta pictures theke download e copy koro, office er notice khulo", "output": "COPY_FILE \"assignment\" \"pictures\" \"downloads\"\nOPEN_MEMORY \"office er notice\""}
+{"input": "নুসরাত কে মেসেজ দাও যে টাকাটা পেয়েছি আর জেমিনি কে জিজ্ঞেস করো এই কোডে ভুল কোথায়", "output": "WHATSAPP_SEND \"Nusrat\" \"টাকাটা পেয়েছি\"\nASK_AI gemini \"এই কোডে ভুল কোথায়\""}
+{"input": "chobi gulo ta communication folder theke desktop e copy koro", "output": "COPY_FILE \"chobi gulo\" \"communication folder\" \"desktop\""}
+{"input": "সাউন্ড ত্রিশ এ দাও আর সাউন্ড মিউট করো", "output": "VOLUME 30\nVOLUME mute"}
+{"input": "ক্যাগল ওপেন করো এরপর ইউটিউব এ পাইথন টিউটোরিয়াল খোঁজো, এখানে আমার ঠিকানা লিখে দাও এরপর মাহিন কে মেসেজ দাও যে ফাইলটা পাঠিয়ে দাও", "output": "NEW_TAB kaggle\nSEARCH youtube \"পাইথন টিউটোরিয়াল\"\nTYPE_MEMORY \"amar address\"\nWHATSAPP_SEND \"Mahin\" \"ফাইলটা পাঠিয়ে দাও\""}
+{"input": "whatsapp e Sudipto ke likho call me tonight, tarpor amar address type koro ar stop the song", "output": "WHATSAPP_SEND \"Sudipto\" \"call me tonight\"\nTYPE_MEMORY \"amar address\"\nMEDIA pause"}
+{"input": "cv ta desktop theke mim job folder e copy koro, tarpor youtube e buck converter working principle likhe search dao", "output": "COPY_FILE \"cv\" \"desktop\" \"mim job folder\"\nSEARCH youtube \"buck converter working principle\""}
+{"input": "song play koro ar notun tab e facebook kholo", "output": "MEDIA play\nNEW_TAB facebook"}
+{"input": "jarvis, git hub khulo tarpor documents ta open koro tarpor lab report folder khulo, do type", "output": "NEW_TAB github\nOPEN_FOLDER \"documents\"\nOPEN_FOLDER \"lab report folder\"\nDICTATE en"}
+{"input": "ছবিগুলো টা ল্যাব রিপোর্ট ফোল্ডার থেকে পিকচার্স এ কপি করো আর টাইপ করো", "output": "COPY_FILE \"chobi gulo\" \"lab report folder\" \"pictures\"\nDICTATE bn"}
+{"input": "open class test er sheet", "output": "OPEN_MEMORY \"class test er sheet\""}
+{"input": "এখানে আমার রোল নম্বর লিখে দাও, অফিসের নোটিশ টা ওপেন করো", "output": "TYPE_MEMORY \"amar roll number\"\nOPEN_MEMORY \"office er notice\""}
+{"input": "ডাউনলোডস খোলো", "output": "OPEN_FOLDER \"downloads\""}
+{"input": "send Rishi vai a whatsapp saying file ta pathiye dao", "output": "WHATSAPP_SEND \"Rishi vai\" \"file ta pathiye dao\""}
+{"input": "রুটিনের লিংক খোলো, তারপর হোয়াটসঅ্যাপে সুদীপ্ত কে লিখো কালকে ল্যাবে দেখা হবে", "output": "OPEN_MEMORY \"routine er link\"\nWHATSAPP_SEND \"Sudipto\" \"কালকে ল্যাবে দেখা হবে\""}
+{"input": "hey jarvis, screenshot please, after that ask gemini explain amplitude modulation simply, after that can you open google chrome", "output": "SCREENSHOT\nASK_AI gemini \"explain amplitude modulation simply\"\nOPEN_APP chrome"}
+{"input": "open chrome, open two tabs, one with kaggle and the other with chatgpt", "output": "OPEN_APP chrome\nNEW_TAB kaggle\nNEW_TAB chatgpt"}
+{"input": "এই জার্ভিস, জিপিটি কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী এরপর আজকে কী রান্না করা যায়, এটা জিপিটি কে জিজ্ঞেস করো তারপর আওয়াজ কমাও", "output": "ASK_AI chatgpt \"বাক কনভার্টারের ডিউটি সাইকেল কী\"\nASK_AI chatgpt \"আজকে কী রান্না করা যায়\"\nVOLUME down"}
+{"input": "send tanvir a whatsapp saying did you finish the report, go to kaggle, after that volume down", "output": "WHATSAPP_SEND \"Tanvir\" \"did you finish the report\"\nNEW_TAB kaggle\nVOLUME down"}
+{"input": "ক্যালকুলেটর ওপেন করো এরপর গান চালাও", "output": "OPEN_APP calculator\nMEDIA play"}
+{"input": "open chrome, open two tabs, one with chatgpt and the other with gemini", "output": "OPEN_APP chrome\nNEW_TAB chatgpt\nNEW_TAB gemini"}
+{"input": "ekta tab khulo, office er notice khulo", "output": "NEW_TAB\nOPEN_MEMORY \"office er notice\""}
+{"input": "google search lofi study music and then how do i fix a python import error, ask deepseek", "output": "SEARCH google \"lofi study music\"\nASK_AI deepseek \"how do i fix a python import error\""}
+{"input": "প্রজেক্টের রিপো টা ওপেন করো, রুটিনের লিংক টা ওপেন করো, তারপর ভলিউম বাড়াও", "output": "OPEN_MEMORY \"project er repo\"\nOPEN_MEMORY \"routine er link\"\nVOLUME up"}
+{"input": "Mahin ke janao file ta pathiye dao tarpor settings khulo", "output": "WHATSAPP_SEND \"Mahin\" \"file ta pathiye dao\"\nOPEN_APP settings"}
+{"input": "project er repo ta open koro, type bondho", "output": "OPEN_MEMORY \"project er repo\"\nDICTATE stop"}
+{"input": "send tanvir a whatsapp saying see you in the lab tomorrow, after that open a tab", "output": "WHATSAPP_SEND \"Tanvir\" \"see you in the lab tomorrow\"\nNEW_TAB"}
+{"input": "awaj komao, তারপর ল্যাব রিপোর্ট টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে ছবির ফোল্ডার এ মুভ করো", "output": "VOLUME down\nMOVE_FILE \"lab report\" \"power electronics folder\" \"pictures\""}
+{"input": "type koro ar mim job folder theke result er pdf copy kore desktop e rakho", "output": "DICTATE bn\nCOPY_FILE \"result er pdf\" \"mim job folder\" \"desktop\""}
+{"input": "mim job folder khulo tarpor documents ta open koro", "output": "OPEN_FOLDER \"mim job folder\"\nOPEN_FOLDER \"documents\""}
+{"input": "ল্যাব রিপোর্ট ফোল্ডার থেকে অ্যাসাইনমেন্ট কপি করে পিকচার্স এ রাখো তারপর হোয়াটসঅ্যাপে নাফিস কে লিখো নোটটা রেডি করেছ কিনা", "output": "COPY_FILE \"assignment\" \"lab report folder\" \"pictures\"\nWHATSAPP_SEND \"Nafis\" \"নোটটা রেডি করেছ কিনা\""}
+{"input": "পিকচার্স থেকে নোটগুলো সরিয়ে ডাউনলোড এ রাখো, রাফি কে জানাও নোটটা রেডি করেছ কিনা", "output": "MOVE_FILE \"notes\" \"pictures\" \"downloads\"\nWHATSAPP_SEND \"Rafi\" \"নোটটা রেডি করেছ কিনা\""}
+{"input": "hey jarvis, type in amar email, after that volume up, open gmail in a new tab, how do i fix a python import error, ask chatgpt", "output": "TYPE_MEMORY \"amar email\"\nVOLUME up\nNEW_TAB gmail\nASK_AI chatgpt \"how do i fix a python import error\""}
+{"input": "go to fb", "output": "NEW_TAB facebook"}
+{"input": "জার্ভিস, অ্যাসাইনমেন্ট টা মিম জব ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ মুভ করো", "output": "MOVE_FILE \"assignment\" \"mim job folder\" \"power electronics folder\""}
+{"input": "hey jarvis, message Tanvir ami dosh minute e ashchi and then can you open powerpoint", "output": "WHATSAPP_SEND \"Tanvir\" \"ami dosh minute e ashchi\"\nOPEN_APP powerpoint"}
+{"input": "ঋষি ভাইয়ের ড্রাইভ লিংক খোলো এরপর জেমিনি কে প্রশ্ন করো যে আজকে কী রান্না করা যায়", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nASK_AI gemini \"আজকে কী রান্না করা যায়\""}
+{"input": "ei jarvis rafi ke msg dao je did you finish the report, nusrat ke msg dao je note ta ready korecho kina", "output": "WHATSAPP_SEND \"Rafi\" \"did you finish the report\"\nWHATSAPP_SEND \"Nusrat\" \"note ta ready korecho kina\""}
+{"input": "gemini open koro and then google search lofi study music", "output": "NEW_TAB gemini\nSEARCH google \"lofi study music\""}
+{"input": "take me to kaggle and then you tube e esp32 bluetooth example likhe search dao and ask gemini this: how do i fix a python import error", "output": "NEW_TAB kaggle\nSEARCH youtube \"esp32 bluetooth example\"\nASK_AI gemini \"how do i fix a python import error\""}
+{"input": "tell ammu see you in the lab tomorrow, after that take me to github", "output": "WHATSAPP_SEND \"Ammu\" \"see you in the lab tomorrow\"\nNEW_TAB github"}
+{"input": "screenshot nao ar project er repo khulo, tarpor move assignment from documents into download, tarpor sound ektu barao", "output": "SCREENSHOT\nOPEN_MEMORY \"project er repo\"\nMOVE_FILE \"assignment\" \"documents\" \"downloads\"\nVOLUME up"}
+{"input": "volume up and then type in amar phone number", "output": "VOLUME up\nTYPE_MEMORY \"amar phone number\""}
+{"input": "chrome open koro, duita tab khulo, ektate gemini arektate drive", "output": "OPEN_APP chrome\nNEW_TAB gemini\nNEW_TAB drive"}
+{"input": "open a tab then open the rishi vai er drive link, ask deep seek this: summarize ohm's law", "output": "NEW_TAB\nOPEN_MEMORY \"rishi vai er drive link\"\nASK_AI deepseek \"summarize ohm's law\""}
+{"input": "move the lab report from desktop to download", "output": "MOVE_FILE \"lab report\" \"desktop\" \"downloads\""}
+{"input": "ছবির ফোল্ডার থেকে প্রেজেন্টেশন সরিয়ে কমিউনিকেশনের ফোল্ডার এ রাখো তারপর ডকুমেন্টস টা ওপেন করো তারপর পাওয়ারপয়েন্ট খুলে দাও", "output": "MOVE_FILE \"presentation\" \"pictures\" \"communication folder\"\nOPEN_FOLDER \"documents\"\nOPEN_APP powerpoint"}
+{"input": "fb e jao", "output": "NEW_TAB facebook"}
+{"input": "chrome open koro, duita tab khulo, ektate youtube arektate fb, erpor youtube e esp32 bluetooth example likhe search dao", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB facebook\nSEARCH youtube \"esp32 bluetooth example\""}
+{"input": "type koro, open power electronics folder", "output": "DICTATE bn\nOPEN_FOLDER \"power electronics folder\""}
+{"input": "jarvis, routine er link ta open koro tarpor tab ta kete dao, tarpor new tab dao", "output": "OPEN_MEMORY \"routine er link\"\nCLOSE_TAB\nNEW_TAB"}
+{"input": "অফিসের ঠিকানা টাইপ করো, তারপর একটা স্ক্রিনশট নাও তারপর প্রজেক্টের রিপো টা ওপেন করো, সাউন্ড একটু বাড়াও", "output": "TYPE_MEMORY \"office er address\"\nSCREENSHOT\nOPEN_MEMORY \"project er repo\"\nVOLUME up"}
+{"input": "fb khulo, tarpor mim job folder ta open koro", "output": "NEW_TAB facebook\nOPEN_FOLDER \"mim job folder\""}
+{"input": "tumi ki you tube cheno", "output": "NONE"}
+{"input": "hey jarvis, google e jao", "output": "NEW_TAB google"}
+{"input": "sound mute koro ar rishi vai er drive link khulo", "output": "VOLUME mute\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "porer gaan dao tarpor মিম জব ফোল্ডার থেকে ল্যাব রিপোর্ট কপি করে পিকচার্স এ রাখো ar tab ta kete dao ar claude ke proshno koro je how do i fix a python import error", "output": "MEDIA next\nCOPY_FILE \"lab report\" \"mim job folder\" \"pictures\"\nCLOSE_TAB\nASK_AI claude \"how do i fix a python import error\""}
+{"input": "এই জার্ভিস, নোটগুলো টা ছবির ফোল্ডার থেকে ডকুমেন্টস এ মুভ করো", "output": "MOVE_FILE \"notes\" \"pictures\" \"documents\""}
+{"input": "জেমিনি কে জিজ্ঞেস করো পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ আর ডু টাইপ, তারপর একটা ছুটির আবেদন লিখে দাও, এটা জেমিনি কে জিজ্ঞেস করো", "output": "ASK_AI gemini \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\"\nDICTATE en\nASK_AI gemini \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "Rishi vai ke janao file ta pathiye dao", "output": "WHATSAPP_SEND \"Rishi vai\" \"file ta pathiye dao\""}
+{"input": "Mahin ke msg dao je see you in the lab tomorrow erpor copy presentation from desktop into pictures", "output": "WHATSAPP_SEND \"Mahin\" \"see you in the lab tomorrow\"\nCOPY_FILE \"presentation\" \"desktop\" \"pictures\""}
+{"input": "turn it down, ask deepseek this: how do i fix a python import error and tell sakib see you in the lab tomorrow", "output": "VOLUME down\nASK_AI deepseek \"how do i fix a python import error\"\nWHATSAPP_SEND \"Sakib\" \"see you in the lab tomorrow\""}
+{"input": "tanvir ke msg dao je call me tonight erpor deepseek open koro", "output": "WHATSAPP_SEND \"Tanvir\" \"call me tonight\"\nNEW_TAB deepseek"}
+{"input": "গান প্লে করো, তারপর একটা ছুটির আবেদন লিখে দাও, এটা জিপিটি কে জিজ্ঞেস করো", "output": "MEDIA play\nASK_AI chatgpt \"একটা ছুটির আবেদন লিখে দাও\""}
+{"input": "ডেস্কটপ খোলো এরপর অ্যাসাইনমেন্ট টা ল্যাব রিপোর্ট ফোল্ডার থেকে মিম জব ফোল্ডার এ কপি করো", "output": "OPEN_FOLDER \"desktop\"\nCOPY_FILE \"assignment\" \"lab report folder\" \"mim job folder\""}
+{"input": "send Mim a whatsapp saying did you finish the report, after that open class test er sheet", "output": "WHATSAPP_SEND \"Mim\" \"did you finish the report\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "কমিউনিকেশন ফোল্ডার খোলো তারপর ল্যাব রিপোর্ট ফোল্ডার টা ওপেন করো", "output": "OPEN_FOLDER \"communication folder\"\nOPEN_FOLDER \"lab report folder\""}
+{"input": "ekhane amar roll number likhe dao ar downloads theke notes copy kore pictures e rakho", "output": "TYPE_MEMORY \"amar roll number\"\nCOPY_FILE \"notes\" \"downloads\" \"pictures\""}
+{"input": "ক্লড কে জিজ্ঞেস করো ভাইভার জন্য কী পড়ব তারপর ম্যাটল্যাব টা খোলো তো", "output": "ASK_AI claude \"ভাইভার জন্য কী পড়ব\"\nOPEN_APP matlab"}
+{"input": "টাইপ করো, ওয়ার্ড ওপেন করো", "output": "DICTATE bn\nOPEN_APP word"}
+{"input": "lab report folder theke result er pdf copy kore downloads e rakho", "output": "COPY_FILE \"result er pdf\" \"lab report folder\" \"downloads\""}
+{"input": "chrome open koro, duita tab khulo, ektate chatgpt arektate google", "output": "OPEN_APP chrome\nNEW_TAB chatgpt\nNEW_TAB google"}
+{"input": "জেমিনি কে জিজ্ঞেস করো পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ আর ডিপসিক কে জিজ্ঞেস করো বাক কনভার্টারের ডিউটি সাইকেল কী", "output": "ASK_AI gemini \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\"\nASK_AI deepseek \"বাক কনভার্টারের ডিউটি সাইকেল কী\""}
+{"input": "ডকুমেন্টস খোলো আর হোয়াটসঅ্যাপে নাফিস কে লিখো নোটটা রেডি করেছ কিনা", "output": "OPEN_FOLDER \"documents\"\nWHATSAPP_SEND \"Nafis\" \"নোটটা রেডি করেছ কিনা\""}
+{"input": "office er notice ta open koro tarpor microsoft word khule dao", "output": "OPEN_MEMORY \"office er notice\"\nOPEN_APP word"}
+{"input": "Sudipto ke msg dao je file ta pathiye dao, chatgpt ke proshno koro je why is my esp32 not connecting erpor ager gaan ta dao ar whatsapp e Abbu ke likho ami dosh minute e ashchi", "output": "WHATSAPP_SEND \"Sudipto\" \"file ta pathiye dao\"\nASK_AI chatgpt \"why is my esp32 not connecting\"\nMEDIA previous\nWHATSAPP_SEND \"Abbu\" \"ami dosh minute e ashchi\""}
+{"input": "ল্যাব রিপোর্ট ফোল্ডার খোলো", "output": "OPEN_FOLDER \"lab report folder\""}
+{"input": "open chrome, open two tabs, one with gemini and the other with github", "output": "OPEN_APP chrome\nNEW_TAB gemini\nNEW_TAB github"}
+{"input": "open kaggle", "output": "NEW_TAB kaggle"}
+{"input": "jarvis, go to chatgpt", "output": "NEW_TAB chatgpt"}
+{"input": "play the last song again, after that close this tab", "output": "MEDIA previous\nCLOSE_TAB"}
+{"input": "আওয়াজ কমাও, তারপর স্ক্রিনশট নাও", "output": "VOLUME down\nSCREENSHOT"}
+{"input": "hey jarvis, message sakib see you in the lab tomorrow", "output": "WHATSAPP_SEND \"Sakib\" \"see you in the lab tomorrow\""}
+{"input": "open office er notice, after that open the rover team er drive then open office er notice and send Rafi a whatsapp saying call me tonight", "output": "OPEN_MEMORY \"office er notice\"\nOPEN_MEMORY \"rover team er drive\"\nOPEN_MEMORY \"office er notice\"\nWHATSAPP_SEND \"Rafi\" \"call me tonight\""}
+{"input": "power point khulo ar rishi vai er drive link khulo", "output": "OPEN_APP powerpoint\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "Nusrat ke janao note ta ready korecho kina, gaan play koro erpor ekhane amar email likhe dao", "output": "WHATSAPP_SEND \"Nusrat\" \"note ta ready korecho kina\"\nMEDIA play\nTYPE_MEMORY \"amar email\""}
+{"input": "google e matlab plot tutorial search koro, youtube e how to write a lab report likhe search dao", "output": "SEARCH google \"matlab plot tutorial\"\nSEARCH youtube \"how to write a lab report\""}
+{"input": "jarvis, google e lofi study music likhe search dao tarpor what is the duty cycle of a buck converter, eta gemini ke jiggesh koro tarpor gaan bondho koro", "output": "SEARCH google \"lofi study music\"\nASK_AI gemini \"what is the duty cycle of a buck converter\"\nMEDIA pause"}
+{"input": "ask claude summarize ohm's law and youtube e esp32 bluetooth example likhe search dao", "output": "ASK_AI claude \"summarize ohm's law\"\nSEARCH youtube \"esp32 bluetooth example\""}
+{"input": "search tasnim lofi bangla on youtube, ask chatgpt how do i fix a python import error", "output": "SEARCH youtube \"tasnim lofi bangla\"\nASK_AI chatgpt \"how do i fix a python import error\""}
+{"input": "ফাইল এক্সপ্লোরার খোলো তারপর নোটপ্যাড খুলে দাও, ইউটিউব এ আজকের আবহাওয়া খোঁজো এরপর আম্মু কে মেসেজ দাও যে আজকে ক্লাস হবে না", "output": "OPEN_APP explorer\nOPEN_APP notepad\nSEARCH youtube \"আজকের আবহাওয়া\"\nWHATSAPP_SEND \"Ammu\" \"আজকে ক্লাস হবে না\""}
+{"input": "claude ke jiggesh koro explain amplitude modulation simply", "output": "ASK_AI claude \"explain amplitude modulation simply\""}
+{"input": "you tube e fourier transform explained search koro tarpor sound ektu barao", "output": "SEARCH youtube \"fourier transform explained\"\nVOLUME up"}
+{"input": "copy the cv from desktop to pictures, tarpor rajshahi weather today google e khojo", "output": "COPY_FILE \"cv\" \"desktop\" \"pictures\"\nSEARCH google \"rajshahi weather today\""}
+{"input": "ভলিউম বাড়াও, after that open the lab report folder", "output": "VOLUME up\nOPEN_FOLDER \"lab report folder\""}
+{"input": "take a screenshot then open rishi vai er drive link and open the rishi vai er drive link", "output": "SCREENSHOT\nOPEN_MEMORY \"rishi vai er drive link\"\nOPEN_MEMORY \"rishi vai er drive link\""}
+{"input": "facebook khulo erpor sound ektu barao erpor why is my esp32 not connecting, eta chatgpt ke jiggesh koro", "output": "NEW_TAB facebook\nVOLUME up\nASK_AI chatgpt \"why is my esp32 not connecting\""}
+{"input": "next song dao tarpor rover team er drive khulo, tarpor chatgpt ke jiggesh koro give me three viva questions on transformers, sound ektu barao", "output": "MEDIA next\nOPEN_MEMORY \"rover team er drive\"\nASK_AI chatgpt \"give me three viva questions on transformers\"\nVOLUME up"}
+{"input": "ei jarvis প্রজেক্টের রিপো খোলো tarpor ekta screenshot nao, tarpor communication er folder ta open koro", "output": "OPEN_MEMORY \"project er repo\"\nSCREENSHOT\nOPEN_FOLDER \"communication folder\""}
+{"input": "ডকুমেন্টস টা ওপেন করো তারপর সাউন্ড একশো এ দাও", "output": "OPEN_FOLDER \"documents\"\nVOLUME 100"}
+{"input": "কমিউনিকেশনের ফোল্ডার খোলো তারপর ট্যাবটা কেটে দাও", "output": "OPEN_FOLDER \"communication folder\"\nCLOSE_TAB"}
+{"input": "volume 70 koro, tarpor sound ektu barao tarpor google khulo erpor pictures khulo", "output": "VOLUME 70\nVOLUME up\nNEW_TAB google\nOPEN_FOLDER \"pictures\""}
+{"input": "open chrome, open two tabs, one with google drive and the other with chatgpt", "output": "OPEN_APP chrome\nNEW_TAB drive\nNEW_TAB chatgpt"}
+{"input": "google e how to write a lab report likhe search dao ar powerpoint khulo", "output": "SEARCH google \"how to write a lab report\"\nOPEN_APP powerpoint"}
+{"input": "তানভীর কে মেসেজ দাও যে কালকে ল্যাবে দেখা হবে এরপর সিভি টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে কমিউনিকেশন ফোল্ডার এ কপি করো", "output": "WHATSAPP_SEND \"Tanvir\" \"কালকে ল্যাবে দেখা হবে\"\nCOPY_FILE \"cv\" \"power electronics folder\" \"communication folder\""}
+{"input": "rishi vai er drive link khulo, tarpor type kora bondho koro, tarpor open project er repo", "output": "OPEN_MEMORY \"rishi vai er drive link\"\nDICTATE stop\nOPEN_MEMORY \"project er repo\""}
+{"input": "স্ক্রিনশট নাও এরপর গান বন্ধ করো, ডাউনলোড খোলো তারপর ভিএসকোড খোলো", "output": "SCREENSHOT\nMEDIA pause\nOPEN_FOLDER \"downloads\"\nOPEN_APP vscode"}
+{"input": "hey jarvis, sound ektu barao", "output": "VOLUME up"}
+{"input": "jarvis, move the lab report from downloads to lab report folder, after that type in amar phone number", "output": "MOVE_FILE \"lab report\" \"downloads\" \"lab report folder\"\nTYPE_MEMORY \"amar phone number\""}
+{"input": "এই ট্যাবটা বন্ধ করো, মিম জব ফোল্ডার টা ওপেন করো", "output": "CLOSE_TAB\nOPEN_FOLDER \"mim job folder\""}
+{"input": "ei jarvis ektu crome chalu koro, tarpor documents theke notes move kore download e rakho", "output": "OPEN_APP chrome\nMOVE_FILE \"notes\" \"documents\" \"downloads\""}
+{"input": "ডকুমেন্টস থেকে রেজাল্টের পিডিএফ সরিয়ে মিম জব ফোল্ডার এ রাখো", "output": "MOVE_FILE \"result er pdf\" \"documents\" \"mim job folder\""}
+{"input": "ট্যাবটা কেটে দাও, তারপর হোয়াটসঅ্যাপে ঋষি ভাই কে লিখো কালকে ল্যাবে দেখা হবে তারপর মডুলেশন কত প্রকার, এটা ক্লড কে জিজ্ঞেস করো", "output": "CLOSE_TAB\nWHATSAPP_SEND \"Rishi vai\" \"কালকে ল্যাবে দেখা হবে\"\nASK_AI claude \"মডুলেশন কত প্রকার\""}
+{"input": "search lofi study music on you tube", "output": "SEARCH youtube \"lofi study music\""}
+{"input": "পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ, এটা ডিপসিক কে জিজ্ঞেস করো", "output": "ASK_AI deepseek \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\""}
+{"input": "claude app got a new update", "output": "NONE"}
+{"input": "টাইপ করো, class test er sheet ta open koro", "output": "DICTATE bn\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "ডিপসিক কে প্রশ্ন করো যে বাক কনভার্টারের ডিউটি সাইকেল কী আর তানভীর কে জানাও রাতে কল দিও", "output": "ASK_AI deepseek \"বাক কনভার্টারের ডিউটি সাইকেল কী\"\nWHATSAPP_SEND \"Tanvir\" \"রাতে কল দিও\""}
+{"input": "jarvis, launch matlab and এখানে আমার ফোন নম্বর লিখে দাও", "output": "OPEN_APP matlab\nTYPE_MEMORY \"amar phone number\""}
+{"input": "জার্ভিস, নতুন ট্যাবে গুগল ড্রাইভ খোলো", "output": "NEW_TAB drive"}
+{"input": "hey jarvis, do type, launch notepad, message arif sir file ta pathiye dao", "output": "DICTATE en\nOPEN_APP notepad\nWHATSAPP_SEND \"Arif sir\" \"file ta pathiye dao\""}
+{"input": "সাউন্ড মিউট করো তারপর open github in a new tab", "output": "VOLUME mute\nNEW_TAB github"}
+{"input": "screenshot please and then message Abbu ajke class hobe na and tell Rafi ami dosh minute e ashchi", "output": "SCREENSHOT\nWHATSAPP_SEND \"Abbu\" \"ajke class hobe na\"\nWHATSAPP_SEND \"Rafi\" \"ami dosh minute e ashchi\""}
+{"input": "আমার রোল নম্বর টাইপ করো তারপর Sudipto ke msg dao je ajke class hobe na", "output": "TYPE_MEMORY \"amar roll number\"\nWHATSAPP_SEND \"Sudipto\" \"ajke class hobe na\""}
+{"input": "jarvis, sound mute koro erpor volume komao tarpor vs code khulo", "output": "VOLUME mute\nVOLUME down\nOPEN_APP vscode"}
+{"input": "matlab plot tutorial you tube e khojo, ager gaan ta dao", "output": "SEARCH youtube \"matlab plot tutorial\"\nMEDIA previous"}
+{"input": "open github in a new tab and then close this tab", "output": "NEW_TAB github\nCLOSE_TAB"}
+{"input": "একটা স্ক্রিনশট নাও, তারপর গান প্লে করো", "output": "SCREENSHOT\nMEDIA play"}
+{"input": "গুগল এ ফুরিয়ার ট্রান্সফর্ম বাংলায় সার্চ করো, তারপর open deepseek in a new tab", "output": "SEARCH google \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\"\nNEW_TAB deepseek"}
+{"input": "জেমিনি কে প্রশ্ন করো যে একটা ছুটির আবেদন লিখে দাও, পাওয়ারপয়েন্ট টা খোলো তো", "output": "ASK_AI gemini \"একটা ছুটির আবেদন লিখে দাও\"\nOPEN_APP powerpoint"}
+{"input": "tell Sakib ami dosh minute e ashchi", "output": "WHATSAPP_SEND \"Sakib\" \"ami dosh minute e ashchi\""}
+{"input": "জার্ভিস, জেমিনি কে জিজ্ঞেস করো আজকে কী রান্না করা যায়", "output": "ASK_AI gemini \"আজকে কী রান্না করা যায়\""}
+{"input": "open a tab, mute koro, search python list comprehension on you tube, after that ask chatgpt this: why is my esp32 not connecting", "output": "NEW_TAB\nVOLUME mute\nSEARCH youtube \"python list comprehension\"\nASK_AI chatgpt \"why is my esp32 not connecting\""}
+{"input": "open chrome, open two tabs, one with git hub and the other with linkedin", "output": "OPEN_APP chrome\nNEW_TAB github\nNEW_TAB linkedin"}
+{"input": "deepseek ke jiggesh koro write a leave application, gemini khulo, type bondho", "output": "ASK_AI deepseek \"write a leave application\"\nNEW_TAB gemini\nDICTATE stop"}
+{"input": "jarvis, deep seek ke proshno koro je give me three viva questions on transformers erpor awaj komao erpor গান চালাও", "output": "ASK_AI deepseek \"give me three viva questions on transformers\"\nVOLUME down\nMEDIA play"}
+{"input": "jarvis, copy chobi gulo from mim job folder into pictures, youtube search rajshahi weather today, after that notun tab e fb kholo, open a tab", "output": "COPY_FILE \"chobi gulo\" \"mim job folder\" \"pictures\"\nSEARCH youtube \"rajshahi weather today\"\nNEW_TAB facebook\nNEW_TAB"}
+{"input": "search esp32 bluetooth example on you tube", "output": "SEARCH youtube \"esp32 bluetooth example\""}
+{"input": "rover team er drive ta open koro তারপর ইউটিউব এ ফুরিয়ার ট্রান্সফর্ম বাংলায় সার্চ করো", "output": "OPEN_MEMORY \"rover team er drive\"\nSEARCH youtube \"ফুরিয়ার ট্রান্সফর্ম বাংলায়\""}
+{"input": "এই জার্ভিস, ডাউনলোড থেকে সিভি কপি করে পিকচার্স এ রাখো", "output": "COPY_FILE \"cv\" \"downloads\" \"pictures\""}
+{"input": "mim job folder ta open koro erpor chatgpt ke jiggesh koro what is the duty cycle of a buck converter ar একটা স্ক্রিনশট নাও erpor do type", "output": "OPEN_FOLDER \"mim job folder\"\nASK_AI chatgpt \"what is the duty cycle of a buck converter\"\nSCREENSHOT\nDICTATE en"}
+{"input": "রুটিনের লিংক খোলো এরপর তানভীর কে জানাও রাতে কল দিও", "output": "OPEN_MEMORY \"routine er link\"\nWHATSAPP_SEND \"Tanvir\" \"রাতে কল দিও\""}
+{"input": "রুটিনের লিংক টা ওপেন করো, after that ask deep seek this: explain amplitude modulation simply then give me three viva questions on transformers, ask gemini", "output": "OPEN_MEMORY \"routine er link\"\nASK_AI deepseek \"explain amplitude modulation simply\"\nASK_AI gemini \"give me three viva questions on transformers\""}
+{"input": "jarvis, ask gpt this: why is my esp32 not connecting", "output": "ASK_AI chatgpt \"why is my esp32 not connecting\""}
+{"input": "ইউটিউব এ পাইথন টিউটোরিয়াল সার্চ করো, সাউন্ড বিশ এ দাও, রোভার টিমের ড্রাইভ খোলো", "output": "SEARCH youtube \"পাইথন টিউটোরিয়াল\"\nVOLUME 20\nOPEN_MEMORY \"rover team er drive\""}
+{"input": "mim ke msg dao je file ta pathiye dao ar tab ta kete dao", "output": "WHATSAPP_SEND \"Mim\" \"file ta pathiye dao\"\nCLOSE_TAB"}
+{"input": "sakib ke msg dao je did you finish the report erpor type koro tarpor esp32 bluetooth example google e khojo", "output": "WHATSAPP_SEND \"Sakib\" \"did you finish the report\"\nDICTATE bn\nSEARCH google \"esp32 bluetooth example\""}
+{"input": "ডু টাইপ, তারপর আরিফ স্যার কে মেসেজ দাও যে কালকে ল্যাবে দেখা হবে, এখানে আমার ইমেইল লিখে দাও", "output": "DICTATE en\nWHATSAPP_SEND \"Arif sir\" \"কালকে ল্যাবে দেখা হবে\"\nTYPE_MEMORY \"amar email\""}
+{"input": "google is really slow today", "output": "NONE"}
+{"input": "Arif sir ke janao ami dosh minute e ashchi erpor Mim ke msg dao je note ta ready korecho kina", "output": "WHATSAPP_SEND \"Arif sir\" \"ami dosh minute e ashchi\"\nWHATSAPP_SEND \"Mim\" \"note ta ready korecho kina\""}
+{"input": "chrome open koro, duita tab khulo, ektate you tube arektate linkedin", "output": "OPEN_APP chrome\nNEW_TAB youtube\nNEW_TAB linkedin"}
+{"input": "jarvis, office er address type koro ar class test er sheet khulo", "output": "TYPE_MEMORY \"office er address\"\nOPEN_MEMORY \"class test er sheet\""}
+{"input": "জিপিটি কে প্রশ্ন করো যে পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ, তারপর ভলিউম বাড়াও, প্রজেক্টের রিপো খোলো", "output": "ASK_AI chatgpt \"পাওয়ার ফ্যাক্টর কেন গুরুত্বপূর্ণ\"\nVOLUME up\nOPEN_MEMORY \"project er repo\""}
+{"input": "এই জার্ভিস, অ্যাসাইনমেন্ট টা ল্যাব রিপোর্ট ফোল্ডার থেকে পাওয়ার ইলেকট্রনিক্স ফোল্ডার এ কপি করো এরপর রেজাল্টের পিডিএফ টা পাওয়ার ইলেকট্রনিক্স ফোল্ডার থেকে মিম জব ফোল্ডার এ কপি করো আর আওয়াজ কমাও আর আগের গানটা দাও", "output": "COPY_FILE \"assignment\" \"lab report folder\" \"power electronics folder\"\nCOPY_FILE \"result er pdf\" \"power electronics folder\" \"mim job folder\"\nVOLUME down\nMEDIA previous"}
+{"input": "close this tab and whatsapp khulo and message Rafi call me tonight and then whats app open koro", "output": "CLOSE_TAB\nOPEN_APP whatsapp\nWHATSAPP_SEND \"Rafi\" \"call me tonight\"\nOPEN_APP whatsapp"}
+{"input": "lofi study music youtube e khojo, tarpor ekhane amar roll number likhe dao, give me three viva questions on transformers, eta gemini ke jiggesh koro", "output": "SEARCH youtube \"lofi study music\"\nTYPE_MEMORY \"amar roll number\"\nASK_AI gemini \"give me three viva questions on transformers\""}
+{"input": "close the tab and move the notes from communication folder to lab report folder", "output": "CLOSE_TAB\nMOVE_FILE \"notes\" \"communication folder\" \"lab report folder\""}
+{"input": "take a screenshot, after that do type", "output": "SCREENSHOT\nDICTATE en"}
+{"input": "do type then volume 60, after that write a leave application, eta claude ke jiggesh koro", "output": "DICTATE en\nVOLUME 60\nASK_AI claude \"write a leave application\""}
+{"input": "ekhane amar phone number likhe dao tarpor youtube e rajshahi weather today search koro", "output": "TYPE_MEMORY \"amar phone number\"\nSEARCH youtube \"rajshahi weather today\""}
+{"input": "start claude app", "output": "OPEN_APP claude"}
+{"input": "gaan chalao, power point khule dao", "output": "MEDIA play\nOPEN_APP powerpoint"}
+{"input": "আমি সবসময় গুগল ড্রাইভ ব্যবহার করি", "output": "NONE"}
+{"input": "ভলিউম বাড়াও, তারপর open the project er repo, তারপর স্ক্রিনশট নাও", "output": "VOLUME up\nOPEN_MEMORY \"project er repo\"\nSCREENSHOT"}
+{"input": "look up tasnim lofi bangla on you tube, after that message Nusrat call me tonight then ask claude this: explain amplitude modulation simply", "output": "SEARCH youtube \"tasnim lofi bangla\"\nWHATSAPP_SEND \"Nusrat\" \"call me tonight\"\nASK_AI claude \"explain amplitude modulation simply\""}
+{"input": "ekta tab khulo erpor type koro", "output": "NEW_TAB\nDICTATE bn"}
+{"input": "volume komao, mute koro", "output": "VOLUME down\nVOLUME mute"}
+{"input": "notun tab e deepseek kholo erpor best laptop under 80k google e khojo", "output": "NEW_TAB deepseek\nSEARCH google \"best laptop under 80k\""}
+{"input": "lab report folder khulo, gaan thamao, volume 40 koro", "output": "OPEN_FOLDER \"lab report folder\"\nMEDIA pause\nVOLUME 40"}
+{"input": "এই জার্ভিস, ডিপসিক কে প্রশ্ন করো যে ভাইভার জন্য কী পড়ব তারপর নতুন ট্যাবে ক্যাগল খোলো আর ভাইভার জন্য কী পড়ব, এটা ক্লড কে জিজ্ঞেস করো", "output": "ASK_AI deepseek \"ভাইভার জন্য কী পড়ব\"\nNEW_TAB kaggle\nASK_AI claude \"ভাইভার জন্য কী পড়ব\""}
+{"input": "গান বন্ধ করো, তারপর ল্যাব রিপোর্ট টা ল্যাব রিপোর্ট ফোল্ডার থেকে ডাউনলোডস এ মুভ করো এরপর সাউন্ড একটু বাড়াও তারপর ট্যাবটা কেটে দাও", "output": "MEDIA pause\nMOVE_FILE \"lab report\" \"lab report folder\" \"downloads\"\nVOLUME up\nCLOSE_TAB"}
+{"input": "whatsapp e Rafi ke likho note ta ready korecho kina, ei tab ta bondho koro", "output": "WHATSAPP_SEND \"Rafi\" \"note ta ready korecho kina\"\nCLOSE_TAB"}
+{"input": "ক্যাগল এ যাও", "output": "NEW_TAB kaggle"}
+{"input": "copy the assignment from desktop to documents", "output": "COPY_FILE \"assignment\" \"desktop\" \"documents\""}
+{"input": "নতুন ট্যাবে চ্যাটজিপিটি খোলো আর সাউন্ড একটু বাড়াও", "output": "NEW_TAB chatgpt\nVOLUME up"}
+{"input": "জার্ভিস, টাইপ বন্ধ", "output": "DICTATE stop"}
+{"input": "gemini ke proshno koro je give me three viva questions on transformers, একটা নতুন ট্যাব খোলো", "output": "ASK_AI gemini \"give me three viva questions on transformers\"\nNEW_TAB"}
+{"input": "পাওয়ারপয়েন্ট ওপেন করো, তারপর পরের গান দাও তারপর আমার ঠিকানা টাইপ করো", "output": "OPEN_APP powerpoint\nMEDIA next\nTYPE_MEMORY \"amar address\""}
