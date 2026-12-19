@@ -38,3 +38,15 @@ The repo includes a fixed debug signing key, so new builds install over old ones
 - Same phone, same distance (15–20 cm) every time
 - Calm, natural voice; real tone for questions and exclamations
 - Export regularly as a backup (uninstalling the app deletes the recordings)
+
+---
+
+# Rongon's Personal Assistant (Windows) — `desktop/`
+
+Tray app: press **Ctrl+Alt+J**, speak a command (Bangla / Banglish / English). Whisper turns speech into text, the fine-tuned
+command LLM (OpenVINO, NPU/GPU/CPU) turns it into commands (`training/llm/COMMANDS.md`), and the app carries them out.
+**Ctrl+Alt+D** (or saying "type koro" / "do type") starts dictation. Replies use the Piper voice trained in `training/`.
+
+- Data lives in `%LOCALAPPDATA%\RongonsPersonalAssistant` (settings, memory, models), so installing a new version updates in place.
+- Build: push to `main` → GitHub Actions builds `RongonsPersonalAssistant-Setup-vX.Y.Z.exe` and publishes it under Releases (`app-vX.Y.Z`).
+- Version: `desktop/rpa/__init__.py` (`VERSION`, `WHATS_NEW`). Semantic versioning starting at 1.1.0.

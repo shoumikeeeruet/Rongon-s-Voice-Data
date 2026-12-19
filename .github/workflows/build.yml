@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [ main ]
+    paths-ignore: [ "desktop/**", "installer/**", "training/**", ".github/workflows/windows-app.yml" ]
   workflow_dispatch:
 
 permissions:

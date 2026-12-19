@@ -1,0 +1,68 @@
+name: Build Windows app
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ "desktop/**", "installer/**", ".github/workflows/windows-app.yml" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: desktop/requirements.txt
+
+      - name: Read version
+        id: ver
+        shell: python
+        run: |
+          import os, re
+          v = re.search(r'VERSION = "([^"]+)"', open("desktop/rpa/__init__.py").read()).group(1)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"version={v}\n")
+          print("version", v)
+
+      - name: Install packages
+        run: python -m pip install -r desktop/requirements.txt
+
+      - name: Import check
+        working-directory: desktop
+        run: python -c "import rpa.config, rpa.commands, rpa.memory, rpa.llm, rpa.stt, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, openvino_genai, faster_whisper, piper_tts; print('imports ok')"
+
+      - name: PyInstaller
+        working-directory: desktop
+        run: >
+          pyinstaller --noconfirm --windowed --name RongonsPersonalAssistant --icon assets/icon.ico
+          --distpath ../dist --workpath ../build
+          --collect-all openvino --collect-all openvino_genai --collect-all openvino_tokenizers
+          --collect-all faster_whisper --collect-all ctranslate2 --collect-all onnxruntime
+          --collect-all piper_tts
+          --hidden-import pyttsx3.drivers.sapi5 --hidden-import win32timezone
+          run.py
+
+      - name: Inno Setup
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DMyAppVersion=${{ steps.ver.outputs.version }} installer\RongonsPersonalAssistant.iss'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RongonsPersonalAssistant-Setup-v${{ steps.ver.outputs.version }}
+          path: dist-installer/*.exe
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ steps.ver.outputs.version }}
+          name: Rongon's Personal Assistant v${{ steps.ver.outputs.version }}
+          body: |
+            Windows installer. Run it to install or to update over an older version (your settings, Memory and models are kept).
+            First run: open the Models tab and import rongon_voice_models.zip and jarvis_cmd_models.zip from Kaggle.
+          files: dist-installer/*.exe
+          make_latest: true
