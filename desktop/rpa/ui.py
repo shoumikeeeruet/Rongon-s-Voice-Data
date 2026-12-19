@@ -70,6 +70,9 @@ class MainWindow(QMainWindow):
     text_command = Signal(str)
     chat_item = Signal(dict)
     clear_chat = Signal()
+    phone_count = Signal(int)
+    new_code_clicked = Signal()
+    forget_phones_clicked = Signal()
 
     def __init__(self, settings, memory):
         super().__init__()
@@ -81,6 +84,7 @@ class MainWindow(QMainWindow):
         tabs.addTab(self._status_tab(), "Status")
         tabs.addTab(self._settings_tab(), "Settings")
         tabs.addTab(self._memory_tab(), "Memory")
+        tabs.addTab(self._phone_tab(), "Phone")
         tabs.addTab(self._models_tab(), "Models")
         tabs.addTab(self._about_tab(), "About")
         self.setCentralWidget(tabs)
@@ -282,6 +286,45 @@ class MainWindow(QMainWindow):
         self.mem.items = items
         self.mem.save()
         QMessageBox.information(self, APP_NAME, f"Saved {len(items)} items.")
+
+    # ---------------- phone
+    def _phone_tab(self):
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        lay.addWidget(QLabel("<h3>Rongon's Remote (phone app)</h3>"
+                             "Talk to Jarvis from your phone, type on the PC by voice, and see this chat on the phone. "
+                             "The phone and PC must be on the same Wi-Fi.<br><br>"
+                             "<b>First time:</b> open the phone app, pick this PC, and type the code below. "
+                             "If Windows asks about the firewall, allow <b>Private networks</b>."))
+        self.phone_code = QLabel("")
+        self.phone_code.setStyleSheet("font-size:34px;font-weight:bold;letter-spacing:6px;color:#3a7afe")
+        self.phone_code.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.phone_info = QLabel("")
+        self.phone_info.setWordWrap(True)
+        self.phone_status = QLabel("No phone connected")
+        self.phone_status.setStyleSheet("font-weight:bold")
+        row = QHBoxLayout()
+        new, forget = QPushButton("New code"), QPushButton("Unpair all phones")
+        new.clicked.connect(self.new_code_clicked)
+        forget.clicked.connect(lambda: QMessageBox.question(self, APP_NAME, "Unpair all phones? They will need a new "
+                               "code.") == QMessageBox.StandardButton.Yes and self.forget_phones_clicked.emit())
+        row.addWidget(new)
+        row.addWidget(forget)
+        row.addStretch()
+        lay.addWidget(QLabel("Pairing code:"))
+        lay.addWidget(self.phone_code)
+        lay.addWidget(self.phone_info)
+        lay.addWidget(self.phone_status)
+        lay.addLayout(row)
+        lay.addStretch()
+        self.phone_count.connect(lambda n: self.phone_status.setText(
+            "No phone connected" if n == 0 else f"📱 {n} phone{'s' if n > 1 else ''} connected"))
+        return w
+
+    def set_phone_info(self, name, ips, code):
+        self.phone_code.setText(code)
+        self.phone_info.setText(f"PC name: {name}\nPC address (if the phone can't find it): "
+                                f"{', '.join(ips) or 'unknown'}  ·  port 8765")
 
     # ---------------- models
     def _models_tab(self):

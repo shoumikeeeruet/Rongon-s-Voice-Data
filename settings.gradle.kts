@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "VoiceDatasetRecorder"
 include(":app")
+include(":remote")

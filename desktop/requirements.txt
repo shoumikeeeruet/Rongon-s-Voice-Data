@@ -12,3 +12,4 @@ comtypes==1.4.8
 Pillow==11.1.0
 pyttsx3==2.98
 pyinstaller==6.11.1
+websockets==14.1

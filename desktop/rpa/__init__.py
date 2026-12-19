@@ -1,8 +1,14 @@
 APP_NAME = "Rongon's Personal Assistant"
 APP_ID = "RongonsPersonalAssistant"
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 
 WHATS_NEW = {
+    "1.1.2": [
+        "Phone tab: pair the 'Rongon's Remote' phone app with a 6-digit code",
+        "Talk to Jarvis from your phone's mic (voice goes only to Jarvis, not to Windows)",
+        "Type on the PC by voice from the phone (Bangla or English)",
+        "The Chat is shown live on the phone too; answer Jarvis's yes/no questions from the phone",
+    ],
     "1.1.1": [
         "New Chat tab: see everything you say to Jarvis and what Jarvis says and does (saved, kept after updates)",
         "Type a command in the Chat tab to test Jarvis without the microphone",

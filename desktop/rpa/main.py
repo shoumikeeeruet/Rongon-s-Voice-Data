@@ -71,6 +71,9 @@ class Controller(QObject):
         super().__init__()
         self.s, self.mem = settings, memory
         self.chat = ChatLog()
+        self.last_state = "Starting…"
+        self.phone = None  # PhoneLink, set in main()
+        self.state.connect(lambda t: setattr(self, "last_state", t))
         self.speaker = Speaker()
         self.stt = SpeechToText(settings.get("whisper_model"))
         self.llm = CommandLLM(settings.get("llm_variant"), settings.get("llm_device"), settings)
@@ -131,18 +134,49 @@ class Controller(QObject):
             return self.stop_dictation()
         threading.Thread(target=self._talk, daemon=True).start()
 
-    def on_text(self, text):
-        """A command typed in the Chat tab: same pipeline, without the microphone."""
-        threading.Thread(target=self._talk, kwargs={"typed": text}, daemon=True).start()
+    def on_text(self, text, via="typed"):
+        """A typed command (Chat tab or phone): same pipeline, without the microphone."""
+        threading.Thread(target=self._talk, kwargs={"typed": text, "via": via}, daemon=True).start()
 
-    def _talk(self, typed=None):
+    def on_phone_audio(self, pcm, mode, device):
+        """Voice recorded on the phone app. mode: command | dictate_bn | dictate_en."""
+        if mode.startswith("dictate"):
+            threading.Thread(target=self._phone_dictate, args=(pcm, mode[-2:], device), daemon=True).start()
+        else:
+            threading.Thread(target=self._talk, kwargs={"audio": pcm, "via": f"voice from {device}"},
+                             daemon=True).start()
+
+    def _phone_dictate(self, pcm, lang, device):
+        import keyboard
+        try:
+            self.state.emit("Writing…")
+            t = time.time()
+            text, _ = self.stt.transcribe(pcm, language=lang)
+            if text:
+                keyboard.write(text + " ", delay=0.003)
+                self.chat.add("action", f"Typed ({device}): {text}  ({int((time.time() - t) * 1000)} ms)")
+            else:
+                self.chat.add("action", "Typing: nothing heard")
+        except Exception as e:
+            log.exception("phone dictation failed")
+            self.notify(f"Error: {e}")
+        finally:
+            self.state.emit("Ready")
+
+    def _talk(self, typed=None, audio=None, via=None):
         if not self.busy.acquire(blocking=False):
             if typed:
                 self.chat.add("action", "Jarvis is busy, try again in a moment")
             return
         try:
             if typed:
-                text, lang, stt_ms, via = typed, None, None, "typed"
+                text, lang, stt_ms, via = typed, None, None, via or "typed"
+            elif audio is not None:
+                self.state.emit("Understanding…")
+                t = time.time()
+                text, lang = self.stt.transcribe(audio)
+                stt_ms = int((time.time() - t) * 1000)
+                self.note(f"You ({via}): {text or '(nothing heard)'}  [{lang}, {stt_ms} ms]")
             else:
                 self.state.emit("🎙 Listening…")
                 beep(880)
@@ -189,11 +223,15 @@ class Controller(QObject):
     def confirm(self, question):
         self._answer, self._answer_event = None, threading.Event()
         self.ask.emit(question)
+        if self.phone:
+            self.phone.broadcast({"type": "ask", "q": question})
         self.say("confirm", q=question)
         if self.s.get("voice_confirm"):
             threading.Thread(target=self._voice_answer, args=(self._answer_event,), daemon=True).start()
         self._answer_event.wait(int(self.s.get("confirm_timeout")) + 1)
         self.close_popup.emit()
+        if self.phone:
+            self.phone.broadcast({"type": "asked_done"})
         ok = bool(self._answer)
         if not ok:
             self.say("cancelled")
@@ -360,6 +398,18 @@ def main():
     win.load_chat(ctl.chat.recent())
     ctl.chat.listeners.append(win.chat_item.emit)  # thread-safe: Qt queues the signal to the UI thread
     win.text_command.connect(ctl.on_text)
+
+    from .remote import PhoneLink, lan_ips
+    phone = PhoneLink(settings, ctl)
+    ctl.phone = phone
+    ctl.chat.listeners.append(lambda it: phone.broadcast({"type": "chat", "item": it}))
+    ctl.state.connect(lambda t: phone.broadcast({"type": "state", "text": t}))
+    phone.listeners.append(win.phone_count.emit)
+    win.set_phone_info(phone.pc_name, lan_ips(), phone.code)
+    win.new_code_clicked.connect(lambda: win.set_phone_info(phone.pc_name, lan_ips(), phone.new_code()))
+    win.forget_phones_clicked.connect(phone.forget_all)
+    if settings.get("phone_enabled"):
+        phone.start()
     win.clear_chat.connect(ctl.chat.clear)
     ctl.ask.connect(show_popup)
     ctl.close_popup.connect(close_popups)

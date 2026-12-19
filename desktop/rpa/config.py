@@ -44,6 +44,8 @@ DEFAULTS = {
     "monitor_gpu": 20,
     "monitor_npu": 20,
     "monitor_ram_mb": 1024,
+    "phone_enabled": True,
+    "phone_tokens": {},
 }
 
 
