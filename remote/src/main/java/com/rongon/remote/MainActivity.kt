@@ -1,7 +1,10 @@
 package com.rongon.remote
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.widget.Toast
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -33,6 +36,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -48,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -66,13 +72,46 @@ class MainActivity : ComponentActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             askMic.launch(Manifest.permission.RECORD_AUDIO)
         }
+        handleShare(intent)
         setContent {
             MaterialTheme {
                 Surface(Modifier.fillMaxSize().systemBarsPadding().imePadding(), color = Color(0xFFF4F6FB)) {
-                    if (Link.paired) ChatScreen() else PairScreen()
+                    val ctx = LocalContext.current
+                    LaunchedEffect(Link.toast) {
+                        Link.toast?.let { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show(); Link.toast = null }
+                    }
+                    if (Link.paired) HomeScreen() else PairScreen()
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleShare(intent)
+    }
+
+    /** "Share → Rongon's Remote" from any app: links open on the PC, text goes to its clipboard, files are saved. */
+    private fun handleShare(i: Intent?) {
+        if (i == null || !Link.paired) return
+        when (i.action) {
+            Intent.ACTION_SEND -> {
+                @Suppress("DEPRECATION")
+                val uri = i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+                val text = i.getStringExtra(Intent.EXTRA_TEXT)
+                when {
+                    uri != null -> Link.sendFile(uri)
+                    !text.isNullOrBlank() -> Link.shareText(text.trim())
+                }
+            }
+            Intent.ACTION_SEND_MULTIPLE -> {
+                @Suppress("DEPRECATION")
+                i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.forEach { Link.sendFile(it) }
+            }
+            else -> return
+        }
+        setIntent(Intent(this, MainActivity::class.java))
+        if (!Link.connected) Link.reconnect()
     }
 
     override fun onStart() {
@@ -117,20 +156,10 @@ fun PairScreen() {
 }
 
 @Composable
-fun ChatScreen() {
-    var mode by remember { mutableStateOf("command") }
-    var input by remember { mutableStateOf("") }
+fun HomeScreen() {
+    var tab by remember { mutableStateOf(0) }
     var menu by remember { mutableStateOf(false) }
-    val list = rememberLazyListState()
-    val view = LocalView.current
-    LaunchedEffect(Link.chat.size) { if (Link.chat.isNotEmpty()) list.animateScrollToItem(Link.chat.size - 1) }
-    DisposableEffect(Mic.recording) {  // keep the screen on while the mic is open
-        view.keepScreenOn = Mic.recording
-        onDispose { view.keepScreenOn = false }
-    }
-
     Column(Modifier.fillMaxSize()) {
-        // header
         Row(Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(10.dp).background(if (Link.connected) Color(0xFF2E7D32) else Color(0xFFC62828), CircleShape))
@@ -142,7 +171,46 @@ fun ChatScreen() {
             TextButton(onClick = { menu = true }) { Text("⋮", fontSize = 22.sp) }
         }
         Link.error?.let { Text(it, color = Color(0xFFC62828), modifier = Modifier.padding(8.dp)) }
+        Box(Modifier.weight(1f)) {
+            when (tab) {
+                0 -> ChatScreen()
+                1 -> ControlScreen()
+                else -> MemoryScreen()
+            }
+        }
+        NavigationBar(containerColor = Color.White) {
+            listOf("💬" to "Chat", "🎛" to "Control", "🧠" to "Memory").forEachIndexed { i, (icon, label) ->
+                NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(icon, fontSize = 20.sp) },
+                    label = { Text(label) })
+            }
+        }
+    }
+    Link.ask?.let { q ->
+        AlertDialog(onDismissRequest = {}, title = { Text("Jarvis asks") }, text = { Text(q) },
+            confirmButton = { Button(onClick = { Link.answer(true) }) { Text("Yes") } },
+            dismissButton = { OutlinedButton(onClick = { Link.answer(false) }) { Text("Cancel") } })
+    }
+    if (menu) {
+        AlertDialog(onDismissRequest = { menu = false }, title = { Text("Connection") },
+            text = { Text("${Link.status}\n\nUnpair removes this PC from the phone. You will need a new code from the PC's Phone tab.") },
+            confirmButton = { Button(onClick = { menu = false; Link.reconnect() }) { Text("Reconnect") } },
+            dismissButton = { OutlinedButton(onClick = { menu = false; Link.unpair() }) { Text("Unpair") } })
+    }
+}
 
+@Composable
+fun ChatScreen() {
+    var mode by remember { mutableStateOf("command") }
+    var input by remember { mutableStateOf("") }
+    val list = rememberLazyListState()
+    val view = LocalView.current
+    LaunchedEffect(Link.chat.size) { if (Link.chat.isNotEmpty()) list.animateScrollToItem(Link.chat.size - 1) }
+    DisposableEffect(Mic.recording) {  // keep the screen on while the mic is open
+        view.keepScreenOn = Mic.recording
+        onDispose { view.keepScreenOn = false }
+    }
+
+    Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 10.dp), state = list,
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item { Spacer(Modifier.height(6.dp)) }
@@ -150,6 +218,14 @@ fun ChatScreen() {
             item { Spacer(Modifier.height(6.dp)) }
         }
 
+        // where replies play
+        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text("🔊 Replies:", fontSize = 13.sp, color = Color.Gray)
+            listOf("pc" to "PC", "phone" to "Phone", "both" to "Both").forEach { (m, label) ->
+                FilterChip(selected = Link.speakMode == m, onClick = { Link.setSpeak(m) }, label = { Text(label, fontSize = 12.sp) })
+            }
+        }
         // mode chips
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("command" to "🤖 Jarvis", "dictate_bn" to "⌨ Type Bangla", "dictate_en" to "⌨ Type English").forEach { (m, label) ->
@@ -176,17 +252,6 @@ fun ChatScreen() {
         }
     }
 
-    Link.ask?.let { q ->
-        AlertDialog(onDismissRequest = {}, title = { Text("Jarvis asks") }, text = { Text(q) },
-            confirmButton = { Button(onClick = { Link.answer(true) }) { Text("Yes") } },
-            dismissButton = { OutlinedButton(onClick = { Link.answer(false) }) { Text("Cancel") } })
-    }
-    if (menu) {
-        AlertDialog(onDismissRequest = { menu = false }, title = { Text("Connection") },
-            text = { Text("${Link.status}\n\nUnpair removes this PC from the phone. You will need a new code from the PC's Phone tab.") },
-            confirmButton = { Button(onClick = { menu = false; Link.reconnect() }) { Text("Reconnect") } },
-            dismissButton = { OutlinedButton(onClick = { menu = false; Link.unpair() }) { Text("Unpair") } })
-    }
 }
 
 @Composable

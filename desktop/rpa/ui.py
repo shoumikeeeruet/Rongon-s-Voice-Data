@@ -262,6 +262,11 @@ class MainWindow(QMainWindow):
         lay.addLayout(row)
         return w
 
+    def reload_memory(self):
+        self.table.setRowCount(0)
+        for it in self.mem.items:
+            self._add_row(it)
+
     def _add_row(self, it):
         r = self.table.rowCount()
         self.table.insertRow(r)

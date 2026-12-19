@@ -66,6 +66,7 @@ class Controller(QObject):
     close_popup = Signal()
     tray_message = Signal(str)
     models_changed = Signal()
+    memory_changed = Signal()
 
     def __init__(self, settings, memory):
         super().__init__()
@@ -408,6 +409,16 @@ def main():
     win.set_phone_info(phone.pc_name, lan_ips(), phone.code)
     win.new_code_clicked.connect(lambda: win.set_phone_info(phone.pc_name, lan_ips(), phone.new_code()))
     win.forget_phones_clicked.connect(phone.forget_all)
+    ctl.speaker.sinks.append(phone.send_speech)
+    ctl.speaker.play_local = phone.play_on_pc
+    ctl.memory_changed.connect(win.reload_memory)
+
+    def usage_to_phone():
+        if phone.clients and overlay.latest:
+            from .pcactions import system_usage
+            phone.broadcast(dict(type="usage", **{k: (None if v is None else round(v)) for k, v in overlay.latest.items()},
+                                 **system_usage()))
+    overlay.timer.timeout.connect(usage_to_phone)
     if settings.get("phone_enabled"):
         phone.start()
     win.clear_chat.connect(ctl.chat.clear)

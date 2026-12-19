@@ -25,6 +25,7 @@ import java.util.concurrent.TimeUnit
 
 data class ChatItem(val time: String, val who: String, val text: String, val meta: String)
 data class FoundPc(val name: String, val host: String, val port: Int)
+data class MemItem(val name: String, val aliases: String, val type: String, val value: String)
 
 /** Connection to Rongon's Personal Assistant on the PC (same Wi-Fi). */
 object Link {
@@ -38,6 +39,17 @@ object Link {
     var paired by mutableStateOf(false)
     var searching by mutableStateOf(false)
     var error by mutableStateOf<String?>(null)
+    var toast by mutableStateOf<String?>(null)
+    var volume by mutableStateOf(-1)
+    var muted by mutableStateOf(false)
+    var usage by mutableStateOf<Map<String, Int?>>(emptyMap())
+    var screenshot by mutableStateOf<ByteArray?>(null)
+    var waitingShot by mutableStateOf(false)
+    var speakMode by mutableStateOf("pc")      // where Jarvis's replies play: pc / phone / both
+    val memory = mutableStateListOf<MemItem>()
+    var memoryLoaded by mutableStateOf(false)
+    var sending by mutableStateOf<String?>(null) // file being sent
+    private val pending = ArrayList<() -> Unit>() // shares waiting for the connection
 
     private lateinit var prefs: SharedPreferences
     private lateinit var appContext: Context
@@ -56,6 +68,7 @@ object Link {
         appContext = ctx.applicationContext
         prefs = ctx.getSharedPreferences("link", Context.MODE_PRIVATE)
         paired = prefs.getString("token", null) != null
+        speakMode = prefs.getString("speak", "pc") ?: "pc"
         pcName = prefs.getString("pcName", "") ?: ""
     }
 
@@ -190,6 +203,10 @@ object Link {
                 connected = true
                 pcName = j.optString("pc")
                 status = "Connected to $pcName"
+                sendPrefs()
+                val todo = ArrayList(pending)
+                pending.clear()
+                todo.forEach { it() }
             }
             "denied" -> {
                 wantConnected = false
@@ -210,6 +227,33 @@ object Link {
             "state" -> pcState = j.optString("text")
             "ask" -> ask = j.optString("q")
             "asked_done" -> ask = null
+            "speak" -> runCatching {
+                Player.play(android.util.Base64.decode(j.getString("pcm"), android.util.Base64.DEFAULT), j.optInt("rate", 22050))
+            }
+            "volume" -> { volume = j.optInt("value", -1); muted = j.optBoolean("muted") }
+            "image" -> { waitingShot = false; screenshot = android.util.Base64.decode(j.getString("data"), android.util.Base64.DEFAULT) }
+            "clip" -> {
+                val cm = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("PC clipboard", j.optString("text")))
+                toast = if (j.optString("text").isEmpty()) "PC clipboard is empty" else "Copied PC clipboard to phone"
+            }
+            "toast" -> toast = j.optString("text")
+            "usage" -> {
+                val m = HashMap<String, Int?>()
+                for (k in j.keys()) if (k != "type") m[k] = if (j.isNull(k)) null else j.optInt(k)
+                usage = m
+            }
+            "memory" -> {
+                memory.clear()
+                val arr = j.getJSONArray("items")
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    val al = o.optJSONArray("aliases")
+                    val aliases = if (al == null) "" else (0 until al.length()).joinToString(", ") { al.optString(it) }
+                    memory.add(MemItem(o.optString("name"), aliases, o.optString("type", "link"), o.optString("value")))
+                }
+                memoryLoaded = true
+            }
         }
     }
 
@@ -238,6 +282,87 @@ object Link {
 
     fun audioEnd(spoke: Boolean) {
         ws?.send(JSONObject().put("type", if (spoke) "audio_end" else "audio_cancel").toString())
+    }
+
+    private fun send(obj: JSONObject) = ws?.send(obj.toString()) ?: false
+
+    fun setSpeak(mode: String) {
+        speakMode = mode
+        prefs.edit().putString("speak", mode).apply()
+        sendPrefs()
+    }
+
+    private fun sendPrefs() { send(JSONObject().put("type", "prefs").put("speak", speakMode)) }
+
+    fun action(name: String, value: Any? = null) {
+        val o = JSONObject().put("type", "action").put("name", name)
+        if (value != null) o.put("value", value)
+        if (name == "screenshot") waitingShot = true
+        send(o)
+    }
+
+    fun getPcClipboard() { send(JSONObject().put("type", "clip_get")) }
+
+    /** target: "auto" (a link opens in the PC browser) or "clipboard". Waits for the connection if needed. */
+    fun shareText(text: String, target: String = "auto") {
+        val job = { send(JSONObject().put("type", "share_text").put("text", text).put("target", target)); Unit }
+        if (connected) job() else { pending.add(job); toast = "Will send when connected to the PC" }
+    }
+
+    fun sendFile(uri: android.net.Uri) {
+        val job = { startFileSend(uri) }
+        if (connected) job() else { pending.add(job); toast = "Will send when connected to the PC" }
+    }
+
+    private fun startFileSend(uri: android.net.Uri) {
+        Thread {
+            val cr = appContext.contentResolver
+            var name = "file"
+            var size = -1L
+            runCatching {
+                cr.query(uri, null, null, null, null)?.use { c ->
+                    if (c.moveToFirst()) {
+                        val ni = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                        val si = c.getColumnIndex(android.provider.OpenableColumns.SIZE)
+                        if (ni >= 0) name = c.getString(ni) ?: name
+                        if (si >= 0) size = c.getLong(si)
+                    }
+                }
+            }
+            ui { sending = name }
+            val w = ws
+            try {
+                if (w == null) throw IllegalStateException("not connected")
+                w.send(JSONObject().put("type", "file_start").put("name", name).put("size", size).toString())
+                cr.openInputStream(uri)?.use { input ->
+                    val buf = ByteArray(256 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n <= 0) break
+                        while (w.queueSize() > 4L * 1024 * 1024) Thread.sleep(30) // don't flood memory
+                        w.send(buf.toByteString(0, n))
+                    }
+                }
+                w.send(JSONObject().put("type", "file_end").toString())
+            } catch (e: Exception) {
+                runCatching { w?.send(JSONObject().put("type", "file_cancel").toString()) }
+                ui { toast = "File not sent: ${e.message}" }
+            } finally {
+                ui { sending = null }
+            }
+        }.start()
+    }
+
+    fun loadMemory() { memoryLoaded = false; send(JSONObject().put("type", "memory_get")) }
+
+    fun saveMemory() {
+        val arr = org.json.JSONArray()
+        memory.forEach { m ->
+            val al = org.json.JSONArray()
+            m.aliases.split(",").map { it.trim() }.filter { it.isNotEmpty() }.forEach { al.put(it) }
+            arr.put(JSONObject().put("name", m.name).put("aliases", al).put("type", m.type).put("value", m.value))
+        }
+        send(JSONObject().put("type", "memory_save").put("items", arr))
     }
 
     fun answer(ok: Boolean) {

@@ -20,6 +20,8 @@ class Speaker:
         self.voices = {}
         self.q = queue.Queue()
         self.enabled = True
+        self.sinks = []                 # fn(pcm_int16_bytes, rate, text): e.g. send to the phone
+        self.play_local = lambda: True  # False when the phone wants replies only on the phone
         threading.Thread(target=self._loop, daemon=True).start()
 
     def load(self):
@@ -69,8 +71,14 @@ class Speaker:
         buf.seek(0)
         with wave.open(buf, "rb") as wf:
             rate = wf.getframerate()
-            audio = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-        play(audio, rate)
+            raw = wf.readframes(wf.getnframes())
+        for fn in list(self.sinks):
+            try:
+                fn(raw, rate, text)
+            except Exception:
+                log.debug("sink failed", exc_info=True)
+        if self.play_local():
+            play(np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768, rate)
 
     @staticmethod
     def _sapi(text):

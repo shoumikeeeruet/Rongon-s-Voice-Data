@@ -35,7 +35,7 @@ jobs:
 
       - name: Import check
         working-directory: desktop
-        run: python -c "import rpa.config, rpa.chat, rpa.remote, websockets, rpa.commands, rpa.memory, rpa.llm, rpa.stt, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, openvino_genai, faster_whisper, piper_tts; print('imports ok')"
+        run: python -c "import rpa.config, rpa.chat, rpa.remote, rpa.pcactions, websockets, rpa.commands, rpa.memory, rpa.llm, rpa.stt, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, openvino_genai, faster_whisper, piper_tts; print('imports ok')"
 
       - name: PyInstaller
         working-directory: desktop

@@ -1,8 +1,15 @@
 APP_NAME = "Rongon's Personal Assistant"
 APP_ID = "RongonsPersonalAssistant"
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 
 WHATS_NEW = {
+    "1.1.3": [
+        "Phone: Jarvis's replies can play on the phone speaker (PC / Phone / Both)",
+        "Phone: lock, sleep, shut down (with cancel), volume slider, play/pause, PC screenshot",
+        "Phone: share links, text and files to the PC; clipboard both ways (files go to Downloads\\Rongon's Remote)",
+        "Phone: live CPU / GPU / NPU / RAM use",
+        "Phone: edit Memory from the phone",
+    ],
     "1.1.2": [
         "Phone tab: pair the 'Rongon's Remote' phone app with a 6-digit code",
         "Talk to Jarvis from your phone's mic (voice goes only to Jarvis, not to Windows)",
