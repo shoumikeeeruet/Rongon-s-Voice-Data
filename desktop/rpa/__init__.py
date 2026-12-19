@@ -1,8 +1,18 @@
 APP_NAME = "Rongon's Personal Assistant"
 APP_ID = "RongonsPersonalAssistant"
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 
 WHATS_NEW = {
+    "1.5.0": [
+        "Jervis: the new screen agent (ideas from the open-source Mikuda project, MIT)",
+        "Jervis pauses the moment you touch the mouse or keyboard; Esc twice stops it",
+        "Jervis's risky steps (send, delete, install, pay) need a real click on Yes on the PC",
+        "Website-only tasks run in Jervis's own background Chrome window: your mouse and keyboard stay free",
+        "Clicks use positions as fractions of the screen, so they land right on any screen size",
+        "Say 'stop' to stop Jervis or Jarvis talking; 'Jarvis, …' during a task changes the task",
+        "Follow-ups: talk again within 8 s after Jarvis answers, no 'Jarvis' needed",
+        "Update the Chrome extension: chrome://extensions → Jarvis Bridge → reload (↻)",
+    ],
     "1.4.0": [
         "Always listening: turn on 👂 in the phone app, then just say \"Jarvis …\" (the phone mic stays on, also with the screen off)",
         "\"Jarvis\" is checked offline on the PC (small model, downloaded once); nothing goes to Gemini before you say it",

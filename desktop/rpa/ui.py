@@ -361,6 +361,10 @@ class MainWindow(QMainWindow):
             f.addRow(label, sp)
 
         text("user_title", "What Jarvis calls you")
+        jb = QCheckBox("Jervis does website-only tasks in its own background Chrome window (needs the extension)")
+        jb.setChecked(bool(self.s.get("jervis_background")))
+        jb.toggled.connect(lambda v: self._set("jervis_background", v))
+        f.addRow("Jervis", jb)
         combo("response_mode", ["both", "popup", "voice"], "Jarvis replies (pop-up / voice / both)")
         combo("jarvis_style", ["apni", "tumi", "tui"], "Jarvis talks to you with")
         combo("reply_language", ["bn", "en"], "Reply language")

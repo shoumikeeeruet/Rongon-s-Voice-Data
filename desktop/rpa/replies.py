@@ -18,6 +18,8 @@ BN.update({
     "s_thinking": {"apni": "একটু অপেক্ষা করুন…", "tumi": "একটু অপেক্ষা করো…", "tui": "একটু দাঁড়া…"},
     "s_working": {k: "করছি…" for k in ("apni", "tumi", "tui")},
     "s_done": {k: "হয়ে গেছে ✓" for k in ("apni", "tumi", "tui")},
+    "s_paused": {k: "থেমে আছি — তুমি মাউস/কিবোর্ড ধরেছ" for k in ("apni", "tumi", "tui")},
+    "s_stopped": {k: "থামিয়ে দিয়েছি ⏹" for k in ("apni", "tumi", "tui")},
 })
 EN = {
     "hello": {"apni": "Hello {t}, I am ready.", "tumi": "Hello {t}, I'm ready.", "tui": "Hey {t}, ready!"},
@@ -47,4 +49,6 @@ EN.update({
     "s_thinking": {k: "One moment…" for k in ("apni", "tumi", "tui")},
     "s_working": {k: "On it…" for k in ("apni", "tumi", "tui")},
     "s_done": {k: "Done ✓" for k in ("apni", "tumi", "tui")},
+    "s_paused": {k: "Paused — you used the mouse/keyboard" for k in ("apni", "tumi", "tui")},
+    "s_stopped": {k: "Stopped ⏹" for k in ("apni", "tumi", "tui")},
 })

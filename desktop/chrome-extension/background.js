@@ -184,6 +184,57 @@ function pageType(id, text, submit) {
 
 function pageScroll(dy) { window.scrollBy({ top: dy, behavior: "instant" }); return window.scrollY; }
 
+// ---------------- Jervis background window: its own Chrome window, driven through Chrome's debugger,
+// so the user's mouse, keyboard and other tabs are never touched.
+let bg = { windowId: null, tabId: null, attached: false };
+chrome.debugger.onDetach.addListener((src) => { if (src.tabId === bg.tabId) bg.attached = false; });
+chrome.windows.onRemoved.addListener((id) => { if (id === bg.windowId) bg = { windowId: null, tabId: null, attached: false }; });
+const cdp = (method, params = {}) => chrome.debugger.sendCommand({ tabId: bg.tabId }, method, params);
+
+async function bgEnsure(url) {
+  if (bg.tabId) { try { await chrome.tabs.get(bg.tabId); } catch (e) { bg = { windowId: null, tabId: null, attached: false }; } }
+  if (!bg.tabId) {
+    const cur = await chrome.windows.getLastFocused().catch(() => null);
+    const w = await chrome.windows.create({ url: url || "about:blank", focused: false, width: 1280, height: 860, left: 30, top: 30 });
+    bg.windowId = w.id; bg.tabId = w.tabs[0].id;
+    if (cur) chrome.windows.update(cur.id, { focused: true }).catch(() => {});
+  } else if (url) {
+    await chrome.tabs.update(bg.tabId, { url });
+  }
+  if (!bg.attached) { await chrome.debugger.attach({ tabId: bg.tabId }, "1.3"); bg.attached = true; }
+  await cdp("Emulation.setFocusEmulationEnabled", { enabled: true }).catch(() => {});
+  await cdp("Page.setWebLifecycleState", { state: "active" }).catch(() => {});
+  if (url) { await waitLoad(bg.tabId); await sleep(500); }
+}
+
+async function viewport() {
+  const r = await cdp("Runtime.evaluate", { expression: "[innerWidth, innerHeight]", returnByValue: true });
+  return r.result.value;
+}
+
+const KEYS = { enter: ["Enter", 13], tab: ["Tab", 9], esc: ["Escape", 27], escape: ["Escape", 27], backspace: ["Backspace", 8],
+  delete: ["Delete", 46], up: ["ArrowUp", 38], down: ["ArrowDown", 40], left: ["ArrowLeft", 37], right: ["ArrowRight", 39],
+  home: ["Home", 36], end: ["End", 35], pageup: ["PageUp", 33], pagedown: ["PageDown", 34], space: [" ", 32] };
+
+async function bgKey(combo) {
+  const parts = combo.toLowerCase().split("+").map((x) => x.trim());
+  let mods = 0;
+  for (const p of parts) { if (p === "alt") mods |= 1; if (p === "ctrl" || p === "control") mods |= 2; if (p === "shift") mods |= 8; }
+  const k = parts[parts.length - 1];
+  const [key, code] = KEYS[k] || [k.length === 1 ? k : k, k.length === 1 ? k.toUpperCase().charCodeAt(0) : 0];
+  const base = { modifiers: mods, key, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code };
+  await cdp("Input.dispatchKeyEvent", { type: "keyDown", ...base, text: key === "Enter" ? "\r" : (key.length === 1 && !mods ? key : undefined) });
+  await cdp("Input.dispatchKeyEvent", { type: "keyUp", ...base });
+}
+
+async function bgClickXY(nx, ny) {
+  const [w, h] = await viewport();
+  const x = Math.round(nx * w), y = Math.round(ny * h);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+  await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
+  await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
+}
+
 // ---------------- requests from the app
 async function handle(method, p) {
   switch (method) {
@@ -242,6 +293,43 @@ async function handle(method, p) {
     case "page_type": { const t = await activeTab(); return run(t.id, pageType, [p.id, p.text, !!p.submit]); }
     case "page_scroll": { const t = await activeTab(); return run(t.id, pageScroll, [p.dy || 600]); }
     case "page_back": { const t = await activeTab(); await chrome.tabs.goBack(t.id); return "ok"; }
+    // ----- Jervis background window
+    case "bg_open": { await bgEnsure(p.url); return "ok"; }
+    case "bg_see": {
+      await bgEnsure();
+      const shot = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 60 });
+      const page = await run(bg.tabId, pageElements).catch(() => ({ elements: [] }));
+      const t = await chrome.tabs.get(bg.tabId);
+      return { image: shot.data, url: t.url, title: t.title, elements: (page && page.elements) || [] };
+    }
+    case "bg_click": {
+      await bgEnsure();
+      if (p.id) { const r = await run(bg.tabId, pageClick, [p.id]); await sleep(700); return r; }
+      await bgClickXY(p.x, p.y); await sleep(700); return "clicked";
+    }
+    case "bg_type": {
+      await bgEnsure();
+      if (p.id) { const r = await run(bg.tabId, pageType, [p.id, p.text, !!p.submit]); await sleep(400); return r; }
+      await cdp("Input.insertText", { text: p.text });
+      if (p.submit) await bgKey("enter");
+      return "typed";
+    }
+    case "bg_key": { await bgEnsure(); await bgKey(p.keys || "enter"); await sleep(400); return "pressed"; }
+    case "bg_scroll": {
+      await bgEnsure();
+      const [w, h] = await viewport();
+      await cdp("Input.dispatchMouseEvent", { type: "mouseWheel", x: Math.round(w / 2), y: Math.round(h / 2), deltaX: 0, deltaY: -(p.dy || -3) * 120 });
+      await sleep(400); return "scrolled";
+    }
+    case "bg_back": { await bgEnsure(); await chrome.tabs.goBack(bg.tabId).catch(() => {}); await waitLoad(bg.tabId); return "ok"; }
+    case "bg_show": { if (bg.windowId) await chrome.windows.update(bg.windowId, { focused: true }); return "ok"; }
+    case "bg_end": {
+      if (bg.attached) await chrome.debugger.detach({ tabId: bg.tabId }).catch(() => {});
+      if (bg.windowId && p.close) await chrome.windows.remove(bg.windowId).catch(() => {});
+      bg.attached = false;
+      if (p.close) bg = { windowId: null, tabId: null, attached: false };
+      return "ok";
+    }
     default: throw new Error("unknown method " + method);
   }
 }

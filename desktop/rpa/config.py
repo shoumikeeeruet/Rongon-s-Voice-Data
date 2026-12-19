@@ -51,6 +51,7 @@ DEFAULTS = {
     "gemini_extra_rules": "",
     "gemini_agent_model": "",        # empty = best Flash model found by Test
     "agent_step_limit": 15,
+    "jervis_background": True,        # website-only tasks run in Jervis's own Chrome window
     "wake_enabled": True,
     "response_mode": "both",          # popup | voice | both             # listen for "Jarvis" when the phone streams its mic
     "hotkey_stop": "ctrl+alt+x",

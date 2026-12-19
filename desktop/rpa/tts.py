@@ -51,6 +51,21 @@ class Speaker:
         if wait:
             done.wait(30)
 
+    def stop(self):
+        """Stop talking now and drop anything waiting to be said."""
+        try:
+            while True:
+                _, d = self.q.get_nowait()
+                d.set()
+        except Exception:
+            pass
+        try:
+            import sounddevice as sd
+            sd.stop()
+        except Exception:
+            pass
+        self.quiet_until = 0.0
+
     def _loop(self):
         while True:
             text, done = self.q.get()

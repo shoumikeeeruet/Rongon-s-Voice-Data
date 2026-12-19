@@ -17,7 +17,7 @@ log = logging.getLogger("commands")
 
 KNOWN = {"OPEN_APP", "NEW_TAB", "CLOSE_TAB", "SEARCH", "ASK_AI", "WHATSAPP_SEND", "OPEN_MEMORY", "TYPE_MEMORY",
          "OPEN_FOLDER", "COPY_FILE", "MOVE_FILE", "MEDIA", "VOLUME", "DICTATE", "SCREENSHOT", "TYPE_TEXT", "SAY", "NONE",
-         "OPEN_URL", "PLAY_SONG", "SCREEN_TASK", "RUN_PS"}
+         "OPEN_URL", "PLAY_SONG", "SCREEN_TASK", "WEB_TASK", "RUN_PS"}
 
 SITES = {
     "youtube": "https://www.youtube.com", "facebook": "https://www.facebook.com", "gmail": "https://mail.google.com",
@@ -173,6 +173,13 @@ class Executor:
         if self.agent is None:
             return self.notify("Screen mode not available")
         self.agent.run(" ".join(task))
+
+    def do_web_task(self, task, url=None, *rest):
+        """Websites only: Jervis works in its own background Chrome window (your mouse stays free)."""
+        if self.agent is None:
+            return self.notify("Jervis not available")
+        bg = bool(self.s.get("jervis_background"))
+        self.agent.run(task, web=bg, start_url=url if url and url.startswith("http") else None)
 
     def do_run_ps(self, *command):
         from . import powershell

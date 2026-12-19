@@ -19,8 +19,9 @@ log = logging.getLogger("wake")
 MODEL_NAME = "vosk-model-small-en-us-0.15"
 MODEL_URL = f"https://alphacephei.com/vosk/models/{MODEL_NAME}.zip"
 VOSK_DIR = MODELS_DIR / "vosk"
-GRAMMAR = json.dumps(["jarvis", "hey jarvis", "ok jarvis", "jervis", "[unk]"])
+GRAMMAR = json.dumps(["jarvis", "hey jarvis", "ok jarvis", "jervis", "stop", "[unk]"])
 WAKE_WORDS = ("jarvis", "jervis")
+STOP_WORDS = ("stop",)
 RATE = 16000
 
 
@@ -56,10 +57,14 @@ class WakeListener:
     """feed() int16 PCM bytes (16 kHz mono). Calls on_wake() when 'Jarvis' is heard and
     on_command(float32 audio) when the command after it is finished."""
 
-    def __init__(self, on_wake, on_command, is_quiet_time, can_listen):
+    def __init__(self, on_wake, on_command, is_quiet_time, can_listen, on_stop=None, is_active=None):
         self.on_wake, self.on_command = on_wake, on_command
         self.is_quiet_time = is_quiet_time   # True while Jarvis itself is speaking (don't hear ourselves)
         self.can_listen = can_listen         # False while a task is running
+        self.on_stop = on_stop               # "stop" heard while Jarvis talks or Jervis works
+        self.is_active = is_active or (lambda: False)
+        self.follow_until = 0.0              # follow-up window: speak again without "Jarvis"
+        self._follow_speech = 0
         self.rec = None
         self.ready = False
         self.status = "Wake word model not loaded"
@@ -94,6 +99,11 @@ class WakeListener:
         self.q.append(pcm_bytes)
         self.ev.set()
 
+    def follow_up(self, seconds=8.0):
+        """After Jarvis answers, the next sentence within `seconds` needs no wake word."""
+        self.follow_until = time.time() + seconds
+        self._follow_speech = 0
+
     def manual_wake(self):
         """Mic button pressed while streaming: start recording a command now."""
         self._start_capture(include_ring=False)
@@ -118,6 +128,16 @@ class WakeListener:
                     self._process(chunk)
                 except Exception:
                     log.debug("wake process error", exc_info=True)
+
+    def _heard(self, chunk, words):
+        if self.rec.AcceptWaveform(chunk):
+            text = json.loads(self.rec.Result()).get("text", "")
+        else:
+            text = json.loads(self.rec.PartialResult()).get("partial", "")
+        if any(x in text.split() for x in words):
+            self.rec.Reset()
+            return True
+        return False
 
     def _process(self, chunk):
         a = np.frombuffer(chunk, dtype=np.int16)
@@ -147,13 +167,37 @@ class WakeListener:
         # idle: track noise, look for the wake word
         self.noise = 0.95 * self.noise + 0.05 * min(rms, 3000)
         self.ring.append(chunk)
-        if not self.ready or self.is_quiet_time() or not self.can_listen():
+        if not self.ready:
             return
+        if self.is_quiet_time():  # Jarvis is talking: only listen for "stop"
+            if self.on_stop is not None and self._heard(chunk, STOP_WORDS):
+                self.on_stop()
+            return
+        if not self.can_listen():
+            return
+        # follow-up: speech soon after Jarvis answered, no wake word needed
+        if self.follow_until and time.time() < self.follow_until:
+            if rms > max(self.noise * 3, 400):
+                self._follow_speech += 1
+                if self._follow_speech >= 2:
+                    self.follow_until = 0
+                    log.info("follow-up speech")
+                    self._start_capture(include_ring=True)
+                    return
+            else:
+                self._follow_speech = 0
+        elif self.follow_until:
+            self.follow_until = 0
         heard = ""
         if self.rec.AcceptWaveform(chunk):
             heard = json.loads(self.rec.Result()).get("text", "")
         else:
             heard = json.loads(self.rec.PartialResult()).get("partial", "")
+        if self.is_active() and self.on_stop is not None and any(s in heard.split() for s in STOP_WORDS):
+            log.info("stop heard")
+            self.rec.Reset()
+            self.on_stop()
+            return
         if any(w in heard for w in WAKE_WORDS):
             log.info("wake word heard (%r)", heard)
             self.rec.Reset()

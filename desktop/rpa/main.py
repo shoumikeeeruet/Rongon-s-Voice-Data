@@ -95,12 +95,14 @@ class Controller(QObject):
         self.ex = Executor(settings, memory, self.say, self.confirm, self.notify, self.start_dictation,
                            self.stop_dictation)
         from .agent import ScreenAgent
-        self.agent = ScreenAgent(self.gem, self.ex, self.browser, settings, self.say, self.confirm, self.chat, self.state)
+        self.agent = ScreenAgent(self.gem, self.ex, self.browser, settings, self.say, self.confirm, self.chat, self.state,
+                                 status=self.status)
         self.ex.browser, self.ex.agent = self.browser, self.agent
         from .wake import WakeListener
         self.wake = WakeListener(self._on_wake, self._on_wake_command,
                                  is_quiet_time=lambda: time.time() < self.speaker.quiet_until,
-                                 can_listen=lambda: True)
+                                 can_listen=lambda: True, on_stop=self.stop_task,
+                                 is_active=lambda: self.agent.running or time.time() < self.speaker.quiet_until)
         self.wake_streams = set()
 
     # ---------------- helpers
@@ -191,7 +193,9 @@ class Controller(QObject):
             self.state.emit("Ready")
 
     def _talk(self, typed=None, audio=None, via=None):
-        if not self.busy.acquire(blocking=False):
+        wake_path = (via or "").startswith("Jarvis")
+        got = self.busy.acquire(timeout=4) if wake_path else self.busy.acquire(blocking=False)
+        if not got:
             if typed:
                 self.chat.add("action", "Jarvis is busy, try again in a moment")
             return
@@ -289,10 +293,15 @@ class Controller(QObject):
             self.wake_changed.emit()
 
     def _on_wake(self):
-        if self.agent.running:  # "Jarvis" while a screen task runs = stop it
+        if self.agent.running:  # "Jarvis, …" while Jervis works = stop it and take the new request
             self.stop_task()
-            return False
-        if self.busy.locked() or self.dictating.is_set():
+            for _ in range(30):
+                if not self.busy.locked():
+                    break
+                time.sleep(0.1)
+        if time.time() < self.speaker.quiet_until:  # "Jarvis" while talking = be quiet and listen
+            self.speaker.stop()
+        if self.dictating.is_set():
             return False
         self.state.emit("🎙 Listening (Jarvis)…")
         self.status("s_listening")
@@ -304,11 +313,20 @@ class Controller(QObject):
 
     def _on_wake_command(self, audio):
         self._talk(audio=audio, via="Jarvis (phone mic)")
+        if self.wake_streams and not self.agent.running:
+            # follow-up: speak again within 8 s (after Jarvis stops talking) without saying "Jarvis"
+            def later():
+                while time.time() < self.speaker.quiet_until:
+                    time.sleep(0.1)
+                self.wake.follow_up(8.0)
+            threading.Thread(target=later, daemon=True).start()
 
     def stop_task(self):
+        was = self.agent.running
         self.agent.stop()
-        self.speaker.stop() if hasattr(self.speaker, "stop") else None
-        self.chat.add("action", "⏹ Stop requested")
+        self.speaker.stop()
+        if was:
+            self.chat.add("action", "⏹ Stop requested")
 
     # ---------------- chats
     def new_chat(self):
@@ -325,13 +343,14 @@ class Controller(QObject):
         self.chat_switched.emit()
 
     # ---------------- confirmation (popup + optional voice)
-    def confirm(self, question):
+    def confirm(self, question, click_only=False):
+        """Ask yes/no. click_only (Jervis's risky steps): only a real click on Yes on this PC counts."""
         self._answer, self._answer_event = None, threading.Event()
-        self.ask.emit(question)
-        if self.phone:
+        self.ask.emit(question + ("\n(Click Yes on this PC to allow)" if click_only else ""))
+        if self.phone and not click_only:
             self.phone.broadcast({"type": "ask", "q": question})
         self.say("confirm", q=question)
-        if self.s.get("voice_confirm"):
+        if self.s.get("voice_confirm") and not click_only:
             threading.Thread(target=self._voice_answer, args=(self._answer_event,), daemon=True).start()
         self._answer_event.wait(int(self.s.get("confirm_timeout")) + 1)
         self.close_popup.emit()

@@ -53,7 +53,8 @@ DICTATE <bn|en|stop>                start typing by voice (bn = "type koro", en 
 TYPE_TEXT "<text>"                  type this exact text where the cursor is
 SCREENSHOT
 RUN_PS "<PowerShell command>"       system info or changes (battery, IP, disk space, running apps, kill a stuck app, find files, Wi-Fi, brightness...). You will get the output back and must then answer with SAY.
-SCREEN_TASK "<full task in clear English>"   anything else that needs clicking/typing inside apps or websites (e.g. make a table in Word, change a setting, fill a form, reply in an app, use MATLAB/Simulink). Include every detail the user said.
+WEB_TASK "<full task in clear English>" "<start https:// url, if known>"   a job done ONLY on websites (search and compare, fill a web form, find info on a site, shop-cart research...). Jervis does it in its own background Chrome window while the user keeps working.
+SCREEN_TASK "<full task in clear English>"   anything that needs clicking/typing in desktop apps (e.g. make a table in Word, change a Windows setting, reply in an app, use MATLAB/Simulink), or mixes apps and websites. Include every detail the user said.
 SAY "<short spoken answer>"         for questions, small talk, or when you need to tell something. Keep it to 1-2 short sentences.
 NONE                                nothing to do (noise, unclear, or not meant for you)
 
