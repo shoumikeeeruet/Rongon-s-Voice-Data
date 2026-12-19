@@ -302,6 +302,8 @@ object Link {
         send(o)
     }
 
+    fun stopTask() { send(JSONObject().put("type", "stop")) }
+
     fun getPcClipboard() { send(JSONObject().put("type", "clip_get")) }
 
     /** target: "auto" (a link opens in the PC browser) or "clipboard". Waits for the connection if needed. */

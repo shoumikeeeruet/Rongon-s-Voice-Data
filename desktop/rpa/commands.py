@@ -16,7 +16,8 @@ from .memory import norm
 log = logging.getLogger("commands")
 
 KNOWN = {"OPEN_APP", "NEW_TAB", "CLOSE_TAB", "SEARCH", "ASK_AI", "WHATSAPP_SEND", "OPEN_MEMORY", "TYPE_MEMORY",
-         "OPEN_FOLDER", "COPY_FILE", "MOVE_FILE", "MEDIA", "VOLUME", "DICTATE", "SCREENSHOT", "TYPE_TEXT", "SAY", "NONE"}
+         "OPEN_FOLDER", "COPY_FILE", "MOVE_FILE", "MEDIA", "VOLUME", "DICTATE", "SCREENSHOT", "TYPE_TEXT", "SAY", "NONE",
+         "OPEN_URL", "PLAY_SONG", "SCREEN_TASK", "RUN_PS"}
 
 SITES = {
     "youtube": "https://www.youtube.com", "facebook": "https://www.facebook.com", "gmail": "https://mail.google.com",
@@ -93,6 +94,19 @@ class Executor:
     def __init__(self, settings, memory, say, confirm, notify, start_dictation, stop_dictation):
         self.s, self.mem, self.say, self.confirm, self.notify = settings, memory, say, confirm, notify
         self.start_dictation, self.stop_dictation = start_dictation, stop_dictation
+        self.browser = None   # BrowserBridge (Chrome extension)
+        self.agent = None     # ScreenAgent
+        self.results = []     # outputs to send back to Gemini (RUN_PS)
+
+    def _ext(self, method, timeout=30, **params):
+        """Call the Chrome extension; returns None if it isn't connected or fails."""
+        if self.browser is None or not self.browser.connected:
+            return None
+        try:
+            return self.browser.call(method, timeout=timeout, **params)
+        except Exception as e:
+            log.warning("extension %s failed: %s", method, e)
+            return None
 
     # ------------------------------------------------------------ run
     def run(self, cmd, args):
@@ -126,11 +140,48 @@ class Executor:
     def do_new_tab(self, site=None):
         if site == "claude" and self.s.get("claude_opens") == "app":
             return self.do_open_app("claude")
-        webbrowser.open_new_tab(SITES.get(site, "https://www.google.com") if site else "https://www.google.com")
+        url = SITES.get(site, site if site and site.startswith("http") else "https://www.google.com") if site \
+            else "https://www.google.com"
+        if self._ext("open_tab", url=url, active=False) is None:  # background tab: you stay where you are
+            webbrowser.open_new_tab(url)
+
+    def do_open_url(self, url):
+        if not url.startswith(("http://", "https://")):
+            url = "https://" + url
+        if self._ext("open_tab", url=url, active=True) is None:
+            webbrowser.open_new_tab(url)
 
     def do_close_tab(self):
-        import keyboard
-        keyboard.send("ctrl+w")
+        if self._ext("close_tab") is None:
+            import keyboard
+            keyboard.send("ctrl+w")
+
+    def do_play_song(self, *query):
+        q = " ".join(query).strip()
+        r = self._ext("youtube_play", timeout=40, query=q)
+        if r and r.get("played"):
+            self.notify(f"Playing: {r.get('title') or q}")
+            return
+        if self.agent is not None:  # no extension: let screen mode click the first video
+            webbrowser.open_new_tab(f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q)}")
+            time.sleep(4)
+            self.agent.run(f"On the open YouTube results page, click the first real video (not an ad or Short) for '{q}' so it plays.")
+        else:
+            webbrowser.open_new_tab(f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q)}")
+
+    def do_screen_task(self, *task):
+        if self.agent is None:
+            return self.notify("Screen mode not available")
+        self.agent.run(" ".join(task))
+
+    def do_run_ps(self, *command):
+        from . import powershell
+        cmd = " ".join(command)
+        if not powershell.is_safe(cmd) and not self.confirm(f"Run this PowerShell command: {cmd}"):
+            self.results.append(f"RUN_PS cancelled by user: {cmd}")
+            return
+        ok, out = powershell.run(cmd)
+        self.results.append(f"RUN_PS {cmd}\n{out}")
 
     def do_search(self, engine, query):
         q = urllib.parse.quote_plus(query)
@@ -139,6 +190,11 @@ class Executor:
         webbrowser.open_new_tab(url)
 
     def do_ask_ai(self, ai, question):
+        r = self._ext("ask_ai", timeout=45, site=ai, text=question)
+        if r is not None:
+            if not r.get("sent"):
+                self.notify(f"{ai}: {r.get('reason') or 'could not send'}")
+            return
         q = urllib.parse.quote(question)
         if ai == "chatgpt":
             return webbrowser.open_new_tab(f"https://chatgpt.com/?q={q}")
@@ -224,6 +280,9 @@ class Executor:
 
     # ------------------------------------------------------------ media, volume, misc
     def do_media(self, action):
+        r = self._ext("media", action=action)
+        if r not in (None, "no_tab", "no_video"):
+            return
         import keyboard
         keyboard.send({"play": "play/pause media", "pause": "play/pause media", "next": "next track",
                        "previous": "previous track"}.get(action, "play/pause media"))

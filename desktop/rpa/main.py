@@ -1,4 +1,4 @@
-"""Rongon's Personal Assistant: tray app, hotkeys and the voice pipeline (mic -> Whisper -> command LLM -> actions)."""
+"""Rongon's Personal Assistant: tray app, hotkeys and the voice pipeline (mic -> Gemini chat -> commands / screen mode)."""
 import logging
 import os
 import sys
@@ -88,8 +88,13 @@ class Controller(QObject):
         self.dictating = threading.Event()
         self._answer = None
         self._answer_event = threading.Event()
+        from .browser import BrowserBridge
+        self.browser = BrowserBridge()
         self.ex = Executor(settings, memory, self.say, self.confirm, self.notify, self.start_dictation,
                            self.stop_dictation)
+        from .agent import ScreenAgent
+        self.agent = ScreenAgent(self.gem, self.ex, self.browser, settings, self.say, self.confirm, self.chat, self.state)
+        self.ex.browser, self.ex.agent = self.browser, self.agent
 
     # ---------------- helpers
     def say(self, key_or_text, wait=False, **kw):
@@ -206,18 +211,34 @@ class Controller(QObject):
             if not self.dictating.is_set():
                 self.state.emit("Ready")
 
-    def _run_commands(self, lines, ms):
+    def _run_commands(self, lines, ms, rounds=0):
         cmds = parse("\n".join(lines))
         shown = " | ".join(c + (" " + " ".join(f'"{a}"' for a in args) if args else "") for c, args in cmds)
         if not any(c == "SAY" for c, _ in cmds) or len(cmds) > 1:
             self.chat.add("action", f"Commands: {shown or 'none'}" + (f"  ({ms} ms)" if ms else ""))
         if not cmds or all(c == "NONE" for c, _ in cmds):
             return self.say("not_understood")
+        self.ex.results = []
         for cmd, args in cmds:
             if cmd == "NONE":
                 continue
+            if self.agent.stop_flag.is_set() and cmd == "SCREEN_TASK":
+                break
             self.ex.run(cmd, args)
             time.sleep(0.4)  # let the previous window/tab open first
+        if self.ex.results and rounds < 2:  # e.g. PowerShell output: let Gemini answer it
+            out = "\n\n".join(self.ex.results)
+            self.chat.add("action", "Result: " + out[:400])
+            try:
+                _, more, ms2 = self.gem.command(text="[RESULT]\n" + out[:3500])
+                self._run_commands(more, ms2, rounds + 1)
+            except GeminiError as e:
+                self.notify(str(e))
+
+    def stop_task(self):
+        self.agent.stop()
+        self.speaker.stop() if hasattr(self.speaker, "stop") else None
+        self.chat.add("action", "⏹ Stop requested")
 
     # ---------------- chats
     def new_chat(self):
@@ -361,6 +382,7 @@ def main():
     menu = QMenu()
     for label, fn in ((f"Talk ({settings.get('hotkey_command')})", ctl.on_talk),
                       (f"Dictate ({settings.get('hotkey_dictate')})", ctl.on_dictate),
+                      (f"Stop task ({settings.get('hotkey_stop')})", ctl.stop_task),
                       ("Open window", lambda: (win.show(), win.raise_(), win.activateWindow())),
                       ("Quit", app.quit)):
         a = QAction(label, menu)
@@ -451,6 +473,8 @@ def main():
     overlay.timer.timeout.connect(usage_to_phone)
     if settings.get("phone_enabled"):
         phone.start()
+    ctl.browser.listeners.append(win.ext_status.emit)
+    ctl.browser.start()
     win.clear_chat.connect(ctl.chat.clear)
     ctl.ask.connect(show_popup)
     ctl.close_popup.connect(close_popups)
@@ -466,6 +490,7 @@ def main():
         import keyboard
         keyboard.add_hotkey(settings.get("hotkey_command"), ctl.on_talk)
         keyboard.add_hotkey(settings.get("hotkey_dictate"), ctl.on_dictate)
+        keyboard.add_hotkey(settings.get("hotkey_stop"), ctl.stop_task)
     except Exception as e:
         ctl.note(f"Hotkeys not available: {e}")
 

@@ -79,6 +79,7 @@ class MainWindow(QMainWindow):
     gemini_test = Signal()
     gemini_models = Signal(list)
     gemini_result = Signal(str)
+    ext_status = Signal(bool)
     new_code_clicked = Signal()
     forget_phones_clicked = Signal()
 
@@ -206,10 +207,39 @@ class MainWindow(QMainWindow):
                                        QMessageBox.information(self, APP_NAME, "Rules saved.")))
         lay.addWidget(self.rules_edit)
         lay.addWidget(rsave)
+
+        lay.addWidget(QLabel("<h3>Chrome extension (Jarvis Bridge)</h3>"
+                             "Lets Jarvis play YouTube songs, type into Gemini/ChatGPT/Claude/DeepSeek and press Send, "
+                             "open background tabs and click on web pages exactly.<br>"
+                             "<b>Install once:</b> 1) click <i>Open extension folder</i>  2) in Chrome open "
+                             "<b>chrome://extensions</b>  3) turn on <b>Developer mode</b> (top right)  4) click "
+                             "<b>Load unpacked</b> and choose that folder."))
+        erow = QHBoxLayout()
+        self.ext_label = QLabel("⚪ Chrome extension not connected")
+        self.ext_label.setStyleSheet("font-weight:bold")
+        ob = QPushButton("Open extension folder")
+        ob.clicked.connect(self._open_ext_folder)
+        erow.addWidget(self.ext_label, 1)
+        erow.addWidget(ob)
+        lay.addLayout(erow)
+        self.ext_status.connect(lambda ok: self.ext_label.setText(
+            "🟢 Chrome extension connected" if ok else "⚪ Chrome extension not connected"))
         lay.addStretch()
         self.gemini_result.connect(self.gemini_result_label.setText)
         self.gemini_models.connect(self._fill_models)
         return w
+
+    def _open_ext_folder(self):
+        import os
+        import sys
+        from pathlib import Path
+        base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+        for p in (Path(sys.executable).parent / "chrome-extension", base / "chrome-extension",
+                  Path(__file__).resolve().parent.parent / "chrome-extension"):
+            if p.exists():
+                os.startfile(str(p))  # noqa
+                return
+        QMessageBox.warning(self, APP_NAME, "Extension folder not found. Reinstall the app.")
 
     def _save_key(self):
         k = self.key_edit.text().strip()

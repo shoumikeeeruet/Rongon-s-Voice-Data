@@ -280,6 +280,8 @@ class PhoneLink:
                     self.ctl.state.emit("Ready")
                 elif t == "answer":
                     self.ctl.answer(bool(m.get("ok")))
+                elif t == "stop":
+                    self.ctl.stop_task()
                 elif t == "ping":
                     await ws.send(json.dumps({"type": "pong"}))
         except Exception as e:

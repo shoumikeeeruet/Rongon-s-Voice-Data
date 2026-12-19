@@ -168,6 +168,8 @@ fun HomeScreen() {
                 Text("Jarvis · ${Link.pcName.ifEmpty { "PC" }}", fontWeight = FontWeight.Bold)
                 Text(if (Link.connected) Link.pcState else Link.status, fontSize = 12.sp, color = Color.Gray, maxLines = 1)
             }
+            if (Link.connected && (Link.pcState.contains("Screen") || Link.pcState.contains("Thinking")))
+                TextButton(onClick = { Link.stopTask() }) { Text("■ Stop", color = Color(0xFFC62828)) }
             TextButton(onClick = { menu = true }) { Text("⋮", fontSize = 22.sp) }
         }
         Link.error?.let { Text(it, color = Color(0xFFC62828), modifier = Modifier.padding(8.dp)) }

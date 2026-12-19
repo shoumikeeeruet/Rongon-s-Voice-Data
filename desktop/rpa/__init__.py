@@ -1,8 +1,16 @@
 APP_NAME = "Rongon's Personal Assistant"
 APP_ID = "RongonsPersonalAssistant"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 WHATS_NEW = {
+    "1.3.0": [
+        "Screen mode: if no fixed command fits, Jarvis looks at the screen and clicks/types step by step (speaks each step)",
+        "Asks before sending, deleting/moving, installing/settings and paying; never types passwords or card numbers",
+        "Stops after 15 steps to ask you; Stop anytime with Ctrl+Alt+X, the tray menu or the phone",
+        "Chrome extension 'Jarvis Bridge': songs auto-play on YouTube, questions are typed and sent in Gemini/ChatGPT/Claude/DeepSeek, background tabs",
+        "PowerShell for system jobs: read-only commands run at once, others ask first; Gemini reads you the result",
+        "New commands: PLAY_SONG, OPEN_URL, SCREEN_TASK, RUN_PS",
+    ],
     "1.2.0": [
         "Jarvis's brain is now a Gemini chat (free API key) — the local command model is removed",
         "Your voice goes straight to Gemini: much better Bangla, Whisper removed, far less RAM",

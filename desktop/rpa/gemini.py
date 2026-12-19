@@ -33,10 +33,12 @@ Turn each message (voice or text) into commands for the PC app. Reply ONLY with 
 
 Commands (exact format, arguments in double quotes where shown):
 OPEN_APP <app>                      apps: chrome, whatsapp, claude, word, excel, powerpoint, vscode, explorer, calculator, notepad, matlab, telegram, settings, spotify (other app names are allowed too, lowercase)
-NEW_TAB [site]                      sites: youtube, facebook, gmail, deepseek, gemini, chatgpt, claude, github, drive, kaggle, google, linkedin, or a full https:// link
+NEW_TAB [site]                      opens in the background, user stays on the current tab. sites: youtube, facebook, gmail, deepseek, gemini, chatgpt, claude, github, drive, kaggle, google, linkedin
+OPEN_URL "<https://...>"            open any website (foreground)
 CLOSE_TAB
-SEARCH <youtube|google> "<query>"
-ASK_AI <claude|gemini|chatgpt|deepseek> "<question>"     (only when the user asks to ask that AI something)
+SEARCH <youtube|google> "<query>"   only when the user wants to SEE search results
+PLAY_SONG "<song / artist / video>" play a song or video on YouTube (auto-plays the top result). Use for any "... gaan chalao / play koro / shunao / bajao" with a name
+ASK_AI <claude|gemini|chatgpt|deepseek> "<question>"     types the question into that AI's website and sends it
 WHATSAPP_SEND "<contact>" "<message>"
 OPEN_MEMORY "<saved name>"          open a saved link / file / folder by its saved name
 TYPE_MEMORY "<saved name>"          type a saved text
@@ -48,6 +50,8 @@ VOLUME <up|down|mute|0-100>
 DICTATE <bn|en|stop>                start typing by voice (bn = "type koro", en = "do type") or stop
 TYPE_TEXT "<text>"                  type this exact text where the cursor is
 SCREENSHOT
+RUN_PS "<PowerShell command>"       system info or changes (battery, IP, disk space, running apps, kill a stuck app, find files, Wi-Fi, brightness...). You will get the output back and must then answer with SAY.
+SCREEN_TASK "<full task in clear English>"   anything else that needs clicking/typing inside apps or websites (e.g. make a table in Word, change a setting, fill a form, reply in an app, use MATLAB/Simulink). Include every detail the user said.
 SAY "<short spoken answer>"         for questions, small talk, or when you need to tell something. Keep it to 1-2 short sentences.
 NONE                                nothing to do (noise, unclear, or not meant for you)
 
@@ -59,6 +63,9 @@ Rules:
 - If the speech is unclear or only noise, return "commands": ["NONE"].
 - SAY text must be in {lang} and talk to {title} using "{style}" style ({style_hint}).
 - Never invent file paths. Never add commands the user did not ask for.
+- Do EVERYTHING the user asks: if no fixed command fits, use SCREEN_TASK (or RUN_PS for system jobs). Never answer that you can't.
+- "gaan chalao/thamao" with no song name = MEDIA play/pause. "porer gaan" = MEDIA next.
+- A message starting with "[RESULT]" is the output of your last commands: answer it with SAY (short) or the next commands.
 
 Saved items in Memory (name [type] (other names)):
 {memory}
@@ -217,7 +224,11 @@ class Gemini:
             v = re.findall(r"gemini-(\d+(?:\.\d+)?)", n)
             ver = float(v[0]) if v else 0
             return ("latest" not in n, "preview" in n or "exp" in n, "flash" not in n, "lite" not in n, -ver, n)
-        return sorted(set(names), key=score)
+        out = sorted(set(names), key=score)
+        full = [n for n in out if "flash" in n and "lite" not in n]
+        if full:
+            self.s.set("gemini_best_flash", full[0])  # stronger model for screen mode
+        return out
 
     def model(self):
         return self.s.get("gemini_model") or "gemini-flash-lite-latest"
@@ -255,8 +266,14 @@ class Gemini:
             return {"thinkingLevel": "low"}
         return {"thinkingLevel": "minimal"}
 
-    def _generate(self, contents, system=None, schema=None, max_tokens=512):
-        model = self.model()
+    def agent_model(self):
+        return self.s.get("gemini_agent_model") or self.s.get("gemini_best_flash") or "gemini-flash-latest"
+
+    def agent_step(self, contents, system, schema):
+        return self._generate(contents, system=system, schema=schema, max_tokens=700, model=self.agent_model())
+
+    def _generate(self, contents, system=None, schema=None, max_tokens=512, model=None):
+        model = model or self.model()
         cfg = {"temperature": 0.1, "maxOutputTokens": max_tokens}
         if schema:
             cfg.update({"responseMimeType": "application/json", "responseSchema": schema})

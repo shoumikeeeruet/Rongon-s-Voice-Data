@@ -49,6 +49,9 @@ DEFAULTS = {
     "gemini_model": "gemini-flash-lite-latest",
     "gemini_chat": "",
     "gemini_extra_rules": "",
+    "gemini_agent_model": "",        # empty = best Flash model found by Test
+    "agent_step_limit": 15,
+    "hotkey_stop": "ctrl+alt+x",
     "phone_tokens": {},
 }
 

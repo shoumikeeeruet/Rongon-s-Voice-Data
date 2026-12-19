@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Bridge (Rongon's Personal Assistant)",
+  "version": "1.0.0",
+  "description": "Lets Rongon's Personal Assistant on this PC open tabs, play YouTube, type into AI chats and click on web pages when you ask by voice.",
+  "permissions": ["tabs", "scripting", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Jarvis Bridge" }
+}
