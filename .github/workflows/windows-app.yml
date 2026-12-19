@@ -26,7 +26,7 @@ jobs:
         shell: python
         run: |
           import os, re
-          v = re.search(r'VERSION = "([^"]+)"', open("desktop/rpa/__init__.py").read()).group(1)
+          v = re.search(r'VERSION = "([^"]+)"', open("desktop/rpa/__init__.py", encoding="utf-8").read()).group(1)
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"version={v}\n")
           print("version", v)
 
