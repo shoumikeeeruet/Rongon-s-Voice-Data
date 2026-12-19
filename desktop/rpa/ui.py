@@ -1,9 +1,11 @@
 """Main window (status, settings, memory, models, about) and the small confirmation popup."""
+import html
+
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QFormLayout, QHBoxLayout, QHeaderView, QLabel,
                                QLineEdit, QListWidget, QMainWindow, QMessageBox, QProgressBar, QPushButton, QSpinBox,
-                               QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
+                               QTableWidget, QTableWidgetItem, QTabWidget, QTextBrowser, QVBoxLayout, QWidget)
 
 from . import APP_NAME, VERSION, WHATS_NEW
 from .memory import TYPES
@@ -65,6 +67,9 @@ class MainWindow(QMainWindow):
     dictate_clicked = Signal()
     import_clicked = Signal(str)
     settings_changed = Signal()
+    text_command = Signal(str)
+    chat_item = Signal(dict)
+    clear_chat = Signal()
 
     def __init__(self, settings, memory):
         super().__init__()
@@ -72,12 +77,81 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(f"{APP_NAME} v{VERSION}")
         self.resize(720, 560)
         tabs = QTabWidget()
+        tabs.addTab(self._chat_tab(), "Chat")
         tabs.addTab(self._status_tab(), "Status")
         tabs.addTab(self._settings_tab(), "Settings")
         tabs.addTab(self._memory_tab(), "Memory")
         tabs.addTab(self._models_tab(), "Models")
         tabs.addTab(self._about_tab(), "About")
         self.setCentralWidget(tabs)
+
+    # ---------------- chat
+    def _chat_tab(self):
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        self.chat_state = QLabel("Starting…")
+        self.chat_state.setStyleSheet("font-weight:bold")
+        self.chat_view = QTextBrowser()
+        self.chat_view.setOpenExternalLinks(True)
+        self.chat_view.setStyleSheet("QTextBrowser{background:#f4f6fb;border:none;font-size:14px}")
+        row = QHBoxLayout()
+        self.chat_input = QLineEdit()
+        self.chat_input.setPlaceholderText("Type a command to Jarvis (e.g. 'chrome khulo, youtube e lofi search dao') "
+                                           "and press Enter")
+        self.chat_input.returnPressed.connect(self._send_text)
+        send, talk, clear = QPushButton("Send"), QPushButton("🎙 Talk"), QPushButton("Clear")
+        send.clicked.connect(self._send_text)
+        talk.clicked.connect(self.talk_clicked)
+        clear.clicked.connect(self._clear_chat)
+        row.addWidget(self.chat_input, 1)
+        for b in (send, talk, clear):
+            row.addWidget(b)
+        lay.addWidget(self.chat_state)
+        lay.addWidget(self.chat_view, 1)
+        lay.addLayout(row)
+        self.chat_item.connect(self._show_chat_item)
+        return w
+
+    def _send_text(self):
+        t = self.chat_input.text().strip()
+        if t:
+            self.chat_input.clear()
+            self.text_command.emit(t)
+
+    def _clear_chat(self):
+        if QMessageBox.question(self, APP_NAME, "Clear the whole chat history?") == QMessageBox.StandardButton.Yes:
+            self.chat_view.clear()
+            self.clear_chat.emit()
+
+    def load_chat(self, items):
+        for it in items:
+            self._show_chat_item(it)
+
+    def _show_chat_item(self, it):
+        who, text = it.get("who"), html.escape(it.get("text", "")).replace("\n", "<br>")
+        when = it.get("t", "")[11:16]
+        meta = []
+        for k, label in (("lang", ""), ("stt_ms", "heard in {} ms"), ("llm_ms", "understood in {} ms"),
+                         ("via", "by {}")):
+            v = it.get(k)
+            if v is not None:
+                meta.append(label.format(v) if label else str(v))
+        info = f"{when}" + (" · " + " · ".join(meta) if meta else "")
+        if who == "you":
+            bubble = (f'<table width="100%"><tr><td width="25%"></td><td align="right">'
+                      f'<div style="background:#3a7afe;color:white;padding:8px;border-radius:10px">{text}</div>'
+                      f'<span style="color:#888;font-size:11px">You · {info}</span></td></tr></table>')
+        elif who == "action":
+            bubble = (f'<p align="center" style="color:#5a6475;font-size:12px">⚙ {text}'
+                      f' <span style="color:#aaa">{when}</span></p>')
+        else:
+            bubble = (f'<table width="100%"><tr><td align="left">'
+                      f'<div style="background:white;color:#1f2430;padding:8px;border-radius:10px">{text}</div>'
+                      f'<span style="color:#888;font-size:11px">Jarvis · {info}</span></td>'
+                      f'<td width="25%"></td></tr></table>')
+        self.chat_view.append(bubble)
+        sb = self.chat_view.verticalScrollBar()
+        sb.setValue(sb.maximum())
 
     # ---------------- status
     def _status_tab(self):

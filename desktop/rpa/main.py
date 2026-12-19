@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 from . import APP_ID, APP_NAME, VERSION
 from . import models as model_store
 from .audio import beep, record_until_silence
+from .chat import ChatLog
 from .commands import Executor, parse
 from .config import DATA, Settings, setup_logging
 from .llm import CommandLLM
@@ -69,9 +70,10 @@ class Controller(QObject):
     def __init__(self, settings, memory):
         super().__init__()
         self.s, self.mem = settings, memory
+        self.chat = ChatLog()
         self.speaker = Speaker()
         self.stt = SpeechToText(settings.get("whisper_model"))
-        self.llm = CommandLLM(settings.get("llm_variant"), settings.get("llm_device"))
+        self.llm = CommandLLM(settings.get("llm_variant"), settings.get("llm_device"), settings)
         self.busy = threading.Lock()
         self.dictating = threading.Event()
         self._answer = None
@@ -82,11 +84,13 @@ class Controller(QObject):
     # ---------------- helpers
     def say(self, key_or_text, wait=False, **kw):
         text = reply(key_or_text, self.s, **kw) or key_or_text
+        self.chat.add("jarvis", text)
         self.speaker.say(text, wait=wait)
 
     def notify(self, text):
         log.info(text)
         self.log_line.emit(f"{time.strftime('%H:%M:%S')}  {text}")
+        self.chat.add("action", text)
         self.tray_message.emit(text)
 
     def note(self, text):
@@ -127,31 +131,46 @@ class Controller(QObject):
             return self.stop_dictation()
         threading.Thread(target=self._talk, daemon=True).start()
 
-    def _talk(self):
+    def on_text(self, text):
+        """A command typed in the Chat tab: same pipeline, without the microphone."""
+        threading.Thread(target=self._talk, kwargs={"typed": text}, daemon=True).start()
+
+    def _talk(self, typed=None):
         if not self.busy.acquire(blocking=False):
+            if typed:
+                self.chat.add("action", "Jarvis is busy, try again in a moment")
             return
         try:
-            self.state.emit("🎙 Listening…")
-            beep(880)
-            audio = record_until_silence()
-            beep(660)
-            if audio is None:
-                self.state.emit("Ready")
-                return
-            self.state.emit("Understanding…")
-            t = time.time()
-            text, lang = self.stt.transcribe(audio)
-            stt_ms = (time.time() - t) * 1000
-            self.note(f"You: {text}  [{lang}, {stt_ms:.0f} ms]")
+            if typed:
+                text, lang, stt_ms, via = typed, None, None, "typed"
+            else:
+                self.state.emit("🎙 Listening…")
+                beep(880)
+                audio = record_until_silence()
+                beep(660)
+                if audio is None:
+                    self.state.emit("Ready")
+                    return
+                self.state.emit("Understanding…")
+                t = time.time()
+                text, lang = self.stt.transcribe(audio)
+                stt_ms = int((time.time() - t) * 1000)
+                via = "voice"
+                self.note(f"You: {text or '(nothing heard)'}  [{lang}, {stt_ms} ms]")
+            self.chat.add("you", text or "(nothing heard)", lang=lang, stt_ms=stt_ms, via=via)
             if not text:
                 return self.say("not_understood")
             if not self.llm.available() and self.llm.pipe is None:
                 return self.say("no_models")
+            self.state.emit("Thinking…")
             t = time.time()
             out = self.llm.parse(text)
-            self.note(f"Commands: {out.replace(chr(10), ' | ')}  [{(time.time() - t) * 1000:.0f} ms]")
+            llm_ms = int((time.time() - t) * 1000)
+            self.note(f"Commands: {out.replace(chr(10), ' | ')}  [{llm_ms} ms]")
             cmds = parse(out)
-            if not cmds:
+            shown = " | ".join(c + (" " + " ".join(f'"{a}"' for a in args) if args else "") for c, args in cmds)
+            self.chat.add("action", f"Commands: {shown or out or 'none'}  ({llm_ms} ms)")
+            if not cmds or all(c == "NONE" for c, _ in cmds):
                 return self.say("not_understood")
             for cmd, args in cmds:
                 if cmd == "NONE":
@@ -179,6 +198,7 @@ class Controller(QObject):
         if not ok:
             self.say("cancelled")
         self.note(f"Confirm '{question}': {'yes' if ok else 'no'}")
+        self.chat.add("action", f"Confirm: {question} → {'yes' if ok else 'no'}")
         return ok
 
     def answer(self, ok):
@@ -194,6 +214,8 @@ class Controller(QObject):
             if ev.is_set() or audio is None:
                 return
             text, _ = self.stt.transcribe(audio)
+            if text:
+                self.chat.add("you", text, via="voice answer")
             t = text.lower()
             if any(w in t for w in NO):
                 return self.answer(False)
@@ -238,23 +260,37 @@ class Controller(QObject):
                 break
             keyboard.write(text + " ", delay=0.003)
             self.note(f"Typed: {text}")
+            self.chat.add("action", f"Typed: {text}")
         self.state.emit("Ready")
 
     # ---------------- models
     def import_models(self, path, progress):
         def run():
             try:
+                is_llm = "jarvis" in os.path.basename(path).lower()
+                if is_llm or self.llm.pipe is not None:
+                    self.state.emit("Unloading command model to replace it…")
+                    self.llm.unload()
+                    self.s.set("llm_npu_failed", "")  # new model: try the NPU again
                 added = model_store.import_zip(path, progress)
                 self.notify(f"Imported: {', '.join(added) or 'nothing (wrong ZIP?)'}")
-                if any(a.startswith("jarvis-cmd") for a in added):
-                    self.llm.pipe = None
-                    self.llm.load()
+                if any(a.startswith("jarvis-cmd") for a in added) or (self.llm.pipe is None and self.llm.available()):
+                    self.state.emit("Loading command model…")
+                    dev = self.llm.load()
+                    self.note(f"Command model ready on {dev}")
                 if any(a.endswith(".onnx") or a.endswith(".json") for a in added):
                     self.speaker.load()
                 self.models_changed.emit()
             except Exception as e:
                 log.exception("import failed")
                 self.notify(f"Import failed: {e}")
+                if self.llm.pipe is None and self.llm.available():
+                    try:
+                        self.llm.load()
+                    except Exception:
+                        log.exception("reload after failed import")
+            finally:
+                self.state.emit("Ready")
         threading.Thread(target=run, daemon=True).start()
 
 
@@ -320,6 +356,11 @@ def main():
     overlay.timer.timeout.connect(tooltip_usage)
     ctl.log_line.connect(win.add_log)
     ctl.state.connect(win.state.setText)
+    ctl.state.connect(win.chat_state.setText)
+    win.load_chat(ctl.chat.recent())
+    ctl.chat.listeners.append(win.chat_item.emit)  # thread-safe: Qt queues the signal to the UI thread
+    win.text_command.connect(ctl.on_text)
+    win.clear_chat.connect(ctl.chat.clear)
     ctl.ask.connect(show_popup)
     ctl.close_popup.connect(close_popups)
     ctl.tray_message.connect(lambda m: tray.showMessage(APP_NAME, m, QSystemTrayIcon.MessageIcon.Information, 4000))
