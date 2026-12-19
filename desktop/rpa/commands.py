@@ -1,4 +1,4 @@
-"""Parses the LLM's command lines and carries them out on Windows."""
+"""Parses Jarvis's command lines and carries them out on Windows."""
 import difflib
 import logging
 import os
@@ -16,7 +16,7 @@ from .memory import norm
 log = logging.getLogger("commands")
 
 KNOWN = {"OPEN_APP", "NEW_TAB", "CLOSE_TAB", "SEARCH", "ASK_AI", "WHATSAPP_SEND", "OPEN_MEMORY", "TYPE_MEMORY",
-         "OPEN_FOLDER", "COPY_FILE", "MOVE_FILE", "MEDIA", "VOLUME", "DICTATE", "SCREENSHOT", "NONE"}
+         "OPEN_FOLDER", "COPY_FILE", "MOVE_FILE", "MEDIA", "VOLUME", "DICTATE", "SCREENSHOT", "TYPE_TEXT", "SAY", "NONE"}
 
 SITES = {
     "youtube": "https://www.youtube.com", "facebook": "https://www.facebook.com", "gmail": "https://mail.google.com",
@@ -256,6 +256,14 @@ class Executor:
         path = folder / f"Jarvis {datetime.now():%Y-%m-%d %H-%M-%S}.png"
         ImageGrab.grab(all_screens=True).save(path)
         self.notify(f"Screenshot saved: {path.name}")
+
+    def do_type_text(self, *text):
+        import keyboard
+        time.sleep(0.3)
+        keyboard.write(" ".join(text), delay=0.003)
+
+    def do_say(self, *text):
+        self.say(" ".join(text))
 
     def do_none(self):
         pass

@@ -15,13 +15,19 @@ from .audio import beep, record_until_silence
 from .chat import ChatLog
 from .commands import Executor, parse
 from .config import DATA, Settings, setup_logging
-from .llm import CommandLLM
+from .gemini import Gemini, GeminiError
 from .memory import Memory
 from .replies import reply
-from .stt import SpeechToText
 from .tts import Speaker
 
 log = logging.getLogger("main")
+# Exact typed phrases that work without Gemini (instant)
+QUICK = {
+    "gaan chalao": "MEDIA play", "গান চালাও": "MEDIA play", "gaan thamao": "MEDIA pause", "গান থামাও": "MEDIA pause",
+    "volume barao": "VOLUME up", "ভলিউম বাড়াও": "VOLUME up", "volume komao": "VOLUME down", "ভলিউম কমাও": "VOLUME down",
+    "screenshot nao": "SCREENSHOT", "স্ক্রিনশট নাও": "SCREENSHOT", "type koro": "DICTATE bn", "do type": "DICTATE en",
+    "type bondho": "DICTATE stop", "stop typing": "DICTATE stop",
+}
 YES = ("haan", "ha", "hya", "ji", "yes", "ok", "okay", "pathao", "koro", "হ্যাঁ", "হাঁ", "জি", "পাঠাও", "করো", "ঠিক আছে")
 NO = ("na", "no", "cancel", "thak", "bad dao", "না", "থাক", "বাদ দাও", "ক্যানসেল")
 
@@ -65,19 +71,19 @@ class Controller(QObject):
     ask = Signal(str)          # show confirmation popup
     close_popup = Signal()
     tray_message = Signal(str)
+    chat_switched = Signal()
     models_changed = Signal()
     memory_changed = Signal()
 
     def __init__(self, settings, memory):
         super().__init__()
         self.s, self.mem = settings, memory
-        self.chat = ChatLog()
+        self.gem = Gemini(settings, memory)
+        self.chat = ChatLog(self.gem.chats)
         self.last_state = "Starting…"
         self.phone = None  # PhoneLink, set in main()
         self.state.connect(lambda t: setattr(self, "last_state", t))
         self.speaker = Speaker()
-        self.stt = SpeechToText(settings.get("whisper_model"))
-        self.llm = CommandLLM(settings.get("llm_variant"), settings.get("llm_device"), settings)
         self.busy = threading.Lock()
         self.dictating = threading.Event()
         self._answer = None
@@ -113,21 +119,11 @@ class Controller(QObject):
             self.note(f"Voice not loaded: {e}")
         if greet:
             self.say("hello")
-        if self.llm.available():
-            self.state.emit("Loading command model…")
-            try:
-                dev = self.llm.load()
-                self.note(f"Command model ready on {dev}")
-            except Exception as e:
-                self.note(f"Command model failed: {e}")
+        if self.gem.ready():
+            self.state.emit(f"Ready — press {self.s.get('hotkey_command')} and speak")
         else:
-            self.note("Command model not imported yet (Models tab)")
-        self.state.emit("Loading speech model (first time downloads ~0.5 GB)…")
-        try:
-            self.stt.load()
-        except Exception as e:
-            self.note(f"Speech model failed: {e}")
-        self.state.emit(f"Ready — press {self.s.get('hotkey_command')} and speak")
+            self.note("Add your free Gemini API key in the Gemini tab to start")
+            self.state.emit("Add your Gemini API key (Gemini tab)")
 
     # ---------------- voice command
     def on_talk(self):
@@ -152,12 +148,14 @@ class Controller(QObject):
         try:
             self.state.emit("Writing…")
             t = time.time()
-            text, _ = self.stt.transcribe(pcm, language=lang)
+            text = self.gem.transcribe(pcm, lang)
             if text:
                 keyboard.write(text + " ", delay=0.003)
                 self.chat.add("action", f"Typed ({device}): {text}  ({int((time.time() - t) * 1000)} ms)")
             else:
                 self.chat.add("action", "Typing: nothing heard")
+        except GeminiError as e:
+            self.notify(str(e))
         except Exception as e:
             log.exception("phone dictation failed")
             self.notify(f"Error: {e}")
@@ -170,48 +168,36 @@ class Controller(QObject):
                 self.chat.add("action", "Jarvis is busy, try again in a moment")
             return
         try:
+            if not self.gem.ready():
+                self.say("no_models")
+                self.notify("Add your free Gemini API key in the Gemini tab")
+                return
             if typed:
-                text, lang, stt_ms, via = typed, None, None, via or "typed"
-            elif audio is not None:
-                self.state.emit("Understanding…")
-                t = time.time()
-                text, lang = self.stt.transcribe(audio)
-                stt_ms = int((time.time() - t) * 1000)
-                self.note(f"You ({via}): {text or '(nothing heard)'}  [{lang}, {stt_ms} ms]")
+                quick = QUICK.get(typed.strip().lower().rstrip("।.!?"))
+                if quick:
+                    self.chat.add("you", typed, via=via or "typed")
+                    return self._run_commands([quick], 0)
+                self.state.emit("Thinking…")
+                heard, cmds, ms = self.gem.command(text=typed)
+                self.chat.add("you", typed, via=via or "typed")
             else:
-                self.state.emit("🎙 Listening…")
-                beep(880)
-                audio = record_until_silence()
-                beep(660)
                 if audio is None:
-                    self.state.emit("Ready")
-                    return
-                self.state.emit("Understanding…")
-                t = time.time()
-                text, lang = self.stt.transcribe(audio)
-                stt_ms = int((time.time() - t) * 1000)
-                via = "voice"
-                self.note(f"You: {text or '(nothing heard)'}  [{lang}, {stt_ms} ms]")
-            self.chat.add("you", text or "(nothing heard)", lang=lang, stt_ms=stt_ms, via=via)
-            if not text:
-                return self.say("not_understood")
-            if not self.llm.available() and self.llm.pipe is None:
-                return self.say("no_models")
-            self.state.emit("Thinking…")
-            t = time.time()
-            out = self.llm.parse(text)
-            llm_ms = int((time.time() - t) * 1000)
-            self.note(f"Commands: {out.replace(chr(10), ' | ')}  [{llm_ms} ms]")
-            cmds = parse(out)
-            shown = " | ".join(c + (" " + " ".join(f'"{a}"' for a in args) if args else "") for c, args in cmds)
-            self.chat.add("action", f"Commands: {shown or out or 'none'}  ({llm_ms} ms)")
-            if not cmds or all(c == "NONE" for c, _ in cmds):
-                return self.say("not_understood")
-            for cmd, args in cmds:
-                if cmd == "NONE":
-                    continue
-                self.ex.run(cmd, args)
-                time.sleep(0.4)  # let the previous window/tab open first
+                    self.state.emit("🎙 Listening…")
+                    beep(880)
+                    audio = record_until_silence()
+                    beep(660)
+                    if audio is None:
+                        self.state.emit("Ready")
+                        return
+                    via = "voice"
+                self.state.emit("Thinking…")
+                heard, cmds, ms = self.gem.command(audio=audio)
+                self.note(f"You ({via}): {heard or '(nothing heard)'}  [{ms} ms]")
+                self.chat.add("you", heard or "(nothing heard)", via=via, gemini_ms=ms)
+            self._run_commands(cmds, ms)
+        except GeminiError as e:
+            self.notify(str(e))
+            self.say("not_understood")
         except Exception as e:
             log.exception("talk failed")
             self.notify(f"Error: {e}")
@@ -219,6 +205,33 @@ class Controller(QObject):
             self.busy.release()
             if not self.dictating.is_set():
                 self.state.emit("Ready")
+
+    def _run_commands(self, lines, ms):
+        cmds = parse("\n".join(lines))
+        shown = " | ".join(c + (" " + " ".join(f'"{a}"' for a in args) if args else "") for c, args in cmds)
+        if not any(c == "SAY" for c, _ in cmds) or len(cmds) > 1:
+            self.chat.add("action", f"Commands: {shown or 'none'}" + (f"  ({ms} ms)" if ms else ""))
+        if not cmds or all(c == "NONE" for c, _ in cmds):
+            return self.say("not_understood")
+        for cmd, args in cmds:
+            if cmd == "NONE":
+                continue
+            self.ex.run(cmd, args)
+            time.sleep(0.4)  # let the previous window/tab open first
+
+    # ---------------- chats
+    def new_chat(self):
+        self.gem.chats.new()
+        self.chat_switched.emit()
+
+    def switch_chat(self, cid):
+        if cid and cid != self.gem.chats.current:
+            self.gem.chats.switch(cid)
+            self.chat_switched.emit()
+
+    def delete_chat(self, cid):
+        self.gem.chats.delete(cid)
+        self.chat_switched.emit()
 
     # ---------------- confirmation (popup + optional voice)
     def confirm(self, question):
@@ -252,7 +265,10 @@ class Controller(QObject):
                                          stop_flag=ev.is_set)
             if ev.is_set() or audio is None:
                 return
-            text, _ = self.stt.transcribe(audio)
+            try:
+                text = self.gem.transcribe(audio)
+            except GeminiError:
+                return
             if text:
                 self.chat.add("you", text, via="voice answer")
             t = text.lower()
@@ -291,7 +307,11 @@ class Controller(QObject):
                 break
             if audio is None:
                 continue
-            text, _ = self.stt.transcribe(audio, language=lang)
+            try:
+                text = self.gem.transcribe(audio, lang)
+            except GeminiError as e:
+                self.notify(str(e))
+                continue
             if not text:
                 continue
             if any(w in text.lower() for w in stop_words):
@@ -306,32 +326,15 @@ class Controller(QObject):
     def import_models(self, path, progress):
         def run():
             try:
-                is_llm = "jarvis" in os.path.basename(path).lower()
-                if is_llm or self.llm.pipe is not None:
-                    self.state.emit("Unloading command model to replace it…")
-                    self.llm.unload()
-                    self.s.set("llm_npu_failed", "")  # new model: try the NPU again
                 added = model_store.import_zip(path, progress)
                 self.notify(f"Imported: {', '.join(added) or 'nothing (wrong ZIP?)'}")
-                if any(a.startswith("jarvis-cmd") for a in added) or (self.llm.pipe is None and self.llm.available()):
-                    self.state.emit("Loading command model…")
-                    dev = self.llm.load()
-                    self.note(f"Command model ready on {dev}")
                 if any(a.endswith(".onnx") or a.endswith(".json") for a in added):
                     self.speaker.load()
                 self.models_changed.emit()
             except Exception as e:
                 log.exception("import failed")
                 self.notify(f"Import failed: {e}")
-                if self.llm.pipe is None and self.llm.available():
-                    try:
-                        self.llm.load()
-                    except Exception:
-                        log.exception("reload after failed import")
-            finally:
-                self.state.emit("Ready")
         threading.Thread(target=run, daemon=True).start()
-
 
 def main():
     setup_logging()
@@ -397,6 +400,33 @@ def main():
     ctl.state.connect(win.state.setText)
     ctl.state.connect(win.chat_state.setText)
     win.load_chat(ctl.chat.recent())
+    win.set_chats(ctl.gem.chats.list(), ctl.gem.chats.current)
+
+    def on_chat_switched():
+        win.chat_view.clear()
+        win.load_chat(ctl.chat.recent())
+        win.set_chats(ctl.gem.chats.list(), ctl.gem.chats.current)
+        if ctl.phone:
+            ctl.phone.broadcast({"type": "history", "items": ctl.chat.recent(200)})
+    ctl.chat_switched.connect(on_chat_switched)
+    win.chat_new.connect(ctl.new_chat)
+    win.chat_pick.connect(ctl.switch_chat)
+    win.chat_delete.connect(ctl.delete_chat)
+    win.chat_rename.connect(lambda cid, t: (ctl.gem.chats.rename(cid, t), on_chat_switched()))
+    win.gemini_key_saved.connect(lambda k: (ctl.gem.set_key(k), ctl.note("Gemini key saved"),
+                                            ctl.state.emit(f"Ready — press {settings.get('hotkey_command')} and speak")))
+    win.gemini_test.connect(lambda: threading.Thread(target=gemini_test, daemon=True).start())
+
+    def gemini_test():
+        try:
+            models = ctl.gem.list_models()
+            win.gemini_models.emit(models)
+            t = time.time()
+            heard, cmds, ms = ctl.gem.command(text="chrome khulo, youtube e lofi search dao")
+            win.gemini_result.emit(f"✅ Works ({ms} ms): {' | '.join(cmds)}")
+            ctl.chat.add("action", "Gemini test OK")
+        except Exception as e:
+            win.gemini_result.emit(f"❌ {e}")
     ctl.chat.listeners.append(win.chat_item.emit)  # thread-safe: Qt queues the signal to the UI thread
     win.text_command.connect(ctl.on_text)
 

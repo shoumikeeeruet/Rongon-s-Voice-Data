@@ -45,6 +45,10 @@ DEFAULTS = {
     "monitor_npu": 20,
     "monitor_ram_mb": 1024,
     "phone_enabled": True,
+    "gemini_key": "",                # encrypted with Windows DPAPI
+    "gemini_model": "gemini-flash-lite-latest",
+    "gemini_chat": "",
+    "gemini_extra_rules": "",
     "phone_tokens": {},
 }
 

@@ -1,8 +1,17 @@
 APP_NAME = "Rongon's Personal Assistant"
 APP_ID = "RongonsPersonalAssistant"
-VERSION = "1.1.3"
+VERSION = "1.2.0"
 
 WHATS_NEW = {
+    "1.2.0": [
+        "Jarvis's brain is now a Gemini chat (free API key) — the local command model is removed",
+        "Your voice goes straight to Gemini: much better Bangla, Whisper removed, far less RAM",
+        "Gemini tab: API key (saved encrypted), model choice, test button, your own extra rules",
+        "Chat tab: one Gemini chat stays open; make new chats, switch, rename, delete",
+        "New commands: SAY (Jarvis answers questions) and TYPE_TEXT",
+        "Dictation and yes/no answers also use Gemini",
+        "Models tab: button to delete the old model files (frees disk space)",
+    ],
     "1.1.3": [
         "Phone: Jarvis's replies can play on the phone speaker (PC / Phone / Both)",
         "Phone: lock, sleep, shut down (with cancel), volume slider, play/pause, PC screenshot",

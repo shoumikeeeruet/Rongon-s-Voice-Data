@@ -7,16 +7,38 @@ import time
 from .config import DATA
 
 log = logging.getLogger("chat")
-CHAT_FILE = DATA / "chat.jsonl"
-KEEP = 2000  # lines kept in the file
+OLD_FILE = DATA / "chat.jsonl"   # v1.1.x single chat
+KEEP = 2000  # lines kept per chat
 
 
 class ChatLog:
-    """who: 'you' | 'jarvis' | 'action'.  extra: language, timings, commands."""
+    """What is shown in the Chat tab, one file per Gemini chat: chats/<id>.jsonl.
+    who: 'you' | 'jarvis' | 'action'.  extra: timings, how it came in."""
 
-    def __init__(self):
+    def __init__(self, chats=None):
         self._lock = threading.Lock()
         self.listeners = []
+        self.chats = chats
+        if chats is not None and OLD_FILE.exists():  # keep the old history in the first chat
+            try:
+                target = self.path()
+                if not target.exists():
+                    OLD_FILE.replace(target)
+                else:
+                    OLD_FILE.unlink()
+            except Exception:
+                log.debug("old chat move failed", exc_info=True)
+
+    def path(self):
+        if self.chats is None:
+            return OLD_FILE
+        return self.chats_dir() / f"{self.chats.current}.jsonl"
+
+    @staticmethod
+    def chats_dir():
+        d = DATA / "chats"
+        d.mkdir(parents=True, exist_ok=True)
+        return d
 
     def add(self, who, text, **extra):
         if not text:
@@ -25,7 +47,7 @@ class ChatLog:
         item.update({k: v for k, v in extra.items() if v is not None})
         with self._lock:
             try:
-                with open(CHAT_FILE, "a", encoding="utf-8") as f:
+                with open(self.path(), "a", encoding="utf-8") as f:
                     f.write(json.dumps(item, ensure_ascii=False) + "\n")
             except Exception:
                 log.exception("chat write failed")
@@ -36,13 +58,14 @@ class ChatLog:
                 log.debug("listener failed", exc_info=True)
 
     def recent(self, n=300):
-        if not CHAT_FILE.exists():
+        p = self.path()
+        if not p.exists():
             return []
         with self._lock:
-            lines = CHAT_FILE.read_text(encoding="utf-8", errors="replace").splitlines()
+            lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
             if len(lines) > KEEP:
                 lines = lines[-KEEP:]
-                CHAT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                p.write_text("\n".join(lines) + "\n", encoding="utf-8")
         out = []
         for ln in lines[-n:]:
             try:
@@ -53,4 +76,4 @@ class ChatLog:
 
     def clear(self):
         with self._lock:
-            CHAT_FILE.write_text("", encoding="utf-8")
+            self.path().write_text("", encoding="utf-8")

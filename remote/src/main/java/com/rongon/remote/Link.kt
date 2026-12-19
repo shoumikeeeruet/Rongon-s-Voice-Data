@@ -261,6 +261,7 @@ object Link {
         val meta = buildList {
             o.optString("lang").takeIf { it.isNotEmpty() }?.let { add(it) }
             if (o.has("stt_ms")) add("heard ${o.optInt("stt_ms")} ms")
+            if (o.has("gemini_ms")) add("Gemini ${o.optInt("gemini_ms")} ms")
             o.optString("via").takeIf { it.isNotEmpty() }?.let { add(it) }
         }.joinToString(" · ")
         val t = o.optString("t")

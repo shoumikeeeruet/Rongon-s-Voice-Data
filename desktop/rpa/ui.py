@@ -71,6 +71,14 @@ class MainWindow(QMainWindow):
     chat_item = Signal(dict)
     clear_chat = Signal()
     phone_count = Signal(int)
+    chat_new = Signal()
+    chat_pick = Signal(str)
+    chat_delete = Signal(str)
+    chat_rename = Signal(str, str)
+    gemini_key_saved = Signal(str)
+    gemini_test = Signal()
+    gemini_models = Signal(list)
+    gemini_result = Signal(str)
     new_code_clicked = Signal()
     forget_phones_clicked = Signal()
 
@@ -82,6 +90,7 @@ class MainWindow(QMainWindow):
         tabs = QTabWidget()
         tabs.addTab(self._chat_tab(), "Chat")
         tabs.addTab(self._status_tab(), "Status")
+        tabs.addTab(self._gemini_tab(), "Gemini")
         tabs.addTab(self._settings_tab(), "Settings")
         tabs.addTab(self._memory_tab(), "Memory")
         tabs.addTab(self._phone_tab(), "Phone")
@@ -110,11 +119,117 @@ class MainWindow(QMainWindow):
         row.addWidget(self.chat_input, 1)
         for b in (send, talk, clear):
             row.addWidget(b)
+        top = QHBoxLayout()
+        self.chat_combo = QComboBox()
+        self.chat_combo.setMinimumWidth(260)
+        self.chat_combo.activated.connect(lambda i: self.chat_pick.emit(self.chat_combo.itemData(i)))
+        newb, ren, dele = QPushButton("+ New chat"), QPushButton("Rename"), QPushButton("Delete chat")
+        newb.clicked.connect(self.chat_new)
+        ren.clicked.connect(self._rename_chat)
+        dele.clicked.connect(self._delete_chat)
+        top.addWidget(QLabel("Gemini chat:"))
+        top.addWidget(self.chat_combo, 1)
+        for b in (newb, ren, dele):
+            top.addWidget(b)
+        lay.addLayout(top)
         lay.addWidget(self.chat_state)
         lay.addWidget(self.chat_view, 1)
         lay.addLayout(row)
         self.chat_item.connect(self._show_chat_item)
         return w
+
+    def set_chats(self, chats, current):
+        self.chat_combo.blockSignals(True)
+        self.chat_combo.clear()
+        for c in chats:
+            self.chat_combo.addItem(c["title"], c["id"])
+            if c["id"] == current:
+                self.chat_combo.setCurrentIndex(self.chat_combo.count() - 1)
+        self.chat_combo.blockSignals(False)
+
+    def _rename_chat(self):
+        from PySide6.QtWidgets import QInputDialog
+        cid = self.chat_combo.currentData()
+        t, ok = QInputDialog.getText(self, APP_NAME, "Chat name:", text=self.chat_combo.currentText())
+        if ok and t.strip() and cid:
+            self.chat_rename.emit(cid, t.strip())
+
+    def _delete_chat(self):
+        cid = self.chat_combo.currentData()
+        if cid and QMessageBox.question(self, APP_NAME, f"Delete the chat '{self.chat_combo.currentText()}'?") \
+                == QMessageBox.StandardButton.Yes:
+            self.chat_delete.emit(cid)
+
+    # ---------------- gemini
+    def _gemini_tab(self):
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        info = QLabel("<h3>Gemini (Jarvis's brain)</h3>"
+                      "Your voice and typed commands go to a Gemini chat. Gemini replies with fixed commands and the "
+                      "app does the work. No local model, so very little RAM.<br><br>"
+                      "<b>Get a free API key:</b> open <a href='https://aistudio.google.com/apikey'>"
+                      "aistudio.google.com/apikey</a>, sign in with Google, click <i>Create API key</i>, copy it, "
+                      "paste it below.<br><span style='color:#777'>Free tier note: Google may use free-tier requests "
+                      "to improve its products. Needs internet.</span>")
+        info.setOpenExternalLinks(True)
+        info.setWordWrap(True)
+        lay.addWidget(info)
+        f = QFormLayout()
+        self.key_edit = QLineEdit()
+        self.key_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.key_edit.setPlaceholderText("Paste your Gemini API key" if not self.s.get("gemini_key")
+                                         else "Key saved (paste a new one to replace)")
+        save = QPushButton("Save key")
+        save.clicked.connect(self._save_key)
+        row = QHBoxLayout()
+        row.addWidget(self.key_edit, 1)
+        row.addWidget(save)
+        f.addRow("API key", row)
+        self.model_combo = QComboBox()
+        self.model_combo.setEditable(True)
+        self.model_combo.addItem(self.s.get("gemini_model") or "gemini-flash-lite-latest")
+        self.model_combo.currentTextChanged.connect(lambda v: v.strip() and self._set("gemini_model", v.strip()))
+        f.addRow("Model (fast 'flash-lite' is best)", self.model_combo)
+        lay.addLayout(f)
+        test = QPushButton("Test Gemini (also loads the model list)")
+        test.clicked.connect(lambda: (self.gemini_result_label.setText("Testing…"), self.gemini_test.emit()))
+        self.gemini_result_label = QLabel("")
+        self.gemini_result_label.setWordWrap(True)
+        lay.addWidget(test)
+        lay.addWidget(self.gemini_result_label)
+        lay.addWidget(QLabel("Extra rules for Gemini (optional, one per line), e.g. 'notun gaan = MEDIA next':"))
+        from PySide6.QtWidgets import QPlainTextEdit
+        self.rules_edit = QPlainTextEdit(self.s.get("gemini_extra_rules") or "")
+        self.rules_edit.setMaximumHeight(120)
+        rsave = QPushButton("Save rules")
+        rsave.clicked.connect(lambda: (self._set("gemini_extra_rules", self.rules_edit.toPlainText()),
+                                       QMessageBox.information(self, APP_NAME, "Rules saved.")))
+        lay.addWidget(self.rules_edit)
+        lay.addWidget(rsave)
+        lay.addStretch()
+        self.gemini_result.connect(self.gemini_result_label.setText)
+        self.gemini_models.connect(self._fill_models)
+        return w
+
+    def _save_key(self):
+        k = self.key_edit.text().strip()
+        if k:
+            self.gemini_key_saved.emit(k)
+            self.key_edit.clear()
+            self.key_edit.setPlaceholderText("Key saved (paste a new one to replace)")
+            self.gemini_result_label.setText("Key saved. Click Test.")
+
+    def _fill_models(self, models):
+        cur = self.s.get("gemini_model") or ""
+        self.model_combo.blockSignals(True)
+        self.model_combo.clear()
+        self.model_combo.addItems(models)
+        if cur and cur in models:
+            self.model_combo.setCurrentText(cur)
+        elif models:
+            self.model_combo.setCurrentIndex(0)
+            self._set("gemini_model", models[0])
+        self.model_combo.blockSignals(False)
 
     def _send_text(self):
         t = self.chat_input.text().strip()
@@ -135,7 +250,7 @@ class MainWindow(QMainWindow):
         who, text = it.get("who"), html.escape(it.get("text", "")).replace("\n", "<br>")
         when = it.get("t", "")[11:16]
         meta = []
-        for k, label in (("lang", ""), ("stt_ms", "heard in {} ms"), ("llm_ms", "understood in {} ms"),
+        for k, label in (("lang", ""), ("stt_ms", "heard in {} ms"), ("gemini_ms", "Gemini {} ms"),
                          ("via", "by {}")):
             v = it.get(k)
             if v is not None:
@@ -224,9 +339,6 @@ class MainWindow(QMainWindow):
         check("voice_confirm", "Answer confirmations by voice (haan / na)")
         text("hotkey_command", "Talk hotkey (restart app)")
         text("hotkey_dictate", "Dictation hotkey (restart app)")
-        combo("whisper_model", ["tiny", "base", "small", "medium"], "Speech model (restart app)")
-        combo("llm_variant", ["int4", "int8"], "Command model (restart app)")
-        combo("llm_device", ["AUTO", "NPU", "GPU", "CPU"], "Command model runs on (restart app)")
         spin("confirm_timeout", "Confirmation timeout (s)", 5, 120)
         check("monitor_enabled", "Show usage box when over limits")
         spin("monitor_cpu", "CPU limit (%)", 1, 100)
@@ -335,9 +447,9 @@ class MainWindow(QMainWindow):
     def _models_tab(self):
         w = QWidget()
         lay = QVBoxLayout(w)
-        lay.addWidget(QLabel("Import the ZIPs you downloaded from Kaggle:\n"
-                             "• rongon_voice_models.zip (your voice)\n• jarvis_cmd_models.zip (command model)\n"
-                             "Only the needed files are copied. The ZIPs can be deleted afterwards."))
+        lay.addWidget(QLabel("Import your voice ZIP from Kaggle (rongon_voice_models.zip).\n"
+                             "Only the needed files are copied. The ZIP can be deleted afterwards.\n"
+                             "(The local command model is not used any more — Gemini does that job now.)"))
         btn = QPushButton("Import model ZIP…")
         btn.clicked.connect(self._pick_zip)
         self.progress = QProgressBar()
@@ -346,6 +458,9 @@ class MainWindow(QMainWindow):
         lay.addWidget(btn)
         lay.addWidget(self.progress)
         lay.addWidget(self.models_info)
+        old = QPushButton("Delete old command + speech models (frees disk space)")
+        old.clicked.connect(self._delete_old_models)
+        lay.addWidget(old)
         lay.addStretch()
         return w
 
@@ -354,9 +469,23 @@ class MainWindow(QMainWindow):
         if path:
             self.import_clicked.emit(path)
 
+    def _delete_old_models(self):
+        import shutil
+        from .config import LLM_DIR, WHISPER_DIR
+        size = sum(f.stat().st_size for d in (LLM_DIR, WHISPER_DIR) for f in d.rglob("*") if f.is_file())
+        if size == 0:
+            return QMessageBox.information(self, APP_NAME, "Nothing to delete.")
+        if QMessageBox.question(self, APP_NAME, f"Delete the old local command model and Whisper files "
+                                f"({size / 1e9:.1f} GB)? They are not used in this version.") \
+                != QMessageBox.StandardButton.Yes:
+            return
+        for d in (LLM_DIR, WHISPER_DIR):
+            shutil.rmtree(d, ignore_errors=True)
+            d.mkdir(parents=True, exist_ok=True)
+        QMessageBox.information(self, APP_NAME, "Deleted.")
+
     def show_models(self, voices, llms):
-        self.models_info.setText("Voices: " + (", ".join(voices) or "none") + "\nCommand models: "
-                                 + (", ".join(llms) or "none"))
+        self.models_info.setText("Voices: " + (", ".join(voices) or "none"))
 
     # ---------------- about
     def _about_tab(self):

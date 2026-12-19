@@ -35,15 +35,14 @@ jobs:
 
       - name: Import check
         working-directory: desktop
-        run: python -c "import rpa.config, rpa.chat, rpa.remote, rpa.pcactions, websockets, rpa.commands, rpa.memory, rpa.llm, rpa.stt, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, openvino_genai, faster_whisper, piper_tts; print('imports ok')"
+        run: python -c "import rpa.config, rpa.gemini, rpa.chat, rpa.remote, rpa.pcactions, websockets, rpa.commands, rpa.memory, rpa.tts, rpa.models, rpa.monitor, rpa.ui, rpa.main, piper_tts; print('imports ok')"
 
       - name: PyInstaller
         working-directory: desktop
         run: >
           pyinstaller --noconfirm --windowed --name RongonsPersonalAssistant --icon assets/icon.ico
           --distpath ../dist --workpath ../build
-          --collect-all openvino --collect-all openvino_genai --collect-all openvino_tokenizers
-          --collect-all faster_whisper --collect-all ctranslate2 --collect-all onnxruntime
+          --collect-all onnxruntime
           --collect-all piper_tts
           --collect-submodules websockets --hidden-import pyttsx3.drivers.sapi5 --hidden-import win32timezone
           run.py
